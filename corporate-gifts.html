@@ -14,56 +14,57 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://fekrah-adv.com/logo-main.png">
 
-    <!-- Schema.org: Service + FAQPage لزيادة مساحة الظهور في جوجل -->
+    <!-- Schema.org: Service (مستقل) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Service",
+      "name": "توريد وطباعة هدايا الشركات الدعائية في مصر",
+      "provider": {
+        "@type": "AdvertisingAgency",
+        "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
+        "telephone": "+201041349663",
+        "taxID": "471344052",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "القاهرة",
+          "addressCountry": "EG"
+        }
+      },
+      "areaServed": "EG",
+      "description": "تصميم وطباعة وتوريد هدايا الشركات الدعائية المخصصة بشعار الشركة: شماسي سيارات، نتائج مكتب، كابات مطرزة، شنط قماش كانفاس، مجات حرارية، وأطقم هدايا VIP."
+    }
+    </script>
+
+    <!-- Schema.org: FAQPage (مستقل لأداة Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "Service",
-          "name": "توريد وطباعة هدايا الشركات الدعائية في مصر",
-          "provider": {
-            "@type": "AdvertisingAgency",
-            "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
-            "telephone": "+201041349663",
-            "taxID": "471344052",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "القاهرة",
-              "addressCountry": "EG"
-            }
-          },
-          "areaServed": "EG",
-          "description": "تصميم وطباعة وتوريد هدايا الشركات الدعائية المخصصة بشعار الشركة: شماسي سيارات، نتائج مكتب، كابات مطرزة، شنط قماش كانفاس، مجات حرارية، وأطقم هدايا VIP."
+          "@type": "Question",
+          "name": "ما هو الحد الأدنى لكميات طلب هدايا الشركات الدعائية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تبدأ الكميات الاسترشادية من 50 طقماً لهدايا VIP والمجات الحرارية، و100 قطعة للكابات المطرزة، و200 قطعة لنتائج المكتب، و250 قطعة لشماسي السيارات والشنط القماش، مع مرونة كاملة لطلبات الشركات."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "ما هو الحد الأدنى لكميات طلب هدايا الشركات الدعائية؟",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "تبدأ الكميات الاسترشادية من 50 طقماً لهدايا VIP والمجات الحرارية، و100 قطعة للكابات المطرزة، و200 قطعة لنتائج المكتب، و250 قطعة لشماسي السيارات والشنط القماش، مع مرونة كاملة لطلبات الشركات."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "كم تستغرق مدة تنفيذ وطباعة هدايا الشركات؟",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "تتراوح مدة التنفيذ الفعلية بين 2 إلى 6 أيام عمل من تاريخ اعتماد التصميم النهائي حسب الكمية ونوع الطباعة أو التطريز، مع إتاحة التنفيذ السريع للفعاليات العاجلة."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "هل توفرون عينات معاينة وفواتير إلكترونية للشركات؟",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "نعم، فكرة للدعاية والإعلان مورد شركات معتمد ومسجل ضريبياً (رقم التسجيل الضريبي: 471344052) ونصدر الفاتورة الإلكترونية، كما نوفر عينات فعلية لمقر شركتكم قبل البدء في الإنتاج الكمي."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "كم تستغرق مدة تنفيذ وطباعة هدايا الشركات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تتراوح مدة التنفيذ الفعلية بين 2 إلى 6 أيام عمل من تاريخ اعتماد التصميم النهائي حسب الكمية ونوع الطباعة أو التطريز، مع إتاحة التنفيذ السريع للفعاليات العاجلة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل توفرون عينات معاينة وفواتير إلكترونية للشركات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، فكرة للدعاية والإعلان مورد شركات معتمد ومسجل ضريبياً (رقم التسجيل الضريبي: 471344052) ونصدر الفاتورة الإلكترونية، كما نوفر عينات فعلية لمقر شركتكم قبل البدء في الإنتاج الكمي."
+          }
         }
       ]
     }
@@ -336,9 +337,9 @@
         </div>
         <nav class="nav-group">
             <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>الرئيسية</span></a>
-            <a href="index.html#our-services" class="nav-link"><i class="fas fa-concierge-bell"></i><span>خدماتنا</span></a>
+            <a href="offset-printing.html" class="nav-link"><i class="fas fa-print"></i><span>الأوفست والديجيتال</span></a>
+            <a href="signage-cladding.html" class="nav-link"><i class="fas fa-city"></i><span>الكلادينج واللافتات</span></a>
             <a href="gallery.html" class="nav-link"><i class="fas fa-camera"></i><span>أعمالنا</span></a>
-            <a href="index.html#contact-section" class="nav-link"><i class="fas fa-address-book"></i><span>تواصل معنا</span></a>
             <a onclick="toggleColor()" class="nav-link" style="cursor:pointer;">
                 <i class="fas fa-adjust" style="color: #d49b27 !important;"></i>
                 <span style="color: #d49b27 !important;">اللون</span>
@@ -490,6 +491,13 @@
 
     <!-- الفوتر -->
     <footer style="padding:25px 20px; text-align:center; background-color: var(--bg-primary); color: var(--text-muted); border-top: 1px solid var(--border-color); line-height: 1.8;">
+        <div style="margin-bottom: 8px;">
+            <a href="index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الرئيسية</a> |
+            <a href="corporate-gifts.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">هدايا الشركات</a> |
+            <a href="offset-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الأوفست والديجيتال</a> |
+            <a href="signage-cladding.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الكلادينج واللافتات</a> |
+            <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a>
+        </div>
         <div><strong>فكرة للدعاية والإعلان</strong> | حلوان، القاهرة، مصر — هاتف / واتساب: <a href="tel:+201041349663" style="color: var(--gold-main); text-decoration: none;">01041349663</a> | سجل ضريبي: 471344052 (الفاتورة الإلكترونية متاحة)</div>
         <div style="font-size: 0.9rem; margin-top: 5px;">© جميع الحقوق محفوظة لدى فكرة للدعاية والإعلان 2026</div>
     </footer>
