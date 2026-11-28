@@ -82,8 +82,9 @@
         }
         .nav-group {
             display: flex;
-            gap: 15px;
+            gap: 13px;
             align-items: center;
+            flex-wrap: wrap;
         }
         .nav-link {
             color: var(--text-primary) !important;
@@ -92,6 +93,7 @@
             display: flex;
             align-items: center;
             gap: 5px;
+            font-size: 0.92rem;
         }
         .nav-link i {
             color: var(--royal-blue) !important;
@@ -125,13 +127,13 @@
                 height: 36px !important;
             }
             .nav-group {
-                gap: 8px !important;
+                gap: 7px !important;
             }
             .nav-link {
-                font-size: 0.65rem !important;
+                font-size: 0.62rem !important;
             }
             .nav-link i {
-                font-size: 0.85rem !important;
+                font-size: 0.8rem !important;
             }
         }
 
@@ -410,13 +412,17 @@
                 <i class="fas fa-home"></i>
                 <span>الرئيسية</span>
             </a>
-            <a href="#our-services" class="nav-link">
-                <i class="fas fa-concierge-bell"></i>
-                <span>خدماتنا</span>
-            </a>
             <a href="corporate-gifts.html" class="nav-link">
                 <i class="fas fa-gift"></i>
                 <span>هدايا الشركات</span>
+            </a>
+            <a href="offset-printing.html" class="nav-link">
+                <i class="fas fa-print"></i>
+                <span>الأوفست والديجيتال</span>
+            </a>
+            <a href="signage-cladding.html" class="nav-link">
+                <i class="fas fa-city"></i>
+                <span>الكلادينج واللافتات</span>
             </a>
             <a href="gallery.html" class="nav-link">
                 <i class="fas fa-camera"></i>
@@ -475,11 +481,16 @@
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
                 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                     <i class="fas fa-print" style="font-size: 2rem; color: var(--royal-blue);"></i>
-                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">طباعة أوفست وديجيتال للشركات في القاهرة</h3>
+                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">
+                        <a href="offset-printing.html" style="color: inherit; text-decoration: none;">طباعة أوفست وديجيتال للشركات في القاهرة</a>
+                    </h3>
                 </div>
-                <p style="margin: 0; line-height: 1.75; color: var(--text-muted);">
+                <p style="margin: 0 0 15px 0; line-height: 1.75; color: var(--text-muted);">
                     نحول خيالك لواقع ملموس بأعلى دقة ألوان؛ من الكروت الشخصية والفلاير وحتى الكتالوجات، البروشورات، الفولدرات، والتقويم المكتبي (نتائج المكتب)، لنقدم لك مطبوعات ورقية فاخرة تشرفك أمام عملائك.
                 </p>
+                <a href="offset-printing.html" style="color: var(--gold-main); font-weight: bold; text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px;">
+                    استكشف مواصفات الطباعة الأوفست والديجيتال <i class="fas fa-arrow-left"></i>
+                </a>
             </div>
 
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
@@ -520,11 +531,16 @@
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
                 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                     <i class="fas fa-store-alt" style="font-size: 2rem; color: var(--royal-blue);"></i>
-                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">كلادينج ولافتات واجهات المحلات والشركات</h3>
+                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">
+                        <a href="signage-cladding.html" style="color: inherit; text-decoration: none;">كلادينج ولافتات واجهات المحلات والشركات</a>
+                    </h3>
                 </div>
-                <p style="margin: 0; line-height: 1.75; color: var(--text-muted);">
+                <p style="margin: 0 0 15px 0; line-height: 1.75; color: var(--text-muted);">
                     اجعل واجهة مقرك تلفت الأنظار ليلاً ونهاراً؛ نصمم وننفذ واجهات الكلادينج، الحروف البارزة المضيئة (أكريليك وإستانلس)، واللافتات الداخلية بأمتن الخامات في القاهرة والمحافظات.
                 </p>
+                <a href="signage-cladding.html" style="color: var(--gold-main); font-weight: bold; text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px;">
+                    تفاصيل تنفيذ الكلادينج واللافتات المضيئة <i class="fas fa-arrow-left"></i>
+                </a>
             </div>
 
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
@@ -540,11 +556,16 @@
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
                 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                     <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--royal-blue);"></i>
-                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">تجهيز المعارض والستاندات والرول أب</h3>
+                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">
+                        <a href="signage-cladding.html" style="color: inherit; text-decoration: none;">تجهيز المعارض والستاندات والرول أب</a>
+                    </h3>
                 </div>
-                <p style="margin: 0; line-height: 1.75; color: var(--text-muted);">
+                <p style="margin: 0 0 15px 0; line-height: 1.75; color: var(--text-muted);">
                     ظهور مشرف لشركتك في كل فعالية؛ نوفر كافة ستاندات العرض (رول أب، بوب أب، إكس بانر) بالإضافة إلى طباعة التيشيرتات والكابات المطرزة وشنط القماش للمعارض والمؤتمرات.
                 </p>
+                <a href="signage-cladding.html" style="color: var(--gold-main); font-weight: bold; text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px;">
+                    استكشف حلول المعارض والستاندات <i class="fas fa-arrow-left"></i>
+                </a>
             </div>
 
         </div>
@@ -571,14 +592,14 @@
             <a href="corporate-gifts.html" class="btn-main">تصفح المواصفات</a>
         </div>
         <div class="card" style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 25px; text-align: center;">
-            <h3 style="color: var(--gold-main); margin-bottom: 10px;">نتائج مكتب وتقويم مكتبي</h3>
-            <p style="color: var(--text-muted); margin-bottom: 15px;">تصميم وطباعة نتائج مكتب هارد كفر وسلك لهدايا الشركات</p>
-            <a href="corporate-gifts.html" class="btn-main">تصفح المواصفات</a>
+            <h3 style="color: var(--gold-main); margin-bottom: 10px;">نتائج مكتب وطباعة أوفست</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">تصميم وطباعة نتائج مكتب هارد كفر وسلك وكتالوجات للشركات</p>
+            <a href="offset-printing.html" class="btn-main">تصفح المواصفات</a>
         </div>
         <div class="card" style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 25px; text-align: center;">
-            <h3 style="color: var(--gold-main); margin-bottom: 10px;">كابات مطرزة وشنط قماش ومجات حرارية</h3>
-            <p style="color: var(--text-muted); margin-bottom: 15px;">تجهيز المؤتمرات والمعارض وهدايا الموظفين والعملاء</p>
-            <a href="corporate-gifts.html" class="btn-main">تصفح المواصفات</a>
+            <h3 style="color: var(--gold-main); margin-bottom: 10px;">واجهات كلادينج ولافتات مضيئة</h3>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">تجهيز الفروع والمعارض وحروف الأكريليك والإستانلس</p>
+            <a href="signage-cladding.html" class="btn-main">تصفح المواصفات</a>
         </div>
     </main>
 
@@ -633,7 +654,9 @@
     <footer style="padding:25px 20px; text-align:center; background-color: var(--bg-primary); color: var(--text-muted); border-top: 1px solid var(--border-color); line-height: 1.8;">
         <div style="margin-bottom: 8px;">
             <a href="index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الرئيسية</a> |
-            <a href="corporate-gifts.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">هدايا الشركات الدعائية</a> |
+            <a href="corporate-gifts.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">هدايا الشركات</a> |
+            <a href="offset-printing.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الأوفست والديجيتال</a> |
+            <a href="signage-cladding.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الكلادينج واللافتات</a> |
             <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a>
         </div>
         <div><strong>فكرة للدعاية والإعلان</strong> | حلوان، القاهرة، مصر — هاتف: <a href="tel:01111049778" style="color: var(--gold-main); text-decoration: none;">01111049778</a> | سجل ضريبي: 471344052 (الفاتورة الإلكترونية متاحة)</div>
