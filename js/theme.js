@@ -129,3 +129,74 @@
     }
   });
 })();
+
+/* ===== شريط الإعلان: بيظهر في كل الصفحات اللي فيها الملف ده ===== */
+(function () {
+  var KEY = 'fk_settings_v1';
+  var EP = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
+  function cached() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safe(u) {
+    u = String(u || '').trim();
+    if (!u) return '';
+    if (/^https?:\/\//i.test(u) || u.charAt(0) === '/' || u.charAt(0) === '#') return u;
+    if (/^[A-Za-z0-9_.\-]+\.html([?#].*)?$/.test(u)) return u;
+    return '';
+  }
+  var bar = null;
+  function ensure() {
+    if (bar && document.body.contains(bar)) return bar;
+    bar = document.getElementById('fkAnn');
+    if (bar) return bar;
+    bar = document.createElement('div');
+    bar.id = 'fkAnn';
+    bar.className = 'fk-ann';
+    bar.style.display = 'none';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'إعلان');
+    bar.innerHTML = '<i class="fas fa-bullhorn fk-ann-ic" aria-hidden="true"></i>' +
+      '<div class="fk-ann-view"><div class="fk-ann-track" id="fkAnnTrack"></div></div>' +
+      '<button type="button" class="fk-ann-x" id="fkAnnX" aria-label="إغلاق الإعلان">✕</button>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    return bar;
+  }
+  function render() {
+    var st = cached(), a = st && st.announcement;
+    var text = a && a.text ? String(a.text).trim() : '';
+    var b = ensure(), track = document.getElementById('fkAnnTrack');
+    if (!track) return;
+    if (!a || !a.active || !text) {
+      b.style.display = 'none';
+      document.documentElement.classList.remove('fk-ann-on');
+      return;
+    }
+    var sig = 'fkAnnOff_' + (text + '|' + (a.title || '')).slice(0, 80).replace(/\s+/g, '_');
+    try { if (localStorage.getItem(sig) === '1') { b.style.display = 'none'; document.documentElement.classList.remove('fk-ann-on'); return; } } catch (e) {}
+    var line = (a.title ? '<b class="fk-ann-title">' + esc(a.title) + '</b> ' : '') + esc(text);
+    var href = safe(a.link);
+    if (href) line += ' <a class="fk-ann-link" href="' + esc(href) + '">' + esc(a.link_label || 'اعرف أكتر') + '</a>';
+    track.innerHTML = '<span class="fk-ann-item">' + line + '</span><span class="fk-ann-item" aria-hidden="true">' + line + '</span>';
+    track.style.animationDuration = Math.max(12, Math.min(45, Math.round(6 + text.length * 0.22))) + 's';
+    b.style.display = 'flex';
+    document.documentElement.classList.add('fk-ann-on');
+    var x = document.getElementById('fkAnnX');
+    if (x) x.onclick = function () {
+      try { localStorage.setItem(sig, '1'); } catch (e) {}
+      b.style.display = 'none';
+      document.documentElement.classList.remove('fk-ann-on');
+    };
+    if (window.I18N) I18N.refresh();
+  }
+  function boot() {
+    render();
+    if (window.Store) { document.addEventListener('fekrah:settings', render); return; }
+    // الصفحات اللي مفيهاش store.js: بنجيب الإعدادات مرة واحدة وبنحفظها
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    fetch(EP + '?action=products&t=' + Date.now(), ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(t); if (j && j.ok && j.settings) { try { localStorage.setItem(KEY, JSON.stringify(j.settings)); } catch (e) {} render(); } })
+      .catch(function () { clearTimeout(t); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

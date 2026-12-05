@@ -473,6 +473,7 @@ body.white-mode::before{opacity:.07}
         </nav>
     </header>
 
+
     <!-- قسم خدماتنا المتكاملة -->
     <section id="our-services" class="core-services" style="padding: 70px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
         <h2 style="color: var(--gold-main); font-size: 2.1rem; margin-bottom: 12px; text-align: center;">خدماتنا في الدعاية للشركات: طباعة أوفست وديجيتال وهدايا مخصصة</h2>
@@ -742,6 +743,7 @@ body.white-mode::before{opacity:.07}
                                 <img src="${p.images[0]}" loading="lazy" alt="${p.name} - فكرة للدعاية والإعلان" style="max-width: 100%; border-radius: 8px;" onerror="this.onerror=null;this.src='logo-main.png'">
                             </div>
                             <h3 style="color: var(--gold-main); margin-bottom: 15px;">${p.name}</h3>
+                            <div class="fk-price">${(Number(p.price) > 0 && window.Store && Store.money) ? Store.money(p.price) : '&nbsp;'}</div>
                             <a href="product-details.html?type=${encodeURIComponent(key)}" class="btn-main">اطلب الآن</a>
                         </div>`;
                 });

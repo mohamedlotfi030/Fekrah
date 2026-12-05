@@ -12,8 +12,15 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تفاصيل المنتج | فكرة</title>
-    <meta name="robots" content="noindex, follow">
-    <meta name="description" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
+    <meta name="robots" id="fkRobots" content="index, follow">
+    <meta name="description" id="fkDesc" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
+    <link rel="canonical" id="fkCanonical" href="https://fekrah-adv.com/product-details.html">
+    <meta property="og:type" content="product">
+    <meta property="og:site_name" content="فكرة للدعاية والإعلان">
+    <meta property="og:title" id="fkOgTitle" content="تفاصيل المنتج | فكرة">
+    <meta property="og:description" id="fkOgDesc" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
+    <meta property="og:url" id="fkOgUrl" content="https://fekrah-adv.com/product-details.html">
+    <meta property="og:image" id="fkOgImage" content="https://fekrah-adv.com/logo-main.png">
     
     <link rel="icon" type="image/png" href="logo-main.png">
     
@@ -138,6 +145,7 @@ body.white-mode::before{opacity:.07}
 
         <div style="flex:1; min-width:280px;">
             <h1 id="pName" style="color:#00bcd4; margin-bottom:20px; font-size: 2rem;">تحميل...</h1>
+            <div id="pPrice" style="display:none; color:#d49b27; font-size:1.35rem; font-weight:800; margin:-6px 0 18px;"></div>
             
             <div class="selection-group">
                 <label style="display:block; margin-bottom:10px; color:#aaa;">المقاس / الحجم:</label>
@@ -186,6 +194,20 @@ body.white-mode::before{opacity:.07}
         }
 
         let slideTimer = null;
+
+        // ضبط عنوان الصفحة والوصف والكانونيكال لكل منتج (عشان جوجل يفهرس كل منتج لوحده)
+        function setMeta(o) {
+            o = o || {};
+            var set = function (id, attr, val) { var el = document.getElementById(id); if (el && val) el.setAttribute(attr, val); };
+            set('fkCanonical', 'href', o.canonical);
+            set('fkRobots', 'content', o.robots);
+            set('fkDesc', 'content', o.desc);
+            set('fkOgTitle', 'content', o.title);
+            set('fkOgDesc', 'content', o.desc);
+            set('fkOgUrl', 'content', o.canonical);
+            set('fkOgImage', 'content', o.image);
+        }
+
         function renderProduct() {
             const productType = new URLSearchParams(window.location.search).get('type');
             const product = Products[productType];
@@ -193,6 +215,24 @@ body.white-mode::before{opacity:.07}
             const lang = (window.I18N && I18N.lang) || 'ar';
             document.getElementById('pName').innerText = product.name;
             document.title = product.name + ' | فكرة';
+            var priceBox = document.getElementById('pPrice');
+            if (priceBox) {
+                var priceTxt = (Number(product.price) > 0 && window.Store && Store.money) ? ('السعر: ' + Store.money(product.price)) : '';
+                priceBox.textContent = priceTxt;
+                priceBox.style.display = priceTxt ? 'block' : 'none';
+            }
+            var absImg = 'https://fekrah-adv.com/logo-main.png';
+            try { absImg = new URL(product.images[0], window.location.href).href; } catch (e0) {}
+            var descTxt = String(product.desc || '').replace(/\s+/g, ' ').trim();
+            if (!descTxt) descTxt = 'اطلب ' + product.name + ' من فكرة للدعاية والإعلان في القاهرة: طباعة وتسليم سريع وفاتورة إلكترونية.';
+            if (descTxt.length > 158) descTxt = descTxt.slice(0, 155).replace(/[\s,،]+$/, '') + '...';
+            setMeta({
+                canonical: 'https://fekrah-adv.com/product-details.html?type=' + encodeURIComponent(productType),
+                robots: 'index, follow',
+                desc: descTxt,
+                title: product.name + ' | فكرة',
+                image: absImg
+            });
             document.getElementById('mainPImg').src = product.images[0];
             document.getElementById('mainPImg').onerror = function () { this.onerror = null; this.src = 'logo-main.png'; };
 
@@ -224,6 +264,14 @@ body.white-mode::before{opacity:.07}
             return true;
         }
         function showNotFound() {
+            document.title = 'المنتج غير موجود | فكرة';
+            setMeta({
+                canonical: 'https://fekrah-adv.com/',
+                robots: 'noindex, follow',
+                desc: 'الصفحة غير موجودة - فكرة للدعاية والإعلان',
+                title: 'المنتج غير موجود | فكرة',
+                image: 'https://fekrah-adv.com/logo-main.png'
+            });
             document.getElementById('productView').innerHTML = '<h2 style="text-align:center; width:100%; margin-top:100px;">المنتج غير موجود</h2>';
             if (window.I18N) I18N.refresh();
         }

@@ -78,7 +78,9 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   <div class="wrap">
     <div class="bar">
       <button class="btn main" id="addBtn">+ إضافة منتج</button>
+      <button class="btn sm" id="annBtn">الإعلان / العرض</button>
       <button class="btn sm" id="reloadBtn">تحديث القائمة</button>
+      <button class="btn sm" id="sitemapBtn">لينكات المنتجات للسايت ماب</button>
       <span class="grow"></span>
       <button class="btn sm" id="importBtn" style="display:none">نقل المنتجات الحالية للشيت</button>
     </div>
@@ -97,6 +99,11 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     <div class="row2">
       <div><label>وصف بالعربي (اختياري)</label><textarea id="fDescAr"></textarea></div>
       <div><label>وصف بالإنجليزي</label><textarea id="fDescEn" dir="ltr" style="text-align:left"></textarea></div>
+    </div>
+    <div>
+      <label>السعر (اختياري)</label>
+      <input type="number" id="fPrice" min="0" step="1" dir="ltr" placeholder="مثال: 250" style="max-width:220px">
+      <div class="hint">اتركه فاضي لو السعر بيتحدد بالطلب. السعر بيظهر في الرئيسية وصفحة المنتج للعرض بس، ومش بيدخل في السلة ولا الطلب. العملة بتتظبط من زرار "الإعلان / العرض".</div>
     </div>
     <label>الصور</label>
     <div class="imgs" id="imgs"></div>
@@ -123,6 +130,26 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     </div>
   </div>
 </div>
+<div class="modal" id="annModal">
+  <div class="sheet">
+    <h2>الإعلان / العرض في الصفحة الرئيسية</h2>
+    <label class="chk"><input type="checkbox" id="aActive"> <span>شريط الإعلان ظاهر في الموقع</span></label>
+    <div><label>عنوان قصير (اختياري)</label><input type="text" id="aTitle" maxlength="120" placeholder="خصم 15%"></div>
+    <div><label>نص الإعلان *</label><textarea id="aText" maxlength="400" placeholder="خصم 15% على الكروت الشخصية لحد آخر الشهر..."></textarea>
+      <div class="hint">النص بيمشي في شريط متحرك في أول الصفحة الرئيسية، والشريط بيفضل ظاهر وانت بتنزل في الصفحة.</div>
+    </div>
+    <div class="row2">
+      <div><label>لينك (اختياري)</label><input type="url" id="aLink" dir="ltr" placeholder="https://... أو business-cards.html"></div>
+      <div><label>نص اللينك</label><input type="text" id="aLabel" maxlength="60" placeholder="اطلب العرض"></div>
+    </div>
+    <div><label>عملة الأسعار</label><input type="text" id="aCur" maxlength="12" placeholder="ج.م" style="max-width:160px">
+      <div class="hint">مثال: ج.م أو EGP. بتتطبق على كل الأسعار اللي بتظهر في الموقع.</div>
+    </div>
+    <div class="msg" id="aMsg"></div>
+    <div class="foot"><button class="btn main" id="aSave">حفظ</button><button class="btn" id="aCancel">إلغاء</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="js/products.js"></script>
@@ -131,6 +158,8 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   var URL_ = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
   var token = sessionStorage.getItem('fkAdminTok') || '';
   var products = [];
+  var settings = { currency: 'ج.م', announcement: { active: false, title: '', text: '', link: '', link_label: '' } };
+  function priceFmt(n) { return (Number(n) || 0).toLocaleString('en-US') + ' ' + (settings.currency || 'ج.م'); }
   var editing = null; // {id|null, images:[]}
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -164,7 +193,10 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   }
   $('logoutBtn').onclick = function () { logout(false); };
 
-  function showApp() { $('loginView').style.display = 'none'; $('appView').style.display = 'block'; load(); }
+  function showApp() { $('loginView').style.display = 'none'; $('appView').style.display = 'block'; load(); loadSettings(); }
+  function loadSettings() {
+    api('admin_settings_get').then(function (j) { if (j && j.ok && j.settings) { settings = j.settings; render(); } });
+  }
   function load() {
     $('list').innerHTML = '<div class="empty">جاري التحميل...</div>';
     api('admin_list').then(function (j) {
@@ -173,6 +205,28 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     });
   }
   $('reloadBtn').onclick = load;
+
+  // يجهّز بلوكات السايت ماب للمنتجات الظاهرة، عشان تتلصق في sitemap.xml بعد أي إضافة أو حذف
+  $('sitemapBtn').onclick = function () {
+    var today = new Date().toISOString().slice(0, 10);
+    var xml = products.filter(function (p) { return p.active; }).map(function (p) {
+      return '  <url>\n    <loc>https://fekrah-adv.com/product-details.html?type=' + p.id + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>';
+    }).join('\n');
+    var text = '<!-- منتجات لوحة التحكم -->\n' + xml;
+    function showText() {
+      var ta = document.getElementById('smOut');
+      if (!ta) {
+        ta = document.createElement('textarea'); ta.id = 'smOut'; ta.dir = 'ltr';
+        ta.style.cssText = 'width:100%;height:170px;margin-top:10px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px;font-size:.75rem';
+        document.querySelector('.bar').appendChild(ta);
+      }
+      ta.value = text; ta.focus(); ta.select();
+      toast('انسخ النص ده وحطه في sitemap.xml مكان قسم المنتجات');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('اتنسخ. الصقه في sitemap.xml'); }, showText);
+    } else { showText(); }
+  };
 
   function render() {
     var box = $('list');
@@ -185,7 +239,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     products.forEach(function (p, i) {
       var d = document.createElement('div'); d.className = 'card' + (p.active ? '' : ' hidden');
       d.innerHTML = '<img class="thumb" alt="" src="' + esc(p.images[0] || 'logo-main.png') + '" onerror="this.src=\'logo-main.png\'">' +
-        '<div class="info"><b>' + esc(p.name) + (p.active ? '' : '<span class="badge">مخفي</span>') + '</b><small dir="ltr" style="text-align:right">' + esc(p.name_en || '-') + '</small><small>' + p.images.length + ' صورة</small></div>' +
+        '<div class="info"><b>' + esc(p.name) + (p.active ? '' : '<span class="badge">مخفي</span>') + '</b><small dir="ltr" style="text-align:right">' + esc(p.name_en || '-') + '</small>' + (Number(p.price) > 0 ? '<small style="color:#d49b27">' + priceFmt(p.price) + '</small>' : '<small style="color:#64748b">من غير سعر</small>') + '<small>' + p.images.length + ' صورة</small></div>' +
         '<div class="acts"></div>';
       var acts = d.querySelector('.acts');
       function b(txt, cls, fn, dis) { var x = document.createElement('button'); x.className = 'btn sm ' + (cls || ''); x.textContent = txt; x.disabled = !!dis; x.onclick = fn; acts.appendChild(x); }
@@ -241,6 +295,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     $('fSizesAr').value = p ? p.options.sizes.join('\n') : ''; $('fSizesEn').value = p ? p.options.sizes_en.join('\n') : '';
     $('fTypesAr').value = p ? p.options.types.join('\n') : ''; $('fTypesEn').value = p ? p.options.types_en.join('\n') : '';
     $('fActive').checked = p ? p.active : true;
+    $('fPrice').value = (p && Number(p.price) > 0) ? p.price : '';
     $('mMsg').textContent = ''; $('mMsg').className = 'msg';
     drawImgs(); $('modal').classList.add('open');
   }
@@ -300,13 +355,44 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     var prod = {
       id: editing.id, order: editing.order, active: $('fActive').checked, name_ar: name, name_en: $('fNameEn').value.trim(),
       desc_ar: $('fDescAr').value.trim(), desc_en: $('fDescEn').value.trim(), images: editing.images,
-      sizes_ar: sizes.length ? sizes : ['قياسي'], sizes_en: lines('fSizesEn'), types_ar: types.length ? types : ['عادي'], types_en: lines('fTypesEn')
+      sizes_ar: sizes.length ? sizes : ['قياسي'], sizes_en: lines('fSizesEn'), types_ar: types.length ? types : ['عادي'], types_en: lines('fTypesEn'),
+      price: Number($('fPrice').value) > 0 ? Number($('fPrice').value) : 0
     };
     $('saveBtn').disabled = true; $('mMsg').className = 'msg'; $('mMsg').textContent = 'جاري الحفظ...';
     api('admin_save', { product: prod }).then(function (r) {
       $('saveBtn').disabled = false;
       if (r && r.ok) { products = r.products; render(); $('modal').classList.remove('open'); toast('اتحفظ'); }
       else { $('mMsg').className = 'msg err'; $('mMsg').textContent = (r && r.message) || 'فشل الحفظ'; }
+    });
+  };
+
+  // ----- الإعلان / الإعدادات -----
+  $('annBtn').onclick = function () {
+    var a = settings.announcement || {};
+    $('aActive').checked = !!a.active;
+    $('aTitle').value = a.title || '';
+    $('aText').value = a.text || '';
+    $('aLink').value = a.link || '';
+    $('aLabel').value = a.link_label || '';
+    $('aCur').value = settings.currency || 'ج.م';
+    $('aMsg').textContent = ''; $('aMsg').className = 'msg';
+    $('annModal').classList.add('open');
+  };
+  $('aCancel').onclick = function () { $('annModal').classList.remove('open'); };
+  $('aSave').onclick = function () {
+    var text = $('aText').value.trim();
+    if ($('aActive').checked && !text) { $('aMsg').className = 'msg err'; $('aMsg').textContent = 'اكتب نص الإعلان الأول'; return; }
+    $('aSave').disabled = true; $('aMsg').className = 'msg'; $('aMsg').textContent = 'جاري الحفظ...';
+    api('admin_settings_save', { settings: {
+      currency: $('aCur').value.trim() || 'ج.م',
+      announcement: {
+        active: $('aActive').checked, title: $('aTitle').value.trim(), text: text,
+        link: $('aLink').value.trim(), link_label: $('aLabel').value.trim()
+      }
+    } }).then(function (r) {
+      $('aSave').disabled = false;
+      if (r && r.ok) { settings = r.settings || settings; render(); $('annModal').classList.remove('open'); toast('اتحفظ'); }
+      else { $('aMsg').className = 'msg err'; $('aMsg').textContent = (r && r.message) || 'فشل الحفظ'; }
     });
   };
 

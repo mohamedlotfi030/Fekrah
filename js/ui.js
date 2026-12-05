@@ -27,15 +27,26 @@ const UI = {
             container.innerHTML = '<p style="text-align:center; color:#888; padding:40px 0;">السلة فارغة</p>';
             return;
         }
-        container.innerHTML = Cart.items.map((item, i) => `
+        const total = Cart.total();
+        const unpriced = Cart.unpricedCount();
+        const footer = (total > 0 || unpriced > 0) ? `
+            <div style="border-top:1px solid #333; margin-top:6px; padding-top:12px; color:#fff;">
+                ${total > 0 ? '<div style="display:flex; justify-content:space-between; font-weight:800; color:#d49b27;"><span>الإجمالي:</span><span>' + Cart.money(total) + '</span></div>' : ''}
+                ${unpriced > 0 ? '<div style="color:#94a3b8; font-size:.8rem; margin-top:6px;">' + unpriced + ' منتج سعره عند الطلب، مش محسوب في الإجمالي.</div>' : ''}
+            </div>` : '';
+        container.innerHTML = Cart.items.map((item, i) => {
+            const line = (Number(item.price) > 0) ? Cart.money(Number(item.price) * (Number(item.qty) || 1)) : 'السعر عند الطلب';
+            return `
             <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #222; padding:12px 0;">
                 <img src="${item.image}" width="50" style="background:#fff; border-radius:5px;">
                 <div style="flex:1; color:#fff;">
                     <div style="font-size:0.9rem;">${item.name}</div>
                     <small style="color:#00bcd4;"><span>${item.size}</span> - <span>${item.option}</span> - <span>الكمية:</span> ${item.qty || 1}</small>
+                    <div style="font-size:.85rem; color:${(Number(item.price) > 0) ? '#d49b27' : '#94a3b8'}; margin-top:4px;">${line}</div>
                 </div>
                 <button onclick="Cart.remove(${i})" style="background:none; border:none; color:#ff4444; cursor:pointer; font-size:1.1rem;">✕</button>
-            </div>`).join('');
+            </div>`;
+        }).join('') + footer;
     },
 
     updateCartBadge() {

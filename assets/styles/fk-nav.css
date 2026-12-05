@@ -68,3 +68,32 @@ html.fk-en .fa-arrow-right::before{content:"\f060"}
 body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--text-primary:#0f172a;--text-muted:#475569}
 body.white-mode .service-hero{background:linear-gradient(180deg,#ffffff,#eef2f7)!important}
 body.white-mode .btn-gold{color:#0b1220!important}
+
+/* ===== شريط الإعلان المتحرك (بيتحكم فيه من لوحة التحكم) ===== */
+:root { --fk-ann-h: 40px; }
+.fk-ann {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 6000;
+  display: flex; align-items: center; gap: 10px;
+  height: var(--fk-ann-h); padding: 0 10px;
+  background: linear-gradient(90deg, #d49b27, #f2c75c 45%, #d49b27);
+  color: #111; border-bottom: 1px solid rgba(0,0,0,.25);
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  direction: ltr;
+}
+.fk-ann-ic { color: #111; font-size: 1rem; flex: 0 0 auto; animation: fkAnnPulse 1.6s ease-in-out infinite; }
+.fk-ann-view { flex: 1 1 auto; overflow: hidden; position: relative; height: 100%; display: flex; align-items: center; }
+.fk-ann-track { display: flex; white-space: nowrap; will-change: transform; animation-name: fkAnnScroll; animation-timing-function: linear; animation-iteration-count: infinite; }
+.fk-ann-item { direction: rtl; unicode-bidi: isolate; padding-inline-end: 3rem; font-weight: 700; font-size: .95rem; }
+.fk-ann-title { font-weight: 800; }
+.fk-ann-link { color: #111; text-decoration: underline; font-weight: 800; }
+.fk-ann-x { flex: 0 0 auto; background: rgba(0,0,0,.15); border: 0; color: #111; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: .8rem; line-height: 1; }
+.fk-ann:hover .fk-ann-track { animation-play-state: paused; }
+@keyframes fkAnnScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fkAnnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+html.fk-ann-on body { padding-top: var(--fk-ann-h) !important; }
+html.fk-ann-on .header { top: var(--fk-ann-h) !important; }
+@media (max-width: 600px) { :root { --fk-ann-h: 38px; } .fk-ann-item { font-size: .85rem; } }
+@media (prefers-reduced-motion: reduce) { .fk-ann-track { animation: none; justify-content: center; } .fk-ann-ic { animation: none; } }
+
+/* ===== سعر المنتج ===== */
+.fk-price { color: var(--gold-main, #d49b27); font-weight: 800; font-size: 1.05rem; margin: 0 0 12px; direction: rtl; min-height: 1.35rem; }

@@ -177,6 +177,8 @@ body.white-mode::before{opacity:.07}
     <div class="checkout-container">
         <h2 style="text-align:center; margin-bottom:30px; color: #00bcd4;">تأكيد الطلب</h2>
         
+        <div id="orderSummary" style="max-width:640px;margin:0 auto 25px;background:#111;border:1px solid #333;border-radius:12px;padding:16px;display:none"></div>
+
         <div id="formSection">
             <input type="text" id="custName" placeholder="الاسم بالكامل" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
             <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
@@ -220,6 +222,29 @@ body.white-mode::before{opacity:.07}
         if (localStorage.getItem('siteColor') === 'white') {
             document.body.classList.add('white-mode');
         }
+
+        function renderSummary() {
+            var box = document.getElementById('orderSummary');
+            if (!box || typeof Cart === 'undefined') return;
+            var items = Cart.items || [];
+            if (!items.length) return;
+            var rows = items.map(function (it) {
+                var line = (Number(it.price) > 0) ? Cart.money(Number(it.price) * (Number(it.qty) || 1)) : 'السعر عند الطلب';
+                return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #222;color:#fff;font-size:.92rem;">' +
+                    '<span>' + it.name + ' <small style="color:#00bcd4">× ' + (it.qty || 1) + '</small></span>' +
+                    '<span style="color:' + ((Number(it.price) > 0) ? '#d49b27' : '#94a3b8') + '">' + line + '</span></div>';
+            }).join('');
+            var total = Cart.total(), unpriced = Cart.unpricedCount();
+            box.innerHTML = '<h3 style="color:#00bcd4;margin-bottom:10px;font-size:1rem;">ملخص الطلب</h3>' + rows +
+                (total > 0 ? '<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;color:#d49b27;"><span>الإجمالي:</span><span>' + Cart.money(total) + '</span></div>' : '') +
+                (unpriced > 0 ? '<div style="color:#94a3b8;font-size:.8rem;margin-top:6px;">' + unpriced + ' منتج سعره عند الطلب، مش محسوب في الإجمالي.</div>' : '');
+            box.style.display = 'block';
+        }
+        // السلة بتتحمّل من المتصفح، وصفحة إتمام الطلب مفيهاش ui.js فبنستخدم reload
+        if (typeof Cart !== 'undefined') {
+            if (typeof Cart.reload === 'function') Cart.reload(); else Cart.items = JSON.parse(localStorage.getItem('fekra_cart')) || [];
+        }
+        renderSummary();
 
         async function handleOrder(method) {
             const name = document.getElementById('custName').value;
