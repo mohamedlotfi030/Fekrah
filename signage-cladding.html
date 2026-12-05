@@ -2,6 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WE9TW1V3DB');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>شركات كلادينج ولافتات مضيئة وتجهيز معارض في القاهرة | فكرة</title>
     <meta name="description" content="تنفيذ واجهات كلادينج (ACP)، حروف بارزة مضيئة أكريليك وإستانلس، وتجهيز أجنحة المعارض وستاندات الرول أب للشركات والمحلات في القاهرة ومصر. سجل ضريبي 471344052.">
@@ -373,6 +381,17 @@
         body.white-mode .logo { background-color: var(--bg-primary); padding: 4px 12px; border-radius: 8px; }
         body.white-mode .logo img { mix-blend-mode: normal; }
     </style>
+<style id="fekrah-watermark">
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
+body.white-mode::before{opacity:.07}
+@media print{body::before{display:none}}
+</style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="فكرة">
 </head>
 <body>
 
@@ -573,6 +592,7 @@
             <a href="signage-cladding.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الكلادينج واللافتات</a> |
             <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a>
         </div>
+        <div style="margin-bottom: 8px; font-size: 0.92rem;"><strong>منتجاتنا:</strong> <a href="car-sunshade-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">شماسي السيارات الدعائية</a> | <a href="branded-mugs.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">المجات الحرارية</a> | <a href="promotional-caps.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكابات المطرزة</a> | <a href="notebooks-diaries.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">نتائج المكتب والأجندات</a> | <a href="roll-up-banner.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">رول أب وستاندات</a> | <a href="business-cards.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكروت الشخصية</a> | <a href="tote-bags.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الشنط القماش والدعائية</a></div>
         <div><strong>فكرة للدعاية والإعلان</strong> | حلوان، القاهرة، مصر — هاتف / واتساب: <a href="tel:+201041349663" style="color: var(--gold-main); text-decoration: none;">01041349663</a> | سجل ضريبي: 471344052 (الفاتورة الإلكترونية متاحة)</div>
         <div style="font-size: 0.9rem; margin-top: 5px;">© جميع الحقوق محفوظة لدى فكرة للدعاية والإعلان 2026</div>
     </footer>
@@ -585,6 +605,21 @@
         if (localStorage.getItem('siteColor') === 'white') {
             document.body.classList.add('white-mode');
         }
+    </script>
+    <script src="/js/extras.js" defer></script>
+    <script>
+    // تتبع نقرات واتساب والاتصال في Google Analytics
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var h = a.getAttribute('href') || '';
+        var t = (a.textContent || '').trim().slice(0, 60);
+        if (h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp.com') > -1) {
+            gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: t });
+        } else if (h.indexOf('tel:') === 0) {
+            gtag('event', 'phone_click', { page_path: location.pathname, link_text: t });
+        }
+    });
     </script>
 </body>
 </html>

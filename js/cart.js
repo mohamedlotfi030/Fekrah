@@ -14,7 +14,8 @@ const Cart = {
             image: product.images[0],
             size: document.getElementById("pSize")?.value || "قياسي",
             option: document.getElementById("pOpt")?.value || "عادي",
-            qty: 1
+            qty: Math.max(1, Math.min(100000, parseInt(document.getElementById("pQty")?.value, 10) || 1)),
+            notes: (document.getElementById("pNotes")?.value || "").trim().slice(0, 500)
         };
         this.items.push(item);
         this.save();

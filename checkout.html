@@ -2,8 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WE9TW1V3DB');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تأكيد الطلب | فكرة</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="صفحة تأكيد الطلب - فكرة للدعاية والإعلان">
     <link rel="icon" type="image/png" href="logo-main.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="assets/styles/style.css">
@@ -128,6 +138,17 @@
             color: #333333 !important;
         }
     </style>
+<style id="fekrah-watermark">
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
+body.white-mode::before{opacity:.07}
+@media print{body::before{display:none}}
+</style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="فكرة">
 </head>
 <body style="background:#000; color:#fff; padding: 0;">
 
@@ -148,7 +169,8 @@
         
         <div id="formSection">
             <input type="text" id="custName" placeholder="الاسم بالكامل" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
-            <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:25px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
+            <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
+            <input type="email" id="custEmail" placeholder="البريد الإلكتروني (اختياري)" class="input-field" dir="ltr" style="margin-bottom:25px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px; text-align:right;">
 
             <button onclick="handleOrder('whatsapp')" class="btn-wa">
                 <i class="fab fa-whatsapp"></i> طلب عبر واتساب
@@ -198,10 +220,16 @@
                 return;
             }
 
+            const email = (document.getElementById('custEmail').value || '').trim();
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                alert("البريد الإلكتروني غير صحيح، اكتبه صح أو سيبه فاضي");
+                return;
+            }
+
             if(method === 'whatsapp') {
                 document.getElementById('formSection').style.display = 'none';
                 document.getElementById('loading').style.display = 'block';
-                API.sendOrderWhatsApp(name, phone);
+                API.sendOrderWhatsApp(name, phone, email);
             } else {
                 document.getElementById('phonePopup').style.display = 'flex';
             }
@@ -211,6 +239,7 @@
             const extraPhone = document.getElementById('extraPhone').value;
             const name = document.getElementById('custName').value;
             const phone = document.getElementById('custPhone').value;
+            const email = (document.getElementById('custEmail').value || '').trim();
 
             if(!extraPhone || extraPhone.length < 10) {
                 alert("من فضلك أدخل رقم صحيح للتواصل");
@@ -221,7 +250,7 @@
             document.getElementById('formSection').style.display = 'none';
             document.getElementById('loading').style.display = 'block';
 
-            const success = await API.submitToSheet(name, phone + " | رقم إضافي: " + extraPhone);
+            const success = await API.submitToSheet(name, phone + " | رقم إضافي: " + extraPhone, email);
             if(success) {
                 alert("تم استلام طلبك بنجاح! سنتواصل معك قريباً.");
                 localStorage.removeItem('fekra_cart');
@@ -232,6 +261,21 @@
                 document.getElementById('loading').style.display = 'none';
             }
         }
+    </script>
+    <script src="/js/extras.js" defer></script>
+    <script>
+    // تتبع نقرات واتساب والاتصال في Google Analytics
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var h = a.getAttribute('href') || '';
+        var t = (a.textContent || '').trim().slice(0, 60);
+        if (h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp.com') > -1) {
+            gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: t });
+        } else if (h.indexOf('tel:') === 0) {
+            gtag('event', 'phone_click', { page_path: location.pathname, link_text: t });
+        }
+    });
     </script>
 </body>
 </html>

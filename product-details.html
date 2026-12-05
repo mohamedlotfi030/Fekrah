@@ -2,8 +2,18 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WE9TW1V3DB');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تفاصيل المنتج | فكرة</title>
+    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
     
     <link rel="icon" type="image/png" href="logo-main.png">
     
@@ -66,6 +76,17 @@
             border-bottom-color: #eeeeee !important;
         }
     </style>
+<style id="fekrah-watermark">
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
+body.white-mode::before{opacity:.07}
+@media print{body::before{display:none}}
+</style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="فكرة">
 </head>
 <body style="background: #000; color:white; padding-bottom: 50px;">
 
@@ -102,7 +123,7 @@
 
     <div class="product-container" id="productView" style="display:flex; flex-wrap:wrap; gap:30px; padding:40px 5%;">
         <div style="flex:1; min-width:280px; background:white; border-radius:15px; padding:20px; display:flex; justify-content:center; align-items:center; overflow:hidden; height:360px; border: 1px solid #333;">
-            <img id="mainPImg" src="" style="max-width:100%; max-height:100%; object-fit:contain; transition: opacity 0.4s ease-in-out;">
+            <img id="mainPImg" src="" alt="منتج من فكرة للدعاية والإعلان" style="max-width:100%; max-height:100%; object-fit:contain; transition: opacity 0.4s ease-in-out;">
         </div>
 
         <div style="flex:1; min-width:280px;">
@@ -115,11 +136,15 @@
                 <label style="display:block; margin-bottom:10px; color:#aaa;">نوع الخامة / الطباعة:</label>
                 <select id="pOpt" class="input-field" style="margin-bottom:20px; width: 100%;"></select>
 
+                <label style="display:block; margin-bottom:10px; color:#aaa;">الكمية:</label>
+                <input type="number" id="pQty" value="1" min="1" max="100000" inputmode="numeric" class="input-field" style="margin-bottom:20px; width: 100%;">
+
                 <label style="display:block; margin-bottom:10px; color:#aaa;">ملاحظاتك (اختياري):</label>
                 <textarea id="pNotes" placeholder="أضف أي تفاصيل أخرى تريدها هنا..." class="input-field" style="height:100px; resize:none; width: 100%;"></textarea>
             </div>
 
             <button id="addBtn" class="btn-main" style="width:100%; margin: 30px 0 10px; padding:18px; font-size:1.1rem; border:none; cursor:pointer;">إضافة إلى السلة</button>
+            <a id="askLink" href="https://wa.me/201041349663" target="_blank" rel="noopener" style="display:block;text-align:center;color:#25d366;margin:8px 0 0;text-decoration:none;font-size:1rem;"><i class="fab fa-whatsapp"></i> اسأل عن المنتج ده</a>
             <button onclick="location.href='index.html'" style="width:100%; background:transparent; color:#888; border:1px solid #333; padding:12px; border-radius:8px; cursor:pointer; transition:0.3s;">العودة للمتجر</button>
         </div>
     </div>
@@ -170,6 +195,7 @@
                     UI.startProductSlideshow(productType);
                 }
 
+                document.getElementById('askLink').href = 'https://wa.me/201041349663?text=' + encodeURIComponent('مرحباً فكرة، عايز أسأل عن المنتج: ' + product.name);
                 document.getElementById('addBtn').onclick = () => {
                     Cart.add(productType);
                 };
@@ -177,6 +203,21 @@
                 document.getElementById('productView').innerHTML = '<h2 style="text-align:center; width:100%; margin-top:100px;">المنتج غير موجود</h2>';
             }
         });
+    </script>
+    <script src="/js/extras.js" defer></script>
+    <script>
+    // تتبع نقرات واتساب والاتصال في Google Analytics
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var h = a.getAttribute('href') || '';
+        var t = (a.textContent || '').trim().slice(0, 60);
+        if (h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp.com') > -1) {
+            gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: t });
+        } else if (h.indexOf('tel:') === 0) {
+            gtag('event', 'phone_click', { page_path: location.pathname, link_text: t });
+        }
+    });
     </script>
 </body>
 </html>

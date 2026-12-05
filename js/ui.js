@@ -32,7 +32,7 @@ const UI = {
                 <img src="${item.image}" width="50" style="background:#fff; border-radius:5px;">
                 <div style="flex:1; color:#fff;">
                     <div style="font-size:0.9rem;">${item.name}</div>
-                    <small style="color:#00bcd4;">${item.size} - ${item.option}</small>
+                    <small style="color:#00bcd4;">${item.size} - ${item.option} - الكمية: ${item.qty || 1}</small>
                 </div>
                 <button onclick="Cart.remove(${i})" style="background:none; border:none; color:#ff4444; cursor:pointer; font-size:1.1rem;">✕</button>
             </div>`).join('');
