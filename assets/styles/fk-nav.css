@@ -1,0 +1,70 @@
+/* فكرة: قائمة المنتجات + زرارين اللغة واللون + قائمة الموبايل */
+.header{gap:10px}
+.fk-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.fk-seg{display:inline-flex;border:1px solid #d49b27;border-radius:18px;overflow:hidden;background:rgba(15,23,42,.6)}
+.fk-seg button{background:transparent;color:#cbd5e1;border:0;padding:6px 11px;font:600 12px Tahoma,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px;line-height:1}
+.fk-seg button i{color:inherit!important;font-size:13px;margin:0!important}
+.fk-seg button.on{background:#d49b27;color:#0f172a}
+.fk-seg button.on span,.fk-seg button.on i{color:#0f172a!important}
+.fk-burger{display:none;background:transparent;border:1px solid #d49b27;color:#d49b27;border-radius:8px;width:38px;height:34px;font-size:17px;cursor:pointer}
+.fk-tools .nav-link{margin:0}
+
+/* قائمة منتجاتنا */
+.nav-dd{position:relative}
+.nav-dd-btn i.fa-chevron-down{font-size:.6rem!important;margin:2px 0 0!important}
+.nav-dd-menu{display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:-40px;min-width:270px;background:#111;border:1px solid #333;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.55);padding:6px;z-index:6000}
+.nav-dd.open .nav-dd-menu{display:block}
+@media (hover:hover) and (min-width:1201px){.nav-dd:hover .nav-dd-menu{display:block}}
+.nav-dd-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#e2e8f0;text-decoration:none;font-size:.9rem;border-radius:7px;white-space:nowrap}
+.nav-dd-menu a i{color:#00bcd4;width:20px;text-align:center}
+.nav-dd-menu a:hover{background:#1e293b;color:#d49b27}
+.nav-dd-menu a.all{border-top:1px solid #333;margin-top:4px;border-radius:0 0 7px 7px;color:#d49b27;font-weight:700}
+
+/* الوضع الفاتح */
+body.white-mode .fk-seg{background:#fff}
+body.white-mode .fk-seg button{color:#334155}
+body.white-mode .fk-seg button.on{background:#a67512;color:#fff}
+body.white-mode .fk-seg button.on span,body.white-mode .fk-seg button.on i{color:#fff!important}
+body.white-mode .fk-burger{color:#a67512;border-color:#a67512}
+body.white-mode .nav-dd-menu{background:#fff!important;border-color:#cbd5e1!important;box-shadow:0 12px 30px rgba(15,23,42,.18)}
+body.white-mode .nav-dd-menu a{color:#0f172a!important}
+body.white-mode .nav-dd-menu a:hover{background:#f1f5f9}
+body.white-mode .nav-dd-menu a.all{color:#a67512!important;border-top-color:#e2e8f0}
+body.white-mode .header{background:#f8fafc!important;border-bottom-color:#cbd5e1!important}
+body.white-mode .nav-group .nav-link,body.white-mode .nav-group .nav-link span{color:#0f172a!important}
+
+/* الإنجليزي: اتجاه من اليسار لليمين */
+html.fk-en [style*="text-align: right"],html.fk-en [style*="text-align:right"]{text-align:left!important}
+html.fk-en .fa-arrow-left::before{content:"\f061"}
+html.fk-en .fa-arrow-right::before{content:"\f060"}
+
+/* الموبايل والشاشات الصغيرة: قائمة تنزل من الهيدر */
+@media (max-width:1200px){
+  .header{flex-wrap:wrap}
+  .fk-burger{display:block}
+  .header .nav-group{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;flex-wrap:nowrap!important;align-items:stretch;gap:0;background:#111;border-bottom:2px solid #d49b27;max-height:calc(100vh - 70px);overflow-y:auto;padding:4px 0;box-shadow:0 14px 28px rgba(0,0,0,.5)}
+  body.white-mode .header .nav-group{background:#f8fafc}
+  .header.fk-open .nav-group{display:flex}
+  .header .nav-group>.nav-link,.header .nav-group .nav-dd-btn{flex-direction:row!important;justify-content:flex-start;gap:12px;padding:13px 5%;font-size:1rem!important;border-bottom:1px solid rgba(148,163,184,.18);width:100%}
+  .header .nav-group .nav-link i{margin:0!important;width:24px;text-align:center;font-size:1.1rem!important}
+  .nav-dd{width:100%}
+  .nav-dd-menu{position:static;box-shadow:none;border:0;border-radius:0;background:rgba(148,163,184,.08)!important;padding:0 0 4px;min-width:0}
+  .nav-dd-menu a{padding:12px 8%;font-size:.95rem}
+  .nav-dd-btn i.fa-chevron-down{margin-inline-start:auto!important}
+  .fk-tools .nav-link span:not(.cart-badge){display:none}
+  .fk-tools .nav-link{flex-direction:row}
+  .fk-tools .nav-link i{margin:0!important;font-size:1.25rem!important}
+}
+@media (max-width:480px){
+  .fk-seg button{padding:6px 8px;font-size:11px}
+  .fk-seg button span{display:none}
+  .fk-seg button[data-l]{font-size:12px}
+  .fk-tools{gap:5px}
+  .header{padding:10px 3%!important}
+  .logo img{height:34px!important}
+}
+
+/* الوضع الفاتح: توحيد الألوان في كل الصفحات (كانت بعض الأقسام تفضل غامقة) */
+body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--text-primary:#0f172a;--text-muted:#475569}
+body.white-mode .service-hero{background:linear-gradient(180deg,#ffffff,#eef2f7)!important}
+body.white-mode .btn-gold{color:#0b1220!important}

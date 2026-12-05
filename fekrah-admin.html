@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>لوحة تحكم فكرة</title>
+<link rel="icon" type="image/png" href="logo-main.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1220;color:#e2e8f0;font:15px/1.6 Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4%;background:#111827;border-bottom:1px solid #1f2937;position:sticky;top:0;z-index:10}
+.top h1{font-size:1.05rem;color:#d49b27}
+.btn{background:#1f2937;border:1px solid #334155;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:#d49b27}
+.btn.main{background:#d49b27;color:#0f172a;border-color:#d49b27}
+.btn.danger{color:#fca5a5;border-color:#7f1d1d}
+.btn.sm{padding:6px 10px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:default}
+.wrap{max-width:900px;margin:0 auto;padding:18px 4% 80px}
+.login{max-width:380px;margin:12vh auto;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:26px}
+.login h2{color:#d49b27;margin-bottom:6px}
+.login p{color:#94a3b8;font-size:.9rem;margin-bottom:16px}
+input[type=password],input[type=text],input[type=url],textarea{width:100%;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:#d49b27}
+textarea{min-height:84px;resize:vertical}
+.msg{margin-top:10px;font-size:.9rem;min-height:1.2em}
+.msg.err{color:#fca5a5}.msg.ok{color:#86efac}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar .grow{flex:1}
+.card{display:flex;gap:12px;align-items:center;background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px;margin-bottom:10px}
+.card.hidden{opacity:.55}
+.thumb{width:70px;height:70px;border-radius:8px;background:#fff;object-fit:contain;flex-shrink:0}
+.info{flex:1;min-width:0}
+.info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info small{color:#94a3b8;display:block}
+.badge{display:inline-block;background:#7f1d1d;color:#fecaca;border-radius:10px;padding:0 8px;font-size:.75rem;margin-inline-start:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:210px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:50;overflow-y:auto}
+.modal.open{display:block}
+.sheet{background:#111827;max-width:760px;margin:20px auto;border-radius:14px;border:1px solid #1f2937;padding:18px}
+.sheet h2{color:#d49b27;margin-bottom:12px;font-size:1.1rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:600}
+.hint{color:#94a3b8;font-size:.8rem;margin-top:2px}
+.imgs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.im{position:relative;width:92px;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:4px;text-align:center}
+.im img{width:100%;height:76px;object-fit:contain;background:#fff;border-radius:6px;display:block}
+.im .t{display:flex;justify-content:space-between;margin-top:3px}
+.im .t button{background:#1f2937;border:0;border-radius:5px;width:26px;height:24px;cursor:pointer;font-size:.8rem}
+.im.first{border-color:#d49b27}
+.im .tag{position:absolute;top:2px;inset-inline-start:2px;background:#d49b27;color:#0f172a;font-size:.65rem;padding:0 5px;border-radius:5px;font-weight:700}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px}
+.chk input{width:18px;height:18px}
+.foot{display:flex;gap:8px;justify-content:flex-start;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:#111827;border:1px solid #d49b27;border-radius:10px;padding:10px 14px;display:none;z-index:99;text-align:center}
+.empty{background:#111827;border:1px dashed #334155;border-radius:12px;padding:20px;text-align:center;color:#94a3b8}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.card{flex-wrap:wrap}.acts{max-width:none;width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <h2>لوحة تحكم فكرة</h2>
+  <p>دخول مخصص لصاحب الموقع فقط.</p>
+  <label for="pw" style="margin-top:0">الباسورد</label>
+  <input type="password" id="pw" autocomplete="current-password">
+  <button class="btn main" id="loginBtn" style="width:100%;margin-top:14px">دخول</button>
+  <div class="msg" id="loginMsg"></div>
+</div>
+
+<div id="appView" style="display:none">
+  <div class="top">
+    <h1>المنتجات</h1>
+    <div style="display:flex;gap:8px"><a class="btn sm" href="index.html" target="_blank" style="text-decoration:none;color:inherit">عرض الموقع</a><button class="btn sm" id="logoutBtn">خروج</button></div>
+  </div>
+  <div class="wrap">
+    <div class="bar">
+      <button class="btn main" id="addBtn">+ إضافة منتج</button>
+      <button class="btn sm" id="reloadBtn">تحديث القائمة</button>
+      <span class="grow"></span>
+      <button class="btn sm" id="importBtn" style="display:none">نقل المنتجات الحالية للشيت</button>
+    </div>
+    <div class="hint" style="margin-bottom:12px">الصورة الأولى هي الصورة الرئيسية للمنتج. التغييرات بتظهر في الموقع خلال دقائق قليلة (الموقع بيحفظ نسخة قصيرة المدى).</div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h2 id="mTitle">منتج</h2>
+    <div class="row2">
+      <div><label>الاسم بالعربي *</label><input type="text" id="fNameAr" maxlength="200"></div>
+      <div><label>الاسم بالإنجليزي</label><input type="text" id="fNameEn" maxlength="200" dir="ltr" style="text-align:left"></div>
+    </div>
+    <div class="row2">
+      <div><label>وصف بالعربي (اختياري)</label><textarea id="fDescAr"></textarea></div>
+      <div><label>وصف بالإنجليزي</label><textarea id="fDescEn" dir="ltr" style="text-align:left"></textarea></div>
+    </div>
+    <label>الصور</label>
+    <div class="imgs" id="imgs"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn sm" id="upBtn">رفع صور من الموبايل / الجهاز</button>
+      <input type="file" id="fileIn" accept="image/*" multiple style="display:none">
+      <input type="url" id="urlIn" placeholder="أو الصق رابط صورة https://..." dir="ltr" style="flex:1;min-width:180px">
+      <button class="btn sm" id="urlBtn">إضافة الرابط</button>
+    </div>
+    <div class="hint">الصور بتتصغّر تلقائياً قبل الرفع وبتتحفظ في فولدر "Fekrah Website Images" في درايف بتاعك.</div>
+    <div class="row2">
+      <div><label>المقاسات بالعربي (كل مقاس في سطر)</label><textarea id="fSizesAr"></textarea></div>
+      <div><label>المقاسات بالإنجليزي (نفس الترتيب)</label><textarea id="fSizesEn" dir="ltr" style="text-align:left"></textarea></div>
+    </div>
+    <div class="row2">
+      <div><label>الخامات / أنواع الطباعة بالعربي (كل نوع في سطر)</label><textarea id="fTypesAr"></textarea></div>
+      <div><label>بالإنجليزي (نفس الترتيب)</label><textarea id="fTypesEn" dir="ltr" style="text-align:left"></textarea></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="fActive" checked> <span>ظاهر في الموقع</span></label>
+    <div class="msg" id="mMsg"></div>
+    <div class="foot">
+      <button class="btn main" id="saveBtn">حفظ</button>
+      <button class="btn" id="cancelBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script>
+(function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
+  var token = sessionStorage.getItem('fkAdminTok') || '';
+  var products = [];
+  var editing = null; // {id|null, images:[]}
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 3200); }
+
+  function api(action, data) {
+    var payload = Object.assign({ action: action, token: token }, data || {});
+    return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.error === 'auth') { logout(true); } return j; })
+      .catch(function () { return { ok: false, message: 'مفيش اتصال بالسكربت. اتأكد من النت أو إن السكربت منشور (Deploy) والإضافة اتعملت صح.' }; });
+  }
+  function logout(expired) {
+    token = ''; sessionStorage.removeItem('fkAdminTok');
+    $('appView').style.display = 'none'; $('loginView').style.display = 'block';
+    $('loginMsg').className = 'msg ' + (expired ? 'err' : ''); $('loginMsg').textContent = expired ? 'انتهت الجلسة، ادخل تاني.' : '';
+    $('pw').value = '';
+  }
+
+  // ----- دخول -----
+  $('loginBtn').onclick = login;
+  $('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') login(); });
+  function login() {
+    var pw = $('pw').value; if (!pw) return;
+    $('loginBtn').disabled = true; $('loginMsg').className = 'msg'; $('loginMsg').textContent = 'جاري التحقق...';
+    api('admin_login', { password: pw, token: '' }).then(function (j) {
+      $('loginBtn').disabled = false;
+      if (j && j.ok) { token = j.token; sessionStorage.setItem('fkAdminTok', token); $('pw').value = ''; showApp(); }
+      else { $('loginMsg').className = 'msg err'; $('loginMsg').textContent = (j && j.message) || 'فشل الدخول'; }
+    });
+  }
+  $('logoutBtn').onclick = function () { logout(false); };
+
+  function showApp() { $('loginView').style.display = 'none'; $('appView').style.display = 'block'; load(); }
+  function load() {
+    $('list').innerHTML = '<div class="empty">جاري التحميل...</div>';
+    api('admin_list').then(function (j) {
+      if (!j || !j.ok) { if (j && j.error !== 'auth') $('list').innerHTML = '<div class="empty">' + esc((j && j.message) || 'تعذر التحميل') + '</div>'; return; }
+      products = j.products || []; render();
+    });
+  }
+  $('reloadBtn').onclick = load;
+
+  function render() {
+    var box = $('list');
+    $('importBtn').style.display = products.length ? 'none' : '';
+    if (!products.length) {
+      box.innerHTML = '<div class="empty">مفيش منتجات في الشيت لسه. الموقع حالياً بيعرض المنتجات الثابتة الأصلية.<br>اضغط "نقل المنتجات الحالية للشيت" عشان تقدر تعدلها من هنا.</div>';
+      return;
+    }
+    box.innerHTML = '';
+    products.forEach(function (p, i) {
+      var d = document.createElement('div'); d.className = 'card' + (p.active ? '' : ' hidden');
+      d.innerHTML = '<img class="thumb" alt="" src="' + esc(p.images[0] || 'logo-main.png') + '" onerror="this.src=\'logo-main.png\'">' +
+        '<div class="info"><b>' + esc(p.name) + (p.active ? '' : '<span class="badge">مخفي</span>') + '</b><small dir="ltr" style="text-align:right">' + esc(p.name_en || '-') + '</small><small>' + p.images.length + ' صورة</small></div>' +
+        '<div class="acts"></div>';
+      var acts = d.querySelector('.acts');
+      function b(txt, cls, fn, dis) { var x = document.createElement('button'); x.className = 'btn sm ' + (cls || ''); x.textContent = txt; x.disabled = !!dis; x.onclick = fn; acts.appendChild(x); }
+      b('▲', '', function () { move(i, -1); }, i === 0);
+      b('▼', '', function () { move(i, 1); }, i === products.length - 1);
+      b('تعديل', '', function () { openEditor(p); });
+      b(p.active ? 'إخفاء' : 'إظهار', '', function () { toggle(p); });
+      b('حذف', 'danger', function () { del(p); });
+      box.appendChild(d);
+    });
+  }
+  function move(i, dir) {
+    var j = i + dir; if (j < 0 || j >= products.length) return;
+    var arr = products.slice(); var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    api('admin_reorder', { ids: arr.map(function (p) { return p.id; }) }).then(function (r) { if (r.ok) { products = r.products; render(); } else toast(r.message || 'فشل'); });
+  }
+  function toggle(p) {
+    api('admin_save', { product: toServer(p, { active: !p.active }) }).then(function (r) { if (r.ok) { products = r.products; render(); toast('تم'); } else toast(r.message || 'فشل'); });
+  }
+  function del(p) {
+    if (!confirm('تمسح المنتج "' + p.name + '" نهائياً من الموقع؟')) return;
+    api('admin_delete', { id: p.id }).then(function (r) { if (r.ok) { products = r.products; render(); toast('اتمسح'); } else toast(r.message || 'فشل'); });
+  }
+  function toServer(p, over) {
+    var o = {
+      id: p.id, order: p.order, active: p.active, name_ar: p.name, name_en: p.name_en, desc_ar: p.desc, desc_en: p.desc_en,
+      images: p.images, sizes_ar: p.options.sizes, sizes_en: p.options.sizes_en, types_ar: p.options.types, types_en: p.options.types_en
+    };
+    return Object.assign(o, over || {});
+  }
+
+  // ----- نقل المنتجات الثابتة للشيت -----
+  $('importBtn').onclick = function () {
+    if (!confirm('هنسجل ' + Object.keys(Products).length + ' منتجات الموقع الحالية في الشيت. تكمل؟')) return;
+    var keys = Object.keys(Products), n = 0;
+    $('importBtn').disabled = true;
+    (function next() {
+      if (n >= keys.length) { $('importBtn').disabled = false; toast('تم النقل'); load(); return; }
+      var p = Products[keys[n]];
+      api('admin_save', { product: { id: p.id, order: n + 1, active: true, name_ar: p.name, name_en: p.name_en || '', desc_ar: '', desc_en: '', images: p.images,
+        sizes_ar: p.options.sizes, sizes_en: p.options.sizes_en || [], types_ar: p.options.types, types_en: p.options.types_en || [] } })
+        .then(function (r) { if (!r.ok) { toast(r.message || 'فشل النقل'); $('importBtn').disabled = false; return; } n++; $('importBtn').textContent = 'جاري النقل ' + n + '/' + keys.length; next(); });
+    })();
+  };
+
+  // ----- المحرر -----
+  function lines(id) { return $(id).value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function openEditor(p) {
+    editing = { id: p ? p.id : null, order: p ? p.order : 0, images: p ? p.images.slice() : [] };
+    $('mTitle').textContent = p ? 'تعديل: ' + p.name : 'منتج جديد';
+    $('fNameAr').value = p ? p.name : ''; $('fNameEn').value = p ? p.name_en : '';
+    $('fDescAr').value = p ? p.desc : ''; $('fDescEn').value = p ? p.desc_en : '';
+    $('fSizesAr').value = p ? p.options.sizes.join('\n') : ''; $('fSizesEn').value = p ? p.options.sizes_en.join('\n') : '';
+    $('fTypesAr').value = p ? p.options.types.join('\n') : ''; $('fTypesEn').value = p ? p.options.types_en.join('\n') : '';
+    $('fActive').checked = p ? p.active : true;
+    $('mMsg').textContent = ''; $('mMsg').className = 'msg';
+    drawImgs(); $('modal').classList.add('open');
+  }
+  $('addBtn').onclick = function () { openEditor(null); };
+  $('cancelBtn').onclick = function () { $('modal').classList.remove('open'); };
+  function drawImgs() {
+    var box = $('imgs'); box.innerHTML = '';
+    editing.images.forEach(function (u, i) {
+      var d = document.createElement('div'); d.className = 'im' + (i === 0 ? ' first' : '');
+      d.innerHTML = (i === 0 ? '<span class="tag">رئيسية</span>' : '') + '<img alt="" src="' + esc(u) + '" onerror="this.src=\'logo-main.png\'"><div class="t"><button type="button" data-a="l">▶</button><button type="button" data-a="x">✕</button><button type="button" data-a="r">◀</button></div>';
+      d.querySelector('[data-a=l]').onclick = function () { swap(i, i - 1); };
+      d.querySelector('[data-a=r]').onclick = function () { swap(i, i + 1); };
+      d.querySelector('[data-a=x]').onclick = function () { editing.images.splice(i, 1); drawImgs(); };
+      box.appendChild(d);
+    });
+    if (!editing.images.length) box.innerHTML = '<div class="hint">مفيش صور لسه.</div>';
+  }
+  function swap(a, b) { if (b < 0 || b >= editing.images.length) return; var t = editing.images[a]; editing.images[a] = editing.images[b]; editing.images[b] = t; drawImgs(); }
+  $('urlBtn').onclick = function () {
+    var u = $('urlIn').value.trim();
+    if (!/^https:\/\//.test(u)) { toast('الرابط لازم يبدأ بـ https://'); return; }
+    editing.images.push(u); $('urlIn').value = ''; drawImgs();
+  };
+  $('upBtn').onclick = function () { $('fileIn').click(); };
+  $('fileIn').onchange = function () {
+    var files = [].slice.call(this.files); this.value = '';
+    var n = 0;
+    (function next() {
+      if (n >= files.length) { $('mMsg').className = 'msg ok'; $('mMsg').textContent = 'تم رفع الصور'; return; }
+      $('mMsg').className = 'msg'; $('mMsg').textContent = 'جاري رفع الصورة ' + (n + 1) + ' من ' + files.length + '...';
+      shrink(files[n]).then(function (res) {
+        return api('admin_upload', { name: 'product', mime: res.mime, data: res.b64 });
+      }).then(function (r) {
+        if (r && r.ok) { editing.images.push(r.url); drawImgs(); n++; next(); }
+        else { $('mMsg').className = 'msg err'; $('mMsg').textContent = (r && r.message) || 'فشل رفع الصورة'; }
+      }).catch(function () { $('mMsg').className = 'msg err'; $('mMsg').textContent = 'الصورة دي ما اتقرتش'; });
+    })();
+  };
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1200, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve({ mime: 'image/jpeg', b64: c.toDataURL('image/jpeg', 0.85).split(',')[1] });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('img')); };
+      img.src = url;
+    });
+  }
+  $('saveBtn').onclick = function () {
+    var name = $('fNameAr').value.trim();
+    if (!name) { $('mMsg').className = 'msg err'; $('mMsg').textContent = 'اكتب اسم المنتج بالعربي'; return; }
+    var sizes = lines('fSizesAr'), types = lines('fTypesAr');
+    var prod = {
+      id: editing.id, order: editing.order, active: $('fActive').checked, name_ar: name, name_en: $('fNameEn').value.trim(),
+      desc_ar: $('fDescAr').value.trim(), desc_en: $('fDescEn').value.trim(), images: editing.images,
+      sizes_ar: sizes.length ? sizes : ['قياسي'], sizes_en: lines('fSizesEn'), types_ar: types.length ? types : ['عادي'], types_en: lines('fTypesEn')
+    };
+    $('saveBtn').disabled = true; $('mMsg').className = 'msg'; $('mMsg').textContent = 'جاري الحفظ...';
+    api('admin_save', { product: prod }).then(function (r) {
+      $('saveBtn').disabled = false;
+      if (r && r.ok) { products = r.products; render(); $('modal').classList.remove('open'); toast('اتحفظ'); }
+      else { $('mMsg').className = 'msg err'; $('mMsg').textContent = (r && r.message) || 'فشل الحفظ'; }
+    });
+  };
+
+  if (token) showApp();
+})();
+</script>
+</body>
+</html>

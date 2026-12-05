@@ -419,6 +419,7 @@ body.white-mode::before{opacity:.07}
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
+<link rel="stylesheet" href="/assets/styles/fk-nav.css">
 </head>
 <body>
 
@@ -434,10 +435,19 @@ body.white-mode::before{opacity:.07}
             <a href="corporate-gifts.html" class="nav-link"><i class="fas fa-gift"></i><span>هدايا الشركات</span></a>
             <a href="signage-cladding.html" class="nav-link"><i class="fas fa-city"></i><span>الكلادينج واللافتات</span></a>
             <a href="gallery.html" class="nav-link"><i class="fas fa-camera"></i><span>أعمالنا</span></a>
-            <a onclick="toggleColor()" class="nav-link" style="cursor:pointer;">
-                <i class="fas fa-adjust" style="color: #d49b27 !important;"></i>
-                <span style="color: #d49b27 !important;">اللون</span>
-            </a>
+            <div class="nav-dd">
+<a href="index.html#our-products" class="nav-link nav-dd-btn" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-box-open"></i><span>منتجاتنا</span></a>
+<div class="nav-dd-menu">
+<a href="car-sunshade-printing.html"><i class="fas fa-car"></i><span>شماسي السيارات الدعائية</span></a>
+<a href="branded-mugs.html"><i class="fas fa-mug-hot"></i><span>المجات الحرارية</span></a>
+<a href="promotional-caps.html"><i class="fas fa-hat-cowboy"></i><span>الكابات المطرزة</span></a>
+<a href="notebooks-diaries.html"><i class="fas fa-book"></i><span>نتائج المكتب والأجندات</span></a>
+<a href="roll-up-banner.html"><i class="fas fa-flag"></i><span>رول أب وستاندات</span></a>
+<a href="business-cards.html"><i class="fas fa-id-card"></i><span>الكروت الشخصية</span></a>
+<a href="tote-bags.html"><i class="fas fa-bag-shopping"></i><span>الشنط القماش والدعائية</span></a>
+<a href="index.html#productsGrid" class="all"><i class="fas fa-store"></i><span>كل المنتجات والطلب المباشر</span></a>
+</div>
+</div>
         </nav>
     </header>
 
@@ -682,5 +692,7 @@ body.white-mode::before{opacity:.07}
         }
     });
     </script>
+<script src="/js/i18n.js"></script>
+<script src="/js/theme.js"></script>
 </body>
 </html>

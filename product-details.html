@@ -87,6 +87,7 @@ body.white-mode::before{opacity:.07}
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
+<link rel="stylesheet" href="/assets/styles/fk-nav.css">
 </head>
 <body style="background: #000; color:white; padding-bottom: 50px;">
 
@@ -109,10 +110,19 @@ body.white-mode::before{opacity:.07}
                 <i class="fas fa-address-book"></i>
                 <span>تواصل معنا</span>
             </a>
-            <a onclick="toggleColor()" class="nav-link" style="cursor:pointer; color: #00bcd4;">
-                <i class="fas fa-adjust"></i>
-                <span>تغيير اللون</span>
-            </a>
+            <div class="nav-dd">
+<a href="index.html#our-products" class="nav-link nav-dd-btn" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-box-open"></i><span>منتجاتنا</span></a>
+<div class="nav-dd-menu">
+<a href="car-sunshade-printing.html"><i class="fas fa-car"></i><span>شماسي السيارات الدعائية</span></a>
+<a href="branded-mugs.html"><i class="fas fa-mug-hot"></i><span>المجات الحرارية</span></a>
+<a href="promotional-caps.html"><i class="fas fa-hat-cowboy"></i><span>الكابات المطرزة</span></a>
+<a href="notebooks-diaries.html"><i class="fas fa-book"></i><span>نتائج المكتب والأجندات</span></a>
+<a href="roll-up-banner.html"><i class="fas fa-flag"></i><span>رول أب وستاندات</span></a>
+<a href="business-cards.html"><i class="fas fa-id-card"></i><span>الكروت الشخصية</span></a>
+<a href="tote-bags.html"><i class="fas fa-bag-shopping"></i><span>الشنط القماش والدعائية</span></a>
+<a href="index.html#productsGrid" class="all"><i class="fas fa-store"></i><span>كل المنتجات والطلب المباشر</span></a>
+</div>
+</div>
             <div onclick="UI.toggleCart(true)" style="cursor:pointer; position:relative;" class="nav-link">
                 <i class="fas fa-shopping-cart"></i>
                 <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
@@ -161,6 +171,7 @@ body.white-mode::before{opacity:.07}
     </div>
 
     <script src="js/products.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/cart.js"></script>
 
@@ -174,34 +185,56 @@ body.white-mode::before{opacity:.07}
             document.body.classList.add('white-mode');
         }
 
+        let slideTimer = null;
+        function renderProduct() {
+            const productType = new URLSearchParams(window.location.search).get('type');
+            const product = Products[productType];
+            if (!product) return false;
+            const lang = (window.I18N && I18N.lang) || 'ar';
+            document.getElementById('pName').innerText = product.name;
+            document.title = product.name + ' | فكرة';
+            document.getElementById('mainPImg').src = product.images[0];
+            document.getElementById('mainPImg').onerror = function () { this.onerror = null; this.src = 'logo-main.png'; };
+
+            const sizeSelect = document.getElementById('pSize');
+            const optSelect = document.getElementById('pOpt');
+            const keepSize = sizeSelect.value, keepOpt = optSelect.value;
+            sizeSelect.innerHTML = ''; optSelect.innerHTML = '';
+            product.options.sizes.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sizeSelect.appendChild(o); });
+            product.options.types.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; optSelect.appendChild(o); });
+            if (keepSize && product.options.sizes.includes(keepSize)) sizeSelect.value = keepSize;
+            if (keepOpt && product.options.types.includes(keepOpt)) optSelect.value = keepOpt;
+
+            let d = document.getElementById('pDesc');
+            if (!d) {
+                d = document.createElement('p');
+                d.id = 'pDesc';
+                d.style.cssText = 'color:#aaa; line-height:1.8; margin:-8px 0 20px; white-space:pre-line;';
+                document.getElementById('pName').insertAdjacentElement('afterend', d);
+            }
+            d.textContent = product.desc || '';
+            d.style.display = product.desc ? 'block' : 'none';
+
+            if (slideTimer) clearInterval(slideTimer);
+            if (typeof UI !== 'undefined' && UI.startProductSlideshow) slideTimer = UI.startProductSlideshow(productType);
+
+            document.getElementById('askLink').href = 'https://wa.me/201041349663?text=' + encodeURIComponent('مرحباً فكرة، عايز أسأل عن المنتج: ' + product.name);
+            document.getElementById('addBtn').onclick = () => { Cart.add(productType); };
+            if (window.I18N) I18N.refresh();
+            return true;
+        }
+        function showNotFound() {
+            document.getElementById('productView').innerHTML = '<h2 style="text-align:center; width:100%; margin-top:100px;">المنتج غير موجود</h2>';
+            if (window.I18N) I18N.refresh();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             if(typeof Cart !== 'undefined') Cart.init();
-            
-            const urlParams = new URLSearchParams(window.location.search);
-            const productType = urlParams.get('type');
-            const product = Products[productType];
-
-            if (product) {
-                document.getElementById('pName').innerText = product.name;
-                document.getElementById('mainPImg').src = product.images[0];
-                
-                const sizeSelect = document.getElementById('pSize');
-                product.options.sizes.forEach(s => sizeSelect.innerHTML += `<option value="${s}">${s}</option>`);
-
-                const optSelect = document.getElementById('pOpt');
-                product.options.types.forEach(t => optSelect.innerHTML += `<option value="${t}">${t}</option>`);
-
-                if(typeof UI !== 'undefined' && UI.startProductSlideshow) {
-                    UI.startProductSlideshow(productType);
-                }
-
-                document.getElementById('askLink').href = 'https://wa.me/201041349663?text=' + encodeURIComponent('مرحباً فكرة، عايز أسأل عن المنتج: ' + product.name);
-                document.getElementById('addBtn').onclick = () => {
-                    Cart.add(productType);
-                };
-            } else {
-                document.getElementById('productView').innerHTML = '<h2 style="text-align:center; width:100%; margin-top:100px;">المنتج غير موجود</h2>';
+            if (!renderProduct()) {
+                // المنتج ممكن يكون جديد ومحتاج تحميل من الشيت
+                (window.Store ? Store.ready : Promise.resolve()).then(() => { if (!renderProduct()) showNotFound(); });
             }
+            document.addEventListener('fekrah:products', renderProduct);
         });
     </script>
     <script src="/js/extras.js" defer></script>
@@ -219,5 +252,7 @@ body.white-mode::before{opacity:.07}
         }
     });
     </script>
+<script src="/js/i18n.js"></script>
+<script src="/js/theme.js"></script>
 </body>
 </html>

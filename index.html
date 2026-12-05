@@ -232,6 +232,7 @@ body.white-mode::before{opacity:.07}
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
+<link rel="stylesheet" href="/assets/styles/fk-nav.css">
 </head>
 <body>
 
@@ -451,10 +452,19 @@ body.white-mode::before{opacity:.07}
                 <i class="fas fa-address-book"></i>
                 <span>تواصل معنا</span>
             </a>
-            <a onclick="toggleColor()" class="nav-link" style="cursor:pointer;">
-                <i class="fas fa-adjust" style="color: #d49b27 !important;"></i>
-                <span style="color: #d49b27 !important;">اللون</span>
-            </a>
+            <div class="nav-dd">
+<a href="index.html#our-products" class="nav-link nav-dd-btn" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-box-open"></i><span>منتجاتنا</span></a>
+<div class="nav-dd-menu">
+<a href="car-sunshade-printing.html"><i class="fas fa-car"></i><span>شماسي السيارات الدعائية</span></a>
+<a href="branded-mugs.html"><i class="fas fa-mug-hot"></i><span>المجات الحرارية</span></a>
+<a href="promotional-caps.html"><i class="fas fa-hat-cowboy"></i><span>الكابات المطرزة</span></a>
+<a href="notebooks-diaries.html"><i class="fas fa-book"></i><span>نتائج المكتب والأجندات</span></a>
+<a href="roll-up-banner.html"><i class="fas fa-flag"></i><span>رول أب وستاندات</span></a>
+<a href="business-cards.html"><i class="fas fa-id-card"></i><span>الكروت الشخصية</span></a>
+<a href="tote-bags.html"><i class="fas fa-bag-shopping"></i><span>الشنط القماش والدعائية</span></a>
+<a href="index.html#productsGrid" class="all"><i class="fas fa-store"></i><span>كل المنتجات والطلب المباشر</span></a>
+</div>
+</div>
             <div onclick="UI.toggleCart(true)" style="cursor:pointer; position:relative;" class="nav-link">
                 <i class="fas fa-shopping-cart"></i>
                 <span id="cartBadge" class="cart-badge" style="display:none;">0</span>
@@ -699,6 +709,7 @@ body.white-mode::before{opacity:.07}
     </footer>
 
     <script src="js/products.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/api.js"></script>
@@ -718,22 +729,26 @@ body.white-mode::before{opacity:.07}
             // تهيئة السلة
             if(typeof Cart !== 'undefined') Cart.init();
             
-            // جلب وعرض المنتجات الديناميكية واستبدال المحتوى التمهيدي
-            const grid = document.getElementById('productsGrid');
-            if(grid && typeof Products !== 'undefined' && Object.keys(Products).length > 0) {
+            // جلب وعرض المنتجات (من الشيت، أو القائمة الثابتة لو الشيت مش متاح)
+            function renderGrid() {
+                const grid = document.getElementById('productsGrid');
+                if (!grid || typeof Products === 'undefined' || Object.keys(Products).length === 0) return;
                 grid.innerHTML = '';
                 Object.keys(Products).forEach(key => {
                     const p = Products[key];
                     grid.innerHTML += `
                         <div class="card" style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; text-align: center; transition: all 0.3s ease;">
                             <div class="card-img-container" style="margin-bottom: 15px;">
-                                <img src="${p.images[0]}" loading="lazy" alt="${p.name} - فكرة للدعاية والإعلان" style="max-width: 100%; border-radius: 8px;">
+                                <img src="${p.images[0]}" loading="lazy" alt="${p.name} - فكرة للدعاية والإعلان" style="max-width: 100%; border-radius: 8px;" onerror="this.onerror=null;this.src='logo-main.png'">
                             </div>
                             <h3 style="color: var(--gold-main); margin-bottom: 15px;">${p.name}</h3>
-                            <a href="product-details.html?type=${key}" class="btn-main">اطلب الآن</a>
+                            <a href="product-details.html?type=${encodeURIComponent(key)}" class="btn-main">اطلب الآن</a>
                         </div>`;
                 });
+                if (window.I18N) I18N.refresh();
             }
+            renderGrid();
+            document.addEventListener('fekrah:products', renderGrid);
 
             // تهيئة شريط عملاء وشركاء النجاح مع نصوص alt وصفية متنوعة
             const track = document.getElementById('clientsTrack');
@@ -776,5 +791,7 @@ body.white-mode::before{opacity:.07}
         }
     });
     </script>
+<script src="/js/i18n.js"></script>
+<script src="/js/theme.js"></script>
 </body>
 </html>

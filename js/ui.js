@@ -32,7 +32,7 @@ const UI = {
                 <img src="${item.image}" width="50" style="background:#fff; border-radius:5px;">
                 <div style="flex:1; color:#fff;">
                     <div style="font-size:0.9rem;">${item.name}</div>
-                    <small style="color:#00bcd4;">${item.size} - ${item.option} - الكمية: ${item.qty || 1}</small>
+                    <small style="color:#00bcd4;"><span>${item.size}</span> - <span>${item.option}</span> - <span>الكمية:</span> ${item.qty || 1}</small>
                 </div>
                 <button onclick="Cart.remove(${i})" style="background:none; border:none; color:#ff4444; cursor:pointer; font-size:1.1rem;">✕</button>
             </div>`).join('');
@@ -51,15 +51,18 @@ const UI = {
         const p = Products[productId];
         if (img && p && p.images.length > 1) {
             let idx = 0;
-            setInterval(() => {
-                idx = (idx + 1) % p.images.length;
+            return setInterval(() => {
+                const cur = Products[productId];
+                if (!cur || !cur.images.length) return;
+                idx = (idx + 1) % cur.images.length;
                 img.style.opacity = '0.3';
                 setTimeout(() => {
-                    img.src = p.images[idx];
+                    img.src = cur.images[idx];
                     img.style.opacity = '1';
                 }, 400);
             }, 3000);
         }
+        return null;
     },
 
     updateCart() { this.renderCart(); this.updateCartBadge(); },
