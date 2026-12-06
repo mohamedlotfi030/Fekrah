@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WE9TW1V3DB');
+      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return; done = true;
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        }
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مطبعة أوفست وديجيتال للشركات في القاهرة | كتالوجات وفولدرات | فكرة</title>
@@ -78,8 +90,8 @@
     }
     </script>
 
-    <link rel="icon" type="image/png" href="logo-main.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
 
     <style>
@@ -427,7 +439,7 @@ body.white-mode::before{opacity:.07}
     <header class="header">
         <div class="logo">
             <a href="index.html">
-                <img src="logo-main.png" onerror="this.src='assets/images/logo-main.png'" alt="فكرة للدعاية والإعلان">
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة للدعاية والإعلان">
             </a>
         </div>
         <nav class="nav-group">
@@ -619,14 +631,14 @@ body.white-mode::before{opacity:.07}
 
         <div class="samples-grid">
             <div class="sample-box">
-                <img src="assets/images/desk-calendar-printing-corporate-gifts-egypt.webp" alt="طباعة أوفست نتائج مكتب للشركات في القاهرة" loading="lazy">
+                <img decoding="async" src="assets/images/opt/desk-calendar-printing-corporate-gifts-egypt.webp" data-o="assets/images/desk-calendar-printing-corporate-gifts-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة أوفست نتائج مكتب للشركات في القاهرة" loading="lazy">
                 <div class="sample-box-content">
                     <h3>طباعة أوفست: نتائج مكتب سنوية</h3>
                     <p>طباعة أوفست كاملة الألوان مع سلوفان مط وتجليد سلك مزدوج وتقوية كرتون رمادي عالي الكثافة.</p>
                 </div>
             </div>
             <div class="sample-box">
-                <img src="assets/images/luxury-printed-cardboard-gift-bags-fekrah.webp" alt="طباعة شنط كرتون فاخرة للشركات في مصر" loading="lazy">
+                <img decoding="async" src="assets/images/opt/luxury-printed-cardboard-gift-bags-fekrah.webp" data-o="assets/images/luxury-printed-cardboard-gift-bags-fekrah.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة شنط كرتون فاخرة للشركات في مصر" loading="lazy">
                 <div class="sample-box-content">
                     <h3>تشطيب فاخر: شنط هدايا كرتون للشركات</h3>
                     <p>ورق كوشيه مقوى مع سلوفان مط وتكسير اسطمبة وتقفيل يد حبل مبروم للمؤتمرات والعملاء المميزين.</p>

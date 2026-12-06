@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WE9TW1V3DB');
+      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return; done = true;
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        }
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="سابقة أعمال فكرة للدعاية والإعلان - تصفح مشاريعنا في الطباعة، هدايا الشركات، تجهيز الفروع، والمطبوعات الدعائية لكبرى الشركات في مصر.">
@@ -20,8 +32,8 @@
     <meta property="og:image" content="https://fekrah-adv.com/logo-main.png">
     <title>سابقة الأعمال | فكرة للدعاية والإعلان</title>
     
-    <link rel="icon" type="image/png" href="logo-main.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
     
     <style>
@@ -175,13 +187,37 @@
         }
         
         /* شبكة عرض الصور */
-        .portfolio-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 25px; 
-            padding: 50px 5%; 
-            background-color: var(--bg-card); 
+        /* شبكة أعمال masonry: كل صورة بكاملها من غير قص */
+        .portfolio-grid {
+            columns: 3 300px;
+            column-gap: 25px;
+            padding: 50px 5%;
+            background-color: var(--bg-card);
         }
+        .portfolio-item { break-inside: avoid; margin: 0 0 25px; height: auto !important; min-height: 0 !important; }
+        .portfolio-item img { height: auto !important; width: 100%; }
+        @media (max-width: 700px) {
+            .portfolio-grid { columns: 2 150px; column-gap: 12px; padding: 30px 4%; }
+            .portfolio-item { margin-bottom: 12px; }
+            .portfolio-item .portfolio-info {
+                position: static !important; opacity: 1 !important; transform: none !important;
+                padding: 8px 10px !important;
+            }
+            .portfolio-info h3 { font-size: .85rem !important; }
+            .portfolio-info p { font-size: .72rem !important; }
+        }
+        /* كابشن ثابت تحت كل صورة (مش hover بس) */
+        .portfolio-item .portfolio-info {
+            position: static !important;
+            opacity: 1 !important;
+            transform: none !important;
+            background: transparent !important;
+            padding: 10px 4px 2px !important;
+            text-align: center;
+        }
+        .portfolio-item:hover .portfolio-info { transform: none !important; }
+        .portfolio-info h3 { font-size: 1rem; margin: 0 0 4px; }
+        .portfolio-info p { font-size: .8rem; margin: 0; opacity: .75; }
         .portfolio-item { 
             position: relative; 
             overflow: hidden; 
@@ -428,7 +464,7 @@ body.white-mode::before{opacity:.07}
     <header class="header">
         <div class="logo">
             <a href="index.html">
-                <img src="logo-main.png" 
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" 
                      onerror="if(!this.dataset.step){this.dataset.step=1;this.src='logo-main.jpeg';}else if(this.dataset.step==1){this.dataset.step=2;this.src='logo-main.jpg';}else if(this.dataset.step==2){this.dataset.step=3;this.src='assets/images/logo-main.png';}" 
                      alt="فكرة للدعاية والإعلان">
             </a>
@@ -480,242 +516,177 @@ body.white-mode::before{opacity:.07}
 
         <div class="filter-buttons">
             <button class="filter-btn active" onclick="filterGallery('all', this)">الكل</button>
-            <button class="filter-btn" onclick="filterGallery('branding', this)">واجهات ولافتات كبرى الشركات</button>
-            <button class="filter-btn" onclick="filterGallery('sunshades', this)">شماسي سيارات</button>
-            <button class="filter-btn" onclick="filterGallery('calendars', this)">نتائج مكتب</button>
-            <button class="filter-btn" onclick="filterGallery('mugs', this)">مجات حرارية</button>
-            <button class="filter-btn" onclick="filterGallery('caps', this)">كابات ويونيفورم</button>
-            <button class="filter-btn" onclick="filterGallery('bags', this)">شنط دعائية</button>
-            <button class="filter-btn" onclick="filterGallery('rollups', this)">رول أب ستاند</button>
+            <button class="filter-btn" onclick="filterGallery('branding', this)">واجهات ولافتات</button>
+            <button class="filter-btn" onclick="filterGallery('bags', this)">شنط ومطبوعات دعائية</button>
             <button class="filter-btn" onclick="filterGallery('gifts', this)">هدايا VIP</button>
+            <button class="filter-btn" onclick="filterGallery('awards', this)">تكريم وشهادات</button>
         </div>
     </section>
 
     <!-- شبكة الصور (الأعمال القديمة + الجديدة) -->
     <section class="portfolio-grid" id="portfolioGrid">
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="900" height="506" src="assets/images/works/arafa-sale-01.webp" alt="فاترينة معرض عرفة بلوحات عرض تخفيضات مطبوعة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>فاترينة معرض عرفة - حملة تخفيضات</h3>
+                <p>لوحات عرض مطبوعة على الزجاج</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="900" height="506" src="assets/images/works/arafa-sale-03.webp" alt="لوحات عرض تخفيضات مطبوعة وجاهزة للتركيب - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>تجهيز لوحات عرض التخفيضات</h3>
+                <p>طباعة وتجهيز لوحات العرض</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/arafa-sale-05.webp" alt="دفعة لوحات عرض تخفيضات مطبوعة بمقاسات مختلفة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>لوحات العرض جاهزة للتركيب</h3>
+                <p>دفعة لوحات لعرض واحد</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="506" height="900" src="assets/images/works/arafa-sale-06.webp" alt="بوستر حملة تخفيضات مطبوع طباعة ديجيتال - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>بوستر حملة التخفيضات</h3>
+                <p>طباعة ديجيتال بمقاس كبير</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="900" height="506" src="assets/images/works/arafa-sale-07.webp" alt="طباعة لوحة عرض كبيرة على استاند في الورشة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>طباعة لوحة عرض كبيرة</h3>
+                <p>طباعة وتجليد على استاند</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/arafa-sale-09.webp" alt="فاترينة عرض مضيئة بحملة تخفيضات ليلاً - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>فاترينة مضيئة ليلاً</h3>
+                <p>لوحة عرض بإضاءة داخلية</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="900" height="675" src="assets/images/works/arafa-sale-10.webp" alt="واجهة زجاجية بلوحة عرض تخفيضات كبيرة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>واجهة زجاجية بلوحة عرض كبيرة</h3>
+                <p>تنفيذ واجهة كاملة</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/arafa-sale-11.webp" alt="لوحات عرض تخفيضات داخل فرع معرض عرفة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>لوحات عرض داخل المعرض</h3>
+                <p>توزيع اللوحات داخل الفرع</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="900" height="677" src="assets/images/works/vehicle-parts-01.webp" alt="واجهة محل قطع غيار سيارات بكلادينج وحروف بارزة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>واجهة قطع غيار السيارات التجارية</h3>
+                <p>كلادينج وحروف بارزة وطباعة على الزجاج</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="728" height="802" src="assets/images/works/one-price-299-01.webp" alt="لوحة عرض سعر موحد 299 داخل مول تجاري - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>لوحة عرض سعر موحد 299</h3>
+                <p>لوحة عرض داخل مول</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="586" height="900" src="assets/images/works/mid-year-sale-01.webp" alt="بانرات تخفيضات منتصف العام معلقة داخل مول - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>بانرات تخفيضات منتصف العام</h3>
+                <p>بانرات معلقة داخل مول</p>
+            </div>
+        </div>
+        <div class="portfolio-item branding">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/rubber-logo-01.webp" alt="شعارات وحروف مطاطية بارزة جاهزة للتركيب - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>حروف وشعارات مطاطية بارزة</h3>
+                <p>قص وتجهيز شعارات مطاطية</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/bw-print-01.webp" alt="شنطة قماش مطبوعة بشعار بلاك آند وايت - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة بلاك آند وايت المطبوعة</h3>
+                <p>طباعة سيلك على شنطة قماش</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="900" height="675" src="assets/images/works/bw-print-02.webp" alt="تفاصيل طباعة شنطة بلاك آند وايت - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة بلاك آند وايت - تفاصيل الطباعة</h3>
+                <p>تفاصيل الطباعة والحمالة</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="900" height="675" src="assets/images/works/clear-bag-01.webp" alt="شنطة شفافة مطبوعة بطباعة ملونة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة شفافة مطبوعة</h3>
+                <p>بريف شفاف بطباعة ملونة</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="842" height="900" src="assets/images/works/clear-bag-04.webp" alt="شنطة شفافة وردي بحمالة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة شفافة وردي</h3>
+                <p>بريف شفاف بحمالة</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="812" height="900" src="assets/images/works/clear-bag-06.webp" alt="شنطة شفافة وردي في جلسة تصوير خارجية - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة شفافة - جلسة تصوير</h3>
+                <p>تصوير خارجي للمنتج</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="900" height="818" src="assets/images/works/clear-bag-07.webp" alt="شنطة شفافة بمقاس كبير وحمالة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة شفافة بحمالة</h3>
+                <p>مقاس كبير للاستخدام اليومي</p>
+            </div>
+        </div>
+        <div class="portfolio-item bags">
+            <img loading="lazy" decoding="async" width="816" height="900" src="assets/images/works/clear-bag-08.webp" alt="شنطة شفافة خضراء بحمالة - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>شنطة شفافة خضراء</h3>
+                <p>بريف شفاف أخضر</p>
+            </div>
+        </div>
+        <div class="portfolio-item gifts">
+            <img loading="lazy" decoding="async" width="675" height="900" src="assets/images/works/bottles-01.webp" alt="زجاجات حرارية معدنية مطبوعة بلوجو العميل - فكرة للدعاية والإعلان">
+            <div class="portfolio-info">
+                <h3>زجاجات حرارية بهوية العميل</h3>
+                <p>طباعة لوجو على زجاجات معدنية</p>
+            </div>
+        </div>
         
-        <!-- ================= الأعمال الكبرى السابقة ================= -->
-        <div class="portfolio-item branding">
-            <img src="assets/images/portfolio-unionaire.jpg" alt="تجهيز واجهات كلادينج وحروف مضيئة لشركة يونيون اير - فكرة للدعاية">
+        <div class="portfolio-item awards">
+            <img loading="lazy" decoding="async" width="900" height="675" src="assets/images/works/award-01.webp" alt="درع تكريم وزارة التضامن الاجتماعي مع شهادة البنك الدولي - فكرة للدعاية والإعلان">
             <div class="portfolio-info">
-                <h3>يونيون اير (Unionaire)</h3>
-                <p>تجهيز واجهات كلادينج وحروف مضيئة</p>
+                <h3>درع وزارة التضامن - شهادة البنك الدولي</h3>
+                <p>درع تكريم بعلبة مخملية</p>
             </div>
         </div>
-
-        <div class="portfolio-item branding">
-            <img src="assets/images/portfolio-carrier.jpg" alt="لافتات أكريليك داخلية مضيئة لشركة كاريير - فكرة للدعاية">
+        <div class="portfolio-item awards">
+            <img loading="lazy" decoding="async" width="702" height="900" src="assets/images/works/award-02.webp" alt="درع تكريم وزارة التضامن داخل علبته - فكرة للدعاية والإعلان">
             <div class="portfolio-info">
-                <h3>كاريير (Carrier)</h3>
-                <p>لافتات أكريليك داخلية مضيئة</p>
+                <h3>درع الوزارة - لقطة توثيقية</h3>
+                <p>الدرع داخل العلبة</p>
             </div>
         </div>
-
-        <div class="portfolio-item branding">
-            <img src="assets/images/portfolio-raya.jpg" alt="تجهيز لافتات الفروع والهوية البصرية لشركة راية - فكرة للدعاية">
+        <div class="portfolio-item awards">
+            <img loading="lazy" decoding="async" width="647" height="900" src="assets/images/works/award-03.webp" alt="تفاصيل شهادة البنك الدولي وقاعدة الدرع - فكرة للدعاية والإعلان">
             <div class="portfolio-info">
-                <h3>راية (Raya)</h3>
-                <p>تجهيز لافتات الفروع والهوية البصرية</p>
+                <h3>درع الوزارة - تفاصيل</h3>
+                <p>تفاصيل الشهادة والقاعدة</p>
             </div>
         </div>
-
-        <div class="portfolio-item branding">
-            <img src="assets/images/portfolio-ghabbour.jpg" alt="تجهيزات الفروع الخارجية والأعلام الإعلانية لمجموعة غبور">
-            <div class="portfolio-info">
-                <h3>مجموعة غبور</h3>
-                <p>تجهيزات الفروع الخارجية والأعلام</p>
-            </div>
-        </div>
-
-        <!-- ================= 1. قسم شماسي السيارات (4 صور) ================= -->
-        <div class="portfolio-item sunshades">
-            <img src="assets/images/car-sunshade-printing-corporate-gifts-egypt.webp" alt="طباعة شماسي سيارات دعائية مخصصة للشركات في مصر - فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>شماسي سيارات دعائية</h3>
-                <p>طباعة مخصصة لهدايا الشركات في مصر</p>
-            </div>
-        </div>
-        <div class="portfolio-item sunshades">
-            <img src="assets/images/promotional-car-sunshade-advertising-cairo.webp" alt="تصميم وتنفيذ شمسية سيارة إعلانية في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>شمسية سيارة إعلانية</h3>
-                <p>تصميم وتنفيذ دعاية السيارات في القاهرة</p>
-            </div>
-        </div>
-        <div class="portfolio-item sunshades">
-            <img src="assets/images/custom-logo-car-sunshade-printing-fekrah.webp" alt="طباعة شعارات الشركات على شماسي السيارات من تنفيذ وكالة فكرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>طباعة شعارات على الشماسي</h3>
-                <p>جودة طباعة ثابتة ومقاومة للشمس</p>
-            </div>
-        </div>
-        <div class="portfolio-item sunshades">
-            <img src="assets/images/branded-car-sunshade-giveaways-egypt.webp" alt="هدايا شركات دعائية شماسي سيارات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>هدايا دعائية للسيارات</h3>
-                <p>توريد كميات للشركات والبنوك</p>
-            </div>
-        </div>
-
-        <!-- ================= 2. قسم نتائج المكتب (4 صور) ================= -->
-        <div class="portfolio-item calendars">
-            <img src="assets/images/desk-calendar-printing-corporate-gifts-egypt.webp" alt="تصميم وطباعة نتيجة مكتب احترافية لهدايا الشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>نتيجة مكتب احترافية</h3>
-                <p>تصميم وطباعة لهدايا الشركات</p>
-            </div>
-        </div>
-        <div class="portfolio-item calendars">
-            <img src="assets/images/custom-desk-calendar-design-printing-cairo.webp" alt="طباعة نتائج مكتب مخصصة بشعار الشركة في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>نتيجة مكتب مخصصة</h3>
-                <p>تنفيذ خاص بهوية وشعار الشركة</p>
-            </div>
-        </div>
-        <div class="portfolio-item calendars">
-            <img src="assets/images/branded-desk-calendar-giveaways-fekrah.webp" alt="هدايا رأس السنة نتائج مكتب دعائية من فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>نتيجة مكتب دعائية</h3>
-                <p>هدايا رأس السنة للشركات والمؤسسات</p>
-            </div>
-        </div>
-        <div class="portfolio-item calendars">
-            <img src="assets/images/corporate-desk-calendar-hardcover-printing-egypt.webp" alt="نتيجة مكتب كرتون مقوى وتكعيب سلك للشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>نتيجة مكتب هارد كفر</h3>
-                <p>كرتون مقوى وتكعيب سلك عالي الجودة</p>
-            </div>
-        </div>
-
-        <!-- ================= 3. قسم المجات الحرارية (3 صور) ================= -->
-        <div class="portfolio-item mugs">
-            <img src="assets/images/custom-thermal-mug-printing-corporate-gifts-egypt.webp" alt="طباعة وحفر ليزر على مج حراري لهدايا الشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>مج حراري مطبوع</h3>
-                <p>طباعة وحفر ليزر لهدايا الشركات</p>
-            </div>
-        </div>
-        <div class="portfolio-item mugs">
-            <img src="assets/images/branded-thermo-mug-logo-giveaways-cairo.webp" alt="مج حراري مطبوع بشعار الشركة هدايا دعائية في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>مج حراري بشعار الشركة</h3>
-                <p>هدايا دعائية للموظفين والعملاء</p>
-            </div>
-        </div>
-        <div class="portfolio-item mugs">
-            <img src="assets/images/stainless-steel-thermal-mug-branding-fekrah.webp" alt="مجات حرارية ستانلس ستيل مطبوعة من فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>مج حراري ستانلس ستيل</h3>
-                <p>خامات فاخرة مع طباعة ثابتة</p>
-            </div>
-        </div>
-
-        <!-- ================= 4. قسم الكابات (5 صور) ================= -->
-        <div class="portfolio-item caps">
-            <img src="assets/images/custom-branded-caps-printing-embroidery-egypt.webp" alt="طباعة وتطريز كابات دعائية ويونيفورم للشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>كابات دعائية مطبوعة</h3>
-                <p>طباعة وتطريز للشركات في مصر</p>
-            </div>
-        </div>
-        <div class="portfolio-item caps">
-            <img src="assets/images/promotional-caps-corporate-giveaways-cairo.webp" alt="كابات دعائية للحملات الترويجية في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>كابات للحملات الإعلانية</h3>
-                <p>تجهيز الفعاليات والحملات الترويجية</p>
-            </div>
-        </div>
-        <div class="portfolio-item caps">
-            <img src="assets/images/company-uniform-caps-custom-logo-egypt.webp" alt="كابات يونيفورم للموظفين مطرزة بشعار الشركة في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>كابات يونيفورم للموظفين</h3>
-                <p>تطريز بارز لشعار الشركة</p>
-            </div>
-        </div>
-        <div class="portfolio-item caps">
-            <img src="assets/images/embroidered-logo-caps-branding-fekrah.webp" alt="تطريز شعارات الشركات على الكابات - وكالة فكرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>تطريز كابات عالي الدقة</h3>
-                <p>خامات قطنية عالية التحمل</p>
-            </div>
-        </div>
-        <div class="portfolio-item caps">
-            <img src="assets/images/bulk-promotional-caps-supplier-cairo-egypt.webp" alt="توريد كميات كابات دعائية للمعارض والفعاليات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>توريد كابات للمعارض</h3>
-                <p>قدرة إنتاجية لتوريد الكميات الكبيرة</p>
-            </div>
-        </div>
-
-        <!-- ================= 5. قسم الشنط الدعائية (3 صور) ================= -->
-        <div class="portfolio-item bags">
-            <img src="assets/images/custom-cotton-canvas-tote-bags-printing-egypt.webp" alt="طباعة شنط قماش قطن وكانفاس دعائية للشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>شنط قماش قطن (Tote Bags)</h3>
-                <p>طباعة عالية الدقة صديقة للبيئة</p>
-            </div>
-        </div>
-        <div class="portfolio-item bags">
-            <img src="assets/images/promotional-non-woven-bags-printing-cairo.webp" alt="طباعة شنط نون ووفن دعائية للمعارض والمؤتمرات في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>شنط نون ووفن (Non-Woven)</h3>
-                <p>حلول اقتصادية للمعارض والمؤتمرات</p>
-            </div>
-        </div>
-        <div class="portfolio-item bags">
-            <img src="assets/images/luxury-printed-cardboard-gift-bags-fekrah.webp" alt="طباعة شنط كرتون فاخرة لهدايا الشركات من فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>شنط كرتون مقوى فاخرة</h3>
-                <p>تغليف راقي لهدايا الشركات والعملاء</p>
-            </div>
-        </div>
-
-        <!-- ================= 6. قسم الرول أب ستاند (3 صور) ================= -->
-        <div class="portfolio-item rollups">
-            <img src="assets/images/roll-up-banner-stand-printing-egypt.webp" alt="تصميم وطباعة رول أب ستاند للمعارض والشركات في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>رول أب ستاند (Roll-up)</h3>
-                <p>تصميم وطباعة للمعارض والمؤتمرات</p>
-            </div>
-        </div>
-        <div class="portfolio-item rollups">
-            <img src="assets/images/promotional-roll-up-display-stand-cairo.webp" alt="تجهيز معارض وفعاليات رول أب ستاند في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>ستاندات عرض للمعارض</h3>
-                <p>شاسيهات متينة وطباعة عالية الوضوح</p>
-            </div>
-        </div>
-        <div class="portfolio-item rollups">
-            <img src="assets/images/custom-roll-up-banner-design-branding-fekrah.webp" alt="طباعة رول أب عالي الجودة من تنفيذ فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>رول أب إعلاني مخصص</h3>
-                <p>تنفيذ سريع بأعلى دقة لونية</p>
-            </div>
-        </div>
-
-        <!-- ================= 7. قسم هدايا VIP (3 صور) ================= -->
-        <div class="portfolio-item gifts">
-            <img src="assets/images/corporate-gifts-promotional-giveaways-egypt.webp" alt="توريد وتنفيذ هدايا الشركات الدعائية في مصر" loading="lazy">
-            <div class="portfolio-info">
-                <h3>هدايا شركات دعائية</h3>
-                <p>تشكيلة متكاملة من الهدايا المخصصة</p>
-            </div>
-        </div>
-        <div class="portfolio-item gifts">
-            <img src="assets/images/custom-branded-corporate-gift-sets-cairo.webp" alt="تجهيز أطقم هدايا الموظفين وكبار العملاء في القاهرة" loading="lazy">
-            <div class="portfolio-info">
-                <h3>أطقم هدايا الشركات</h3>
-                <p>تجهيز حقائب الترحيب للموظفين والعملاء</p>
-            </div>
-        </div>
-        <div class="portfolio-item gifts">
-            <img src="assets/images/vip-executive-corporate-gifts-branding-fekrah.webp" alt="هدايا VIP فاخرة لكبار العملاء من فكرة للدعاية" loading="lazy">
-            <div class="portfolio-info">
-                <h3>هدايا VIP لكبار العملاء</h3>
-                <p>هدايا تنفيذية فاخرة محفورة بالشعار</p>
-            </div>
-        </div>
-
     </section>
 
     <!-- قسم طلب عرض سعر وعينة للشركات (B2B Conversion CTA) -->
@@ -798,6 +769,41 @@ body.white-mode::before{opacity:.07}
     });
     </script>
 <script src="/js/i18n.js"></script>
+    <script>
+    /* ترجمة عناوين الأعمال الجديدة للإنجليزي */
+    if (window.I18N && I18N.add) {
+      I18N.add("فاترينة معرض عرفة - حملة تخفيضات", "Arafa store window, sale campaign");
+      I18N.add("تجهيز لوحات عرض التخفيضات", "Sale display panels in production");
+      I18N.add("لوحات العرض جاهزة للتركيب", "Display panels ready for installation");
+      I18N.add("بوستر حملة التخفيضات", "Sale campaign poster");
+      I18N.add("طباعة لوحة عرض كبيرة", "Large-format sign printing");
+      I18N.add("فاترينة مضيئة ليلاً", "Illuminated window at night");
+      I18N.add("واجهة زجاجية بلوحة عرض كبيرة", "Glass storefront with large panel");
+      I18N.add("لوحات عرض داخل المعرض", "Display panels inside the store");
+      I18N.add("واجهة قطع غيار السيارات التجارية", "Auto spare-parts shopfront");
+      I18N.add("لوحة عرض سعر موحد 299", "One-price 299 campaign sign");
+      I18N.add("بانرات تخفيضات منتصف العام", "Mid-year sale hanging banners");
+      I18N.add("حروف وشعارات مطاطية بارزة", "Raised rubber logos and lettering");
+      I18N.add("شنطة بلاك آند وايت المطبوعة", "Black & White printed bag");
+      I18N.add("شنطة بلاك آند وايت - تفاصيل الطباعة", "Black & White bag, print detail");
+      I18N.add("شنطة شفافة مطبوعة", "Printed transparent pouch");
+      I18N.add("شنطة شفافة وردي", "Pink transparent tote");
+      I18N.add("شنطة شفافة - جلسة تصوير", "Transparent tote, location shoot");
+      I18N.add("شنطة شفافة بحمالة", "Transparent tote with handles");
+      I18N.add("شنطة شفافة خضراء", "Green transparent tote");
+      I18N.add("زجاجات حرارية بهوية العميل", "Branded thermal bottles");
+      I18N.add("درع وزارة التضامن - شهادة البنك الدولي", "Ministry of Social Solidarity award");
+      I18N.add("درع الوزارة - لقطة توثيقية", "Award documentation shot");
+      I18N.add("درع الوزارة - تفاصيل", "Award detail");
+      I18N.add("الكل", "All");
+      I18N.add("واجهات ولافتات", "Signage & storefronts");
+      I18N.add("شنط ومطبوعات دعائية", "Bags & printed media");
+      I18N.add("هدايا VIP", "VIP gifts");
+      I18N.add("تكريم وشهادات", "Awards & certificates");
+      I18N.refresh();
+    }
+    </script>
+    
 <script src="/js/theme.js"></script>
 </body>
 </html>

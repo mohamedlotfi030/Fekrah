@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WE9TW1V3DB');
+      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return; done = true;
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        }
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>هدايا شركات دعائية مطبوعة بلوجو شركتك في مصر | فكرة للدعاية والإعلان</title>
@@ -78,8 +90,8 @@
     }
     </script>
 
-    <link rel="icon" type="image/png" href="logo-main.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
 
     <style>
@@ -352,7 +364,7 @@ body.white-mode::before{opacity:.07}
     <header class="header">
         <div class="logo">
             <a href="index.html">
-                <img src="logo-main.png" onerror="this.src='assets/images/logo-main.png'" alt="فكرة للدعاية والإعلان">
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة للدعاية والإعلان">
             </a>
         </div>
         <nav class="nav-group">
@@ -405,13 +417,13 @@ body.white-mode::before{opacity:.07}
         <p class="section-subtitle">تنفيذ مباشر في مصانعنا وورش التجهيز الخاصة بنا لضمان ثبات الألوان، جودة الخامات، والالتزام بمواعيد التسليم.</p>
 
         <div class="gift-grid">
-            <!-- 1. شماسي السيارات -->
+            <!-- 1. دروع التكريم -->
             <article class="gift-card">
-                <img src="assets/images/car-sunshade-printing-corporate-gifts-egypt.webp" alt="طباعة شماسي سيارات دعائية للشركات في مصر" loading="lazy">
+                <img decoding="async" src="assets/images/works/award-01.webp" width="800" height="600" alt="درع تكريم وشهادة معتمد لشركة - تنفيذ فكرة للدعاية">
                 <div class="gift-body">
                     <div>
-                        <h3>طباعة شماسي سيارات دعائية</h3>
-                        <p>شماسي سيارات أمامية وجانبية بخامات عاكسة للحرارة عالية الكثافة، مطبوعة بشعار شركتك بأحبار ثابتة مقاومة لأشعة الشمس؛ مثالية للبنوك وشركات السيارات والعقارات.</p>
+                        <h3>دروع وشهادات تكريم</h3>
+                        <p>دروع تكريم أكريليك وخشب مع شهادات مطبوعة بشعار الشركة، تُستخدم في المؤتمرات وتكريم الموظفين وتكريم العملاء والشركاء؛ تنفيذ فكرة للدعاية لشركات مثل آل موسي.</p>
                     </div>
                     <div class="gift-specs">
                         <span><i class="fas fa-layer-group"></i> بدون حد أدنى للكمية</span>
@@ -420,13 +432,13 @@ body.white-mode::before{opacity:.07}
                 </div>
             </article>
 
-            <!-- 2. نتائج المكتب والأجندات -->
+            <!-- 2. الزجاجات الحرارية -->
             <article class="gift-card">
-                <img src="assets/images/desk-calendar-printing-corporate-gifts-egypt.webp" alt="طباعة نتائج مكتب وتقويم مكتبي للشركات في القاهرة" loading="lazy">
+                <img decoding="async" src="assets/images/works/bottles-01.webp" width="800" height="600" alt="زجاجات وترمس حراري مطبوع بالشعار كهدايا شركات - تنفيذ فكرة للدعاية">
                 <div class="gift-body">
                     <div>
-                        <h3>نتائج مكتب وأجندات سنوية</h3>
-                        <p>تصميم وطباعة أوفست للتقويم المكتبي (نتائج مكتب هارد كفر وسلك) والأجندات الجلدية المطبوعة أو المحفورة باللوجو؛ هدية مثالية تبقى أمام عميلك طوال العام.</p>
+                        <h3>زجاجات وترمس حراري بالشعار</h3>
+                        <p>زجاجات وترمس ستانلس ستيل حراري مطبوع أو محفور بالشعار، بعلبة هدية؛ من أكثر هدايا الشركات طلبًا في المعارض والمؤتمرات وحملات التسويق.</p>
                     </div>
                     <div class="gift-specs">
                         <span><i class="fas fa-layer-group"></i> بدون حد أدنى للكمية</span>
@@ -437,7 +449,7 @@ body.white-mode::before{opacity:.07}
 
             <!-- 3. الكابات المطرزة واليونيفورم -->
             <article class="gift-card">
-                <img src="assets/images/custom-branded-caps-printing-embroidery-egypt.webp" alt="طباعة وتطريز كابات دعائية ويونيفورم للشركات في مصر" loading="lazy">
+                <img decoding="async" src="assets/images/opt/custom-branded-caps-printing-embroidery-egypt.webp" data-o="assets/images/custom-branded-caps-printing-embroidery-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة وتطريز كابات دعائية ويونيفورم للشركات في مصر" loading="lazy">
                 <div class="gift-body">
                     <div>
                         <h3>كابات مطرزة وتيشيرتات يونيفورم</h3>
@@ -452,7 +464,7 @@ body.white-mode::before{opacity:.07}
 
             <!-- 4. شنط القماش والشنط الدعائية -->
             <article class="gift-card">
-                <img src="assets/images/custom-cotton-canvas-tote-bags-printing-egypt.webp" alt="طباعة شنط قماش قطن وكانفاس دعائية للشركات في مصر" loading="lazy">
+                <img decoding="async" src="assets/images/opt/custom-cotton-canvas-tote-bags-printing-egypt.webp" data-o="assets/images/custom-cotton-canvas-tote-bags-printing-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة شنط قماش قطن وكانفاس دعائية للشركات في مصر" loading="lazy">
                 <div class="gift-body">
                     <div>
                         <h3>شنط قماش كانفاس وشنط مؤتمرات</h3>
@@ -467,7 +479,7 @@ body.white-mode::before{opacity:.07}
 
             <!-- 5. المجات الحرارية وأطقم VIP -->
             <article class="gift-card">
-                <img src="assets/images/custom-thermal-mug-printing-corporate-gifts-egypt.webp" alt="طباعة وحفر ليزر على مج حراري وأطقم هدايا VIP في مصر" loading="lazy">
+                <img decoding="async" src="assets/images/opt/custom-thermal-mug-printing-corporate-gifts-egypt.webp" data-o="assets/images/custom-thermal-mug-printing-corporate-gifts-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة وحفر ليزر على مج حراري وأطقم هدايا VIP في مصر" loading="lazy">
                 <div class="gift-body">
                     <div>
                         <h3>مجات حرارية وأطقم هدايا VIP</h3>
@@ -482,7 +494,7 @@ body.white-mode::before{opacity:.07}
 
             <!-- 6. رول أب ستاند وتجهيز المعارض -->
             <article class="gift-card">
-                <img src="assets/images/roll-up-banner-stand-printing-egypt.webp" alt="طباعة رول أب ستاند للمعارض والمؤتمرات في القاهرة" loading="lazy">
+                <img decoding="async" src="assets/images/opt/roll-up-banner-stand-printing-egypt.webp" data-o="assets/images/roll-up-banner-stand-printing-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة رول أب ستاند للمعارض والمؤتمرات في القاهرة" loading="lazy">
                 <div class="gift-body">
                     <div>
                         <h3>رول أب ستاند وتجهيز المعارض</h3>

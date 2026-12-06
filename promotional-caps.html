@@ -3,12 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WE9TW1V3DB');
+      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return; done = true;
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        }
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>كابات مطرزة بلوجو الشركة | يونيفورم وكابات دعائية | فكرة</title>
@@ -130,8 +142,8 @@
 }
     </script>
 
-    <link rel="icon" type="image/png" href="logo-main.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
 
     <style>
@@ -401,7 +413,7 @@
         .breadcrumb { padding: 14px 5%; font-size: 0.88rem; color: var(--text-muted); background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
         .breadcrumb a { color: var(--gold-main); text-decoration: none; }
         .gift-card img { background-color: #fff; }
-        .gift-card.tall img { object-fit: contain; }
+        .gift-card.tall img { object-fit: cover; }
         body.white-mode .spec-table, body.white-mode .related-links a, body.white-mode .intro-section, body.white-mode .related-section, body.white-mode .breadcrumb { background-color: #ffffff !important; border-color: #cbd5e1 !important; }
         body.white-mode td, body.white-mode th { color: #0f172a !important; }
         body.white-mode .intro-box, body.white-mode .intro-box p { color: #0f172a !important; }
@@ -424,7 +436,7 @@ body.white-mode::before{opacity:.07}
     <header class="header">
         <div class="logo">
             <a href="index.html">
-                <img src="logo-main.png" onerror="this.src='assets/images/logo-main.png'" alt="فكرة للدعاية والإعلان">
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة للدعاية والإعلان">
             </a>
         </div>
         <nav class="nav-group">
@@ -481,16 +493,16 @@ body.white-mode::before{opacity:.07}
         <p class="section-subtitle">صور حقيقية من تنفيذنا. شاهد المزيد في <a href="gallery.html" style="color: var(--gold-main);">سابقة الأعمال</a>.</p>
         <div class="gift-grid">
             <article class="gift-card">
-                <img src="assets/images/custom-branded-caps-printing-embroidery-egypt.webp" alt="طباعة وتطريز كابات دعائية ويونيفورم للشركات في مصر" width="600" height="400" fetchpriority="high" style="height:260px;">
+                <img decoding="async" src="assets/images/opt/custom-branded-caps-printing-embroidery-egypt.webp" data-o="assets/images/custom-branded-caps-printing-embroidery-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="طباعة وتطريز كابات دعائية ويونيفورم للشركات في مصر" width="600" height="400" fetchpriority="high" style="height:260px;">
             </article>
             <article class="gift-card tall">
-                <img src="assets/images/promotional-caps-corporate-giveaways-cairo.webp" alt="كابات دعائية للشركات هدايا القاهرة" width="600" height="400" loading="lazy" style="height:260px;">
+                <img decoding="async" src="assets/images/opt/promotional-caps-corporate-giveaways-cairo.webp" data-o="assets/images/promotional-caps-corporate-giveaways-cairo.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="كابات دعائية للشركات هدايا القاهرة" width="600" height="400" loading="lazy" style="height:260px;">
             </article>
             <article class="gift-card tall">
-                <img src="assets/images/company-uniform-caps-custom-logo-egypt.webp" alt="كاب يونيفورم الشركة بلوجو مخصص" width="600" height="400" loading="lazy" style="height:260px;">
+                <img decoding="async" src="assets/images/opt/company-uniform-caps-custom-logo-egypt.webp" data-o="assets/images/company-uniform-caps-custom-logo-egypt.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="كاب يونيفورم الشركة بلوجو مخصص" width="600" height="400" loading="lazy" style="height:260px;">
             </article>
             <article class="gift-card tall">
-                <img src="assets/images/embroidered-logo-caps-branding-fekrah.webp" alt="كاب مطرز بلوجو - فكرة للدعاية والإعلان" width="600" height="400" loading="lazy" style="height:260px;">
+                <img decoding="async" src="assets/images/opt/embroidered-logo-caps-branding-fekrah.webp" data-o="assets/images/embroidered-logo-caps-branding-fekrah.webp" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}else{this.onerror=null;this.src='assets/images/opt/logo-main.webp'}" alt="كاب مطرز بلوجو - فكرة للدعاية والإعلان" width="600" height="400" loading="lazy" style="height:260px;">
             </article>
         </div>
     </section>

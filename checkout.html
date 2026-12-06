@@ -3,28 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-WE9TW1V3DB');
+      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
+      (function () {
+        var done = false;
+        function load() {
+          if (done) return; done = true;
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        }
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تأكيد الطلب | فكرة</title>
     <meta name="robots" content="noindex, follow">
     <meta name="description" content="صفحة تأكيد الطلب - فكرة للدعاية والإعلان">
-    <link rel="icon" type="image/png" href="logo-main.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
     <style>
-        .checkout-container { 
+        :root {
+            --bg-primary: #090d14; --bg-card: #101826; --border-color: #1e2d42;
+            --gold-main: #d49b27; --gold-dark: #b88218;
+            --text-primary: #e2e8f0; --text-muted: #94a3b8; --royal-blue: #1a4b84;
+        }
+        body.white-mode {
+            --bg-primary: #f8fafc; --bg-card: #ffffff; --border-color: #cbd5e1;
+            --text-primary: #0f172a; --text-muted: #475569;
+        }
+.checkout-container { 
             max-width: 500px; 
             margin: 60px auto; 
-            background: #111; 
+            background: var(--bg-card, #101826); 
             padding: 40px 30px; 
             border-radius: 15px; 
-            border: 1px solid #333; 
+            border: 1px solid var(--border-color, #1e2d42); 
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         .btn-wa { 
@@ -44,7 +65,7 @@
             transition: 0.3s;
         }
         .btn-sheet { 
-            background: #00bcd4 !important; 
+            background: var(--gold-main, #d49b27) !important; 
             color: #000 !important; 
             width: 100%; 
             border: none; 
@@ -62,23 +83,23 @@
             display: block;
             text-align: center;
             margin-top: 30px;
-            color: #888;
+            color: var(--text-muted, #94a3b8);
             text-decoration: none;
             transition: 0.3s;
             font-size: 0.95rem;
-            border-top: 1px solid #222;
+            border-top: 1px solid var(--border-color, #1e2d42);
             padding-top: 20px;
         }
-        .back-link:hover { color: #00bcd4; }
-        .loading-overlay { display:none; text-align:center; padding:20px; color:#00bcd4; }
+        .back-link:hover { color: var(--gold-main, #d49b27); }
+        .loading-overlay { display:none; text-align:center; padding:20px; color:var(--gold-main, #d49b27); }
         
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
-            background: #111;
-            border-bottom: 1px solid #333;
+            background: var(--bg-card, #101826);
+            border-bottom: 1px solid var(--border-color, #1e2d42);
         }
 
         .popup {
@@ -92,7 +113,7 @@
             z-index:9999;
         }
         .popup-content {
-            background:#111;
+            background: var(--bg-card, #101826);
             padding:20px;
             border-radius:8px;
             text-align:center;
@@ -105,12 +126,12 @@
             margin:10px 0;
             width:80%;
             border-radius:6px;
-            border:1px solid #333;
-            background:#000;
+            border: 1px solid var(--border-color, #1e2d42);
+            background: var(--bg-primary, #090d14);
             color:#fff;
         }
         .popup-content button {
-            background:#00bcd4;
+            background:var(--gold-main, #d49b27);
             border:none;
             padding:10px 20px;
             border-radius:6px;
@@ -137,6 +158,21 @@
         body.white-mode .nav-link span {
             color: #333333 !important;
         }
+    
+        /* الوضع الفاتح لصفحة إتمام الطلب */
+        body.white-mode { background: #f8fafc !important; color: #0f172a !important; }
+        body.white-mode .checkout-container { background: #fff !important; border-color: #e2e8f0 !important; box-shadow: 0 10px 30px rgba(15,23,42,.08) !important; }
+        body.white-mode .header { background: #fff !important; border-bottom-color: #e2e8f0 !important; }
+        body.white-mode h2, body.white-mode h3, body.white-mode label { color: #0f172a !important; }
+        body.white-mode .input-field, body.white-mode input, body.white-mode select, body.white-mode textarea {
+            background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important;
+        }
+        body.white-mode .back-link { color: #475569 !important; border-top-color: #e2e8f0 !important; }
+        body.white-mode #orderSummary { background: #fff !important; border-color: #e2e8f0 !important; }
+        body.white-mode #orderSummary div, body.white-mode #orderSummary span { color: #0f172a !important; }
+        body.white-mode .popup-content { background: #fff !important; color: #0f172a !important; }
+        body.white-mode .popup-content input { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+
     </style>
 <style id="fekrah-watermark">
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
@@ -151,11 +187,11 @@ body.white-mode::before{opacity:.07}
     <meta name="apple-mobile-web-app-title" content="فكرة">
 <link rel="stylesheet" href="/assets/styles/fk-nav.css">
 </head>
-<body style="background:#000; color:#fff; padding: 0;">
+<body style="background: var(--bg-primary, #090d14); color:#fff; padding: 0;">
 
     <header class="header">
         <div class="logo">
-            <img src="logo-main.png" alt="فكرة" style="height: 45px; cursor: pointer;" onclick="location.href='index.html'">
+            <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة" style="height: 45px; cursor: pointer;" onclick="location.href='index.html'">
         </div>
         <nav class="nav-group">
             <div class="nav-dd">
@@ -175,14 +211,14 @@ body.white-mode::before{opacity:.07}
     </header>
 
     <div class="checkout-container">
-        <h2 style="text-align:center; margin-bottom:30px; color: #00bcd4;">تأكيد الطلب</h2>
+        <h2 style="text-align:center; margin-bottom:30px; color: var(--gold-main, #d49b27);">تأكيد الطلب</h2>
         
-        <div id="orderSummary" style="max-width:640px;margin:0 auto 25px;background:#111;border:1px solid #333;border-radius:12px;padding:16px;display:none"></div>
+        <div id="orderSummary" style="max-width:640px;margin:0 auto 25px;background: var(--bg-card, #101826);border: 1px solid var(--border-color, #1e2d42);border-radius:12px;padding:16px;display:none"></div>
 
         <div id="formSection">
-            <input type="text" id="custName" placeholder="الاسم بالكامل" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
-            <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px;">
-            <input type="email" id="custEmail" placeholder="البريد الإلكتروني (اختياري)" class="input-field" dir="ltr" style="margin-bottom:25px; width:100%; padding:12px; background:#000; border:1px solid #333; color:#fff; border-radius:8px; text-align:right;">
+            <input type="text" id="custName" placeholder="الاسم بالكامل" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background: var(--bg-primary, #090d14); border: 1px solid var(--border-color, #1e2d42); color:#fff; border-radius:8px;">
+            <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background: var(--bg-primary, #090d14); border: 1px solid var(--border-color, #1e2d42); color:#fff; border-radius:8px;">
+            <input type="email" id="custEmail" placeholder="البريد الإلكتروني (اختياري)" class="input-field" dir="ltr" style="margin-bottom:25px; width:100%; padding:12px; background: var(--bg-primary, #090d14); border: 1px solid var(--border-color, #1e2d42); color:#fff; border-radius:8px; text-align:right;">
 
             <button onclick="handleOrder('whatsapp')" class="btn-wa">
                 <i class="fab fa-whatsapp"></i> طلب عبر واتساب
@@ -231,11 +267,11 @@ body.white-mode::before{opacity:.07}
             var rows = items.map(function (it) {
                 var line = (Number(it.price) > 0) ? Cart.money(Number(it.price) * (Number(it.qty) || 1)) : 'السعر عند الطلب';
                 return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #222;color:#fff;font-size:.92rem;">' +
-                    '<span>' + it.name + ' <small style="color:#00bcd4">× ' + (it.qty || 1) + '</small></span>' +
+                    '<span>' + it.name + ' <small style="color:var(--gold-main, #d49b27)">× ' + (it.qty || 1) + '</small></span>' +
                     '<span style="color:' + ((Number(it.price) > 0) ? '#d49b27' : '#94a3b8') + '">' + line + '</span></div>';
             }).join('');
             var total = Cart.total(), unpriced = Cart.unpricedCount();
-            box.innerHTML = '<h3 style="color:#00bcd4;margin-bottom:10px;font-size:1rem;">ملخص الطلب</h3>' + rows +
+            box.innerHTML = '<h3 style="color:var(--gold-main, #d49b27);margin-bottom:10px;font-size:1rem;">ملخص الطلب</h3>' + rows +
                 (total > 0 ? '<div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:800;color:#d49b27;"><span>الإجمالي:</span><span>' + Cart.money(total) + '</span></div>' : '') +
                 (unpriced > 0 ? '<div style="color:#94a3b8;font-size:.8rem;margin-top:6px;">' + unpriced + ' منتج سعره عند الطلب، مش محسوب في الإجمالي.</div>' : '');
             box.style.display = 'block';
