@@ -97,3 +97,23 @@ html.fk-ann-on .header { top: var(--fk-ann-h) !important; }
 
 /* ===== سعر المنتج ===== */
 .fk-price { color: var(--gold-main, #d49b27); font-weight: 800; font-size: 1.05rem; margin: 0 0 12px; direction: rtl; min-height: 1.35rem; }
+
+/* ===== حركة ناعمة عند تبديل الوضع الداكن/الفاتح ===== */
+html.fk-theme-anim,
+html.fk-theme-anim body,
+html.fk-theme-anim body *:not(.fk-ann-track):not(.fa-spin) {
+  transition: background-color .42s ease, color .42s ease, border-color .42s ease, box-shadow .42s ease, fill .42s ease !important;
+}
+
+/* ===== تبديل اللغة: خروج بسيط ثم دخول ===== */
+html.fk-lang-out body { opacity: .38; transition: opacity .17s ease; }
+html.fk-lang-in body { opacity: 1; transition: opacity .3s ease; }
+
+/* احترام إعداد تقليل الحركة في الجهاز */
+@media (prefers-reduced-motion: reduce) {
+  html.fk-theme-anim,
+  html.fk-theme-anim body,
+  html.fk-theme-anim body * { transition: none !important; }
+  html.fk-lang-out body,
+  html.fk-lang-in body { opacity: 1 !important; transition: none !important; }
+}

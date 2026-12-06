@@ -1,0 +1,70 @@
+/* فكرة: أيقونات مختصرة (بديل ملف Font Awesome الكامل) - توفر حوالي 220 كيلوبايت في كل صفحة */
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url("../fonts/fa-solid-subset.woff2") format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/fa-brands-subset.woff2") format("woff2")}
+.fa,.fas,.fa-solid,.far,.fa-regular,.fab,.fa-brands{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.fa,.fas,.fa-solid,.far,.fa-regular{font-family:"Font Awesome 6 Free";font-weight:900}
+.fab,.fa-brands{font-family:"Font Awesome 6 Brands";font-weight:400}
+.fa-fw{width:1.25em;text-align:center}
+.fa-spin,.fa-pulse{animation:fk-fa-spin 2s linear infinite}
+@keyframes fk-fa-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.fa-spin,.fa-pulse{animation:none}}
+.fa-address-book:before{content:"\f2b9"}
+.fa-arrow-left:before{content:"\f060"}
+.fa-arrow-right:before{content:"\f061"}
+.fa-bag-shopping:before{content:"\f290"}
+.fa-bars:before{content:"\f0c9"}
+.fa-bolt:before{content:"\f0e7"}
+.fa-book:before{content:"\f02d"}
+.fa-book-open:before{content:"\f518"}
+.fa-box:before{content:"\f466"}
+.fa-box-open:before{content:"\f49e"}
+.fa-building:before{content:"\f1ad"}
+.fa-bullhorn:before{content:"\f0a1"}
+.fa-calendar-alt:before{content:"\f073"}
+.fa-camera:before{content:"\f030"}
+.fa-car:before{content:"\f1b9"}
+.fa-chalkboard:before{content:"\f51b"}
+.fa-chalkboard-teacher:before{content:"\f51c"}
+.fa-check-circle:before{content:"\f058"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-city:before{content:"\f64f"}
+.fa-clock:before{content:"\f017"}
+.fa-concierge-bell:before{content:"\f562"}
+.fa-envelope:before{content:"\f0e0"}
+.fa-exclamation-circle:before{content:"\f06a"}
+.fa-file-alt:before{content:"\f15c"}
+.fa-file-invoice:before{content:"\f570"}
+.fa-file-invoice-dollar:before{content:"\f571"}
+.fa-flag:before{content:"\f024"}
+.fa-folder-open:before{content:"\f07c"}
+.fa-gift:before{content:"\f06b"}
+.fa-hat-cowboy:before{content:"\f8c0"}
+.fa-home:before{content:"\f015"}
+.fa-id-card:before{content:"\f2c2"}
+.fa-images:before{content:"\f302"}
+.fa-layer-group:before{content:"\f5fd"}
+.fa-lightbulb:before{content:"\f0eb"}
+.fa-magic:before{content:"\f0d0"}
+.fa-map-marked-alt:before{content:"\f5a0"}
+.fa-moon:before{content:"\f186"}
+.fa-mug-hot:before{content:"\f7b6"}
+.fa-palette:before{content:"\f53f"}
+.fa-paper-plane:before{content:"\f1d8"}
+.fa-pen-nib:before{content:"\f5ad"}
+.fa-phone-alt:before{content:"\f879"}
+.fa-phone-volume:before{content:"\f2a0"}
+.fa-print:before{content:"\f02f"}
+.fa-question-circle:before{content:"\f059"}
+.fa-road:before{content:"\f018"}
+.fa-ruler-combined:before{content:"\f546"}
+.fa-scroll:before{content:"\f70e"}
+.fa-ship:before{content:"\f21a"}
+.fa-shopping-cart:before{content:"\f07a"}
+.fa-spinner:before{content:"\f110"}
+.fa-stamp:before{content:"\f5bf"}
+.fa-store:before{content:"\f54e"}
+.fa-store-alt:before{content:"\f54f"}
+.fa-sun:before{content:"\f185"}
+.fa-times:before{content:"\f00d"}
+.fa-truck:before{content:"\f0d1"}
+.fa-whatsapp:before{content:"\f232"}
