@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="t1 d1">
+  <title id="t1">مخطط أحبار CMYK الأربعة ومسار الطباعة الأوفست</title>
+  <desc id="d1">رسم توضيحي يبين تداخل أحبار السماوي والماجنتا والأصفر والأسود لتكوين الصورة، ومسار الطباعة من اللوح إلى البطانية المطاطية إلى الورق.</desc>
+  <rect width="900" height="460" fill="#090d14"/>
+  <g font-family="Segoe UI, Tahoma, sans-serif" direction="rtl">
+    <text x="450" y="42" text-anchor="middle" fill="#d49b27" font-size="24" font-weight="bold">أحبار CMYK: أربع وحدات طباعة تكون كل لون</text>
+    <text x="450" y="70" text-anchor="middle" fill="#94a3b8" font-size="15">كل لون حبر له وحدة مستقلة على الماكينة، والتداخل بينهم هو اللي بيرسم الصورة</text>
+
+    <g transform="translate(150,250)">
+      <circle cx="-52" cy="-38" r="76" fill="#00AEEF" fill-opacity="0.55"/>
+      <circle cx="52" cy="-38" r="76" fill="#EC008C" fill-opacity="0.55"/>
+      <circle cx="0" cy="42" r="76" fill="#FFF200" fill-opacity="0.55"/>
+      <circle cx="0" cy="0" r="52" fill="#231F20" fill-opacity="0.72"/>
+      <text x="-118" y="-104" fill="#7dd3fc" font-size="15" font-weight="bold">سماوي C</text>
+      <text x="86" y="-104" fill="#f9a8d4" font-size="15" font-weight="bold">ماجنتا M</text>
+      <text x="0" y="140" text-anchor="middle" fill="#fde68a" font-size="15" font-weight="bold">أصفر Y</text>
+      <text x="0" y="6" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="bold">أسود K</text>
+    </g>
+
+    <g transform="translate(455,120)">
+      <text x="0" y="0" fill="#d49b27" font-size="17" font-weight="bold">مسار الطباعة: نقل غير مباشر</text>
+      <g>
+        <rect x="0" y="22" width="180" height="70" rx="10" fill="#101826" stroke="#1e2d42"/>
+        <text x="90" y="52" text-anchor="middle" fill="#e2e8f0" font-size="16">١ · لوح الزنكة</text>
+        <text x="90" y="76" text-anchor="middle" fill="#94a3b8" font-size="13">مناطق الحبر ومناطق المية</text>
+
+        <path d="M90 96 L90 122" stroke="#d49b27" stroke-width="2"/>
+        <path d="M84 116 L90 124 L96 116" fill="none" stroke="#d49b27" stroke-width="2"/>
+
+        <rect x="0" y="128" width="180" height="70" rx="10" fill="#101826" stroke="#1e2d42"/>
+        <text x="90" y="158" text-anchor="middle" fill="#e2e8f0" font-size="16">٢ · البطانية المطاطية</text>
+        <text x="90" y="182" text-anchor="middle" fill="#94a3b8" font-size="13">بتستلم الحبر وتنقله للورق</text>
+
+        <path d="M90 202 L90 228" stroke="#d49b27" stroke-width="2"/>
+        <path d="M84 222 L90 230 L96 222" fill="none" stroke="#d49b27" stroke-width="2"/>
+
+        <rect x="0" y="234" width="180" height="70" rx="10" fill="#101826" stroke="#d49b27"/>
+        <text x="90" y="264" text-anchor="middle" fill="#d49b27" font-size="16">٣ · الورق</text>
+        <text x="90" y="288" text-anchor="middle" fill="#94a3b8" font-size="13">ثبات لوني أعلى في الكميات الكبيرة</text>
+      </g>
+    </g>
+    <text x="450" y="440" text-anchor="middle" fill="#94a3b8" font-size="13">رسم توضيحي من فكرة للدعاية والإعلان — الطباعة الأوفست</text>
+  </g>
+</svg>

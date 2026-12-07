@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="t2 d2">
+  <title id="t2">مخطط هوامش القص والمنطقة الآمنة وخطوط الطي</title>
+  <desc id="d2">رسم يوضح زيادة القص ثلاثة ملليمتر حول المطبوعة، وخط القص، والمنطقة الآمنة للنصوص، وعلامات القص في الأركان، وخط الطي في المنتصف.</desc>
+  <rect width="900" height="460" fill="#090d14"/>
+  <g font-family="Segoe UI, Tahoma, sans-serif" direction="rtl">
+    <text x="450" y="40" text-anchor="middle" fill="#d49b27" font-size="24" font-weight="bold">قبل الطباعة: زيادة القص والمنطقة الآمنة والطي</text>
+    <text x="450" y="68" text-anchor="middle" fill="#94a3b8" font-size="15">الملف اللي بيتسلّم للمطبعة لازم يحدد الثلاثة خطوط دي، وإلا القص ياكل من التصميم</text>
+
+    <g transform="translate(210,110)">
+      <rect x="0" y="0" width="480" height="300" fill="#101826" stroke="#d49b27" stroke-dasharray="8 6" stroke-width="2"/>
+      <text x="240" y="-12" text-anchor="middle" fill="#d49b27" font-size="14">حدود الملف مع زيادة القص ٣ مم</text>
+
+      <rect x="30" y="30" width="420" height="240" fill="#0d1420" stroke="#94a3b8" stroke-width="2"/>
+      <text x="240" y="24" text-anchor="middle" fill="#cbd5e1" font-size="13">خط القص النهائي</text>
+
+      <rect x="72" y="66" width="336" height="168" fill="none" stroke="#1a4b84" stroke-dasharray="5 5" stroke-width="2"/>
+      <text x="240" y="150" text-anchor="middle" fill="#94a3b8" font-size="14">المنطقة الآمنة: النصوص والشعار جوّاها</text>
+
+      <line x1="240" y1="30" x2="240" y2="270" stroke="#d49b27" stroke-dasharray="3 5" stroke-width="1.6"/>
+      <text x="252" y="255" fill="#d49b27" font-size="13">خط الطي</text>
+
+      <g stroke="#94a3b8" stroke-width="2">
+        <line x1="14" y1="0" x2="14" y2="30"/><line x1="0" y1="14" x2="30" y2="14"/>
+        <line x1="466" y1="0" x2="466" y2="30"/><line x1="450" y1="14" x2="480" y2="14"/>
+        <line x1="14" y1="270" x2="14" y2="300"/><line x1="0" y1="286" x2="30" y2="286"/>
+        <line x1="466" y1="270" x2="466" y2="300"/><line x1="450" y1="286" x2="480" y2="286"/>
+      </g>
+    </g>
+
+    <g transform="translate(60,110)" font-size="13">
+      <rect x="0" y="0" width="130" height="300" rx="10" fill="#101826" stroke="#1e2d42"/>
+      <text x="65" y="28" text-anchor="middle" fill="#d49b27" font-size="15" font-weight="bold">بعد الطباعة</text>
+      <text x="65" y="62" text-anchor="middle" fill="#e2e8f0">سلوفان مط / لامع</text>
+      <text x="65" y="96" text-anchor="middle" fill="#e2e8f0">سبوت UV</text>
+      <text x="65" y="130" text-anchor="middle" fill="#e2e8f0">بصمة حرارية</text>
+      <text x="65" y="164" text-anchor="middle" fill="#e2e8f0">تكسير اسطمبة</text>
+      <text x="65" y="198" text-anchor="middle" fill="#e2e8f0">طي وتجليد</text>
+      <text x="65" y="232" text-anchor="middle" fill="#e2e8f0">قص وتغليف</text>
+    </g>
+
+    <g transform="translate(740,110)" font-size="13">
+      <rect x="0" y="0" width="120" height="300" rx="10" fill="#101826" stroke="#1e2d42"/>
+      <text x="60" y="28" text-anchor="middle" fill="#d49b27" font-size="15" font-weight="bold">ملاحظات</text>
+      <text x="60" y="62" text-anchor="middle" fill="#e2e8f0">CMYK مش RGB</text>
+      <text x="60" y="96" text-anchor="middle" fill="#e2e8f0">صور ٣٠٠ dpi</text>
+      <text x="60" y="130" text-anchor="middle" fill="#e2e8f0">خطوط مضمّنة</text>
+      <text x="60" y="164" text-anchor="middle" fill="#e2e8f0">أسود غامق للنص</text>
+      <text x="60" y="198" text-anchor="middle" fill="#e2e8f0">بروفة قبل التشغيل</text>
+    </g>
+    <text x="450" y="440" text-anchor="middle" fill="#94a3b8" font-size="13">رسم توضيحي من فكرة للدعاية والإعلان — تحضير الملفات والتشطيب</text>
+  </g>
+</svg>
