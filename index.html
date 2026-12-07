@@ -192,6 +192,35 @@
         #clientsTrack:hover {
             animation-play-state: paused;
         }
+        /* كارت أبيض ورا كل لوجو عميل: يخليه واضح على الثيم الغامق والفاتح */
+        .client-logo {
+            flex: 0 0 auto;
+            width: 210px;
+            padding: 10px;
+        }
+        .client-logo .logo-card {
+            background: #ffffff;
+            border-radius: 12px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+            border: 1px solid rgba(0, 0, 0, .06);
+        }
+        .client-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+        @media (max-width: 640px) {
+            .client-logo { width: 152px; padding: 7px; }
+            .client-logo .logo-card { height: 84px; padding: 9px 10px; border-radius: 10px; }
+        }
 
         /* =========================================
            الوضع النهاري (White Mode)
@@ -249,6 +278,131 @@ body.white-mode::before{opacity:.07}
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
 <link rel="stylesheet" href="/assets/styles/fk-nav.css">
+    <style id="fk-seo-blocks">
+        .fkb { padding: 55px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
+        .fkb:nth-of-type(even) { background-color: var(--bg-card); }
+        .fkb-in { max-width: 1000px; margin: 0 auto; }
+        .fkb h2 { color: var(--gold-main); font-size: 1.6rem; text-align: center; margin: 0 0 10px; }
+        .fkb h3 { color: var(--gold-main); font-size: 1.1rem; margin: 26px 0 10px; }
+        .fkb p, .fkb li { color: var(--text-muted); line-height: 1.95; font-size: .98rem; }
+        .fkb ul, .fkb ol { padding-inline-start: 22px; margin: 0; }
+        .fkb ul li, .fkb ol li { margin-bottom: 6px; }
+        .fkb-sub { text-align: center; color: var(--text-muted); max-width: 760px; margin: 0 auto 30px; line-height: 1.8; }
+        .fkb-table { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; margin: 18px 0 0; }
+        .fkb-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+        .fkb-table th, .fkb-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border-color); font-size: .94rem; color: var(--text-muted); }
+        .fkb-table th { background-color: var(--bg-card); color: var(--gold-main); }
+        .fkb-faq { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+        .fkb-faq .faq-item { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 22px; }
+        .fkb-faq .faq-item h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 9px; font-size: 1.02rem; }
+        .fkb-faq .faq-item p { margin: 0; font-size: .94rem; }
+        .fkb-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
+        .fkb-step { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; }
+        .fkb-step b { display: block; color: var(--gold-main); margin-bottom: 6px; }
+        .fkb-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .fkb-links a { background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); text-decoration: none; padding: 9px 15px; border-radius: 8px; font-size: .92rem; }
+        .fkb-links a:hover { border-color: var(--gold-main); color: var(--gold-main); }
+        body.white-mode .fkb, body.white-mode .fkb-faq .faq-item, body.white-mode .fkb-step, body.white-mode .fkb-links a { background-color: #fff !important; border-color: #cbd5e1 !important; }
+        body.white-mode .fkb-table th { background-color: #f1f5f9 !important; }
+        body.white-mode .fkb p, body.white-mode .fkb li, body.white-mode .fkb-table td { color: #334155 !important; }
+        @media (max-width: 640px) { .fkb { padding: 36px 5%; } .fkb h2 { font-size: 1.3rem; } }
+    </style>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "إيه الفرق بين الطباعة الأوفست والديجيتال؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الأوفست أوفر في الكميات الكبيرة من ٥٠٠ نسخة فأكثر وثبات لونه أعلى، والديجيتال أنسب للكميات الصغيرة والطلبات العاجلة والبيانات اللي بتتغير من نسخة لنسخة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتطبعوا كمية صغيرة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، الطباعة الديجيتال بتبدأ من عشرات النسخ وفي بعض المطبوعات من نسخة واحدة. الحد الأدنى في الأوفست أعلى لأنه بيحتاج تجهيز ألواح."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتنفذوا لافتات وكلادينج؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، بننفذ واجهات الكلادينج والحروف المضيئة واللوحات المضيئة، مع معاينة ومقاسات ومقايسة مكتوبة قبل التنفيذ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "التسليم بياخد كام يوم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "المطبوعات الصغيرة من ٢٤ لـ ٤٨ ساعة بعد اعتماد الملف، والكميات الكبيرة واللافتات بتاخد وقت أطول حسب الخامة والتشطيب، وبنكتب المدة في المقايسة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتصدروا فاتورة إلكترونية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، فكرة للدعاية والإعلان مسجلة ضريبيًا برقم 471344052 وبنصدر فاتورة إلكترونية لكل طلب."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتوصلوا بره القاهرة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بنوصل القاهرة وجميع محافظات مصر، والتوصيل بيتحدد حسب حجم الطلب والمكان."
+      }
+    }
+  ]
+}
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "خدمات الدعاية والطباعة للشركات في القاهرة",
+  "description": "طباعة أوفست وديجيتال، هدايا دعائية، ولافتات وكلادينج للشركات في القاهرة ومصر.",
+  "url": "https://fekrah-adv.com/index.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
+    "telephone": "+201041349663",
+    "url": "https://fekrah-adv.com/"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "القاهرة"
+  }
+}
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "الرئيسية",
+      "item": "https://fekrah-adv.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "خدمات الدعاية والطباعة للشركات في القاهرة",
+      "item": "https://fekrah-adv.com/index.html"
+    }
+  ]
+}
+    </script>
 </head>
 <body>
 
@@ -542,6 +696,21 @@ body.white-mode::before{opacity:.07}
 
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
                 <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                    <i class="fas fa-bolt" style="font-size: 2rem; color: var(--royal-blue);"></i>
+                    <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">
+                        <a href="digital-printing.html" style="color: inherit; text-decoration: none;">طباعة ديجيتال بكميات صغيرة وتسليم سريع</a>
+                    </h3>
+                </div>
+                <p style="margin: 0 0 15px 0; line-height: 1.75; color: var(--text-muted);">
+                    محتاج ٥٠ كارت أو ١٠٠ شهادة أو منيو بعدّل فيه كل شهر؟ الطباعة الديجيتال بتطبع ملفك مباشرة من غير زنكات، فتناسب الكميات الصغيرة والبيانات المتغيرة، والتسليم من ٢٤ لـ ٤٨ ساعة.
+                </p>
+                <a href="digital-printing.html" style="color: var(--gold-main); font-weight: bold; text-decoration: none; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px;">
+                    اعرف تفاصيل الطباعة الديجيتال والمواعيد <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+
+            <div class="service-box card" style="text-align: right; padding: 30px 25px;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
                     <i class="fas fa-gift" style="font-size: 2rem; color: var(--royal-blue);"></i>
                     <h3 style="margin: 0; font-size: 1.25rem; color: var(--gold-main);">
                         <a href="corporate-gifts.html" style="color: inherit; text-decoration: none;">هدايا شركات مطبوعة بلوجو شركتك</a>
@@ -667,8 +836,8 @@ body.white-mode::before{opacity:.07}
 
     <!-- قسم شركاء النجاح -->
     <section id="clients" style="padding:60px 5%; background-color: var(--bg-card); color: var(--text-primary); border-top: 1px solid var(--border-color); direction: ltr;">
-      <h2 style="text-align:center; color: var(--gold-main); margin-bottom:10px; direction: rtl;">شركاء النجاح: ثقة مؤسسات كبرى مثل غبور وراية ويونيون إير وكاريير</h2>
-      <p style="text-align:center; color: var(--text-muted); margin-bottom:40px; direction: rtl;">نفخر بثقة كبرى الكيانات والمؤسسات في القاهرة ومختلف المحافظات في جودة أعمالنا</p>
+      <h2 style="text-align:center; color: var(--gold-main); margin-bottom:10px; direction: rtl;">شركاء النجاح</h2>
+      <p style="text-align:center; color: var(--text-muted); margin-bottom:40px; direction: rtl;">وزارة ومؤسسات وشركات كبرى في مصر وثقت في فكرة للدعاية والإعلان، وغيرهم كتير.</p>
       <div class="clients-slider" style="overflow: hidden; width: 100%;">
         <div id="clientsTrack">
         </div>
@@ -720,13 +889,41 @@ body.white-mode::before{opacity:.07}
         </div>
     </div>
 
+<section class="fkb" id="fk-info">
+    <div class="fkb-in">
+        <h2>أسئلة سريعة عن الطباعة والهدايا واللافتات</h2>
+        <p class="fkb-sub">أكتر حاجة بيسأل عنها العملاء قبل الطلب، وإجاباتها المختصرة.</p>
+        <h3>خطوات الطلب والتسليم</h3>
+        <div class="fkb-steps">
+            <div class="fkb-step"><b>1. ابعت طلبك</b>واتساب أو مكالمة، ومعاك المواصفات أو الملف لو موجود.</div>
+            <div class="fkb-step"><b>2. مقايسة مكتوبة</b>بنرد ببنود واضحة: الخامة، الكمية، التشطيب، السعر، والموعد.</div>
+            <div class="fkb-step"><b>3. اعتماد</b>بنراجع الملف ونبعت بروفة لو محتاج، وبعد موافقتك بنبدأ التشغيل.</div>
+            <div class="fkb-step"><b>4. تسليم</b>استلام من حلوان أو توصيل، مع فاتورة إلكترونية.</div>
+        </div>
+        <h3>أسئلة شائعة</h3>
+        <div class="fkb-faq">
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> إيه الفرق بين الطباعة الأوفست والديجيتال؟</h3><p>الأوفست أوفر في الكميات الكبيرة من ٥٠٠ نسخة فأكثر وثبات لونه أعلى، والديجيتال أنسب للكميات الصغيرة والطلبات العاجلة والبيانات اللي بتتغير من نسخة لنسخة.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتطبعوا كمية صغيرة؟</h3><p>أيوه، الطباعة الديجيتال بتبدأ من عشرات النسخ وفي بعض المطبوعات من نسخة واحدة. الحد الأدنى في الأوفست أعلى لأنه بيحتاج تجهيز ألواح.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتنفذوا لافتات وكلادينج؟</h3><p>أيوه، بننفذ واجهات الكلادينج والحروف المضيئة واللوحات المضيئة، مع معاينة ومقاسات ومقايسة مكتوبة قبل التنفيذ.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> التسليم بياخد كام يوم؟</h3><p>المطبوعات الصغيرة من ٢٤ لـ ٤٨ ساعة بعد اعتماد الملف، والكميات الكبيرة واللافتات بتاخد وقت أطول حسب الخامة والتشطيب، وبنكتب المدة في المقايسة.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتصدروا فاتورة إلكترونية؟</h3><p>أيوه، فكرة للدعاية والإعلان مسجلة ضريبيًا برقم 471344052 وبنصدر فاتورة إلكترونية لكل طلب.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتوصلوا بره القاهرة؟</h3><p>بنوصل القاهرة وجميع محافظات مصر، والتوصيل بيتحدد حسب حجم الطلب والمكان.</p></div>
+        </div>
+        <h3>خدمات مرتبطة</h3>
+        <div class="fkb-links"><a href="offset-printing.html">الطباعة الأوفست</a><a href="digital-printing.html">الطباعة الديجيتال</a><a href="corporate-gifts.html">هدايا الشركات</a><a href="signage-cladding.html">الكلادينج واللافتات</a><a href="blog/index.html">المدونة</a></div>
+    </div>
+</section>
+
+
     <footer style="padding:25px 20px; text-align:center; background-color: var(--bg-primary); color: var(--text-muted); border-top: 1px solid var(--border-color); line-height: 1.8;">
         <div style="margin-bottom: 8px;">
             <a href="index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الرئيسية</a> |
             <a href="corporate-gifts.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">هدايا الشركات</a> |
             <a href="offset-printing.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الأوفست والديجيتال</a> |
+            <a href="digital-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الطباعة الديجيتال</a> |
             <a href="signage-cladding.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الكلادينج واللافتات</a> |
             <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a> |
+            <a href="blog/index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">المدونة</a> |
             <a href="about.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">من نحن</a>
         </div>
         <div style="margin-bottom: 8px; font-size: 0.92rem;"><strong>منتجاتنا:</strong> <a href="car-sunshade-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">شماسي السيارات الدعائية</a> | <a href="branded-mugs.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">المجات الحرارية</a> | <a href="promotional-caps.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكابات المطرزة</a> | <a href="notebooks-diaries.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">نتائج المكتب والأجندات</a> | <a href="roll-up-banner.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">رول أب وستاندات</a> | <a href="business-cards.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكروت الشخصية</a> | <a href="tote-bags.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الشنط القماش والدعائية</a></div>
@@ -781,29 +978,30 @@ body.white-mode::before{opacity:.07}
             renderGrid();
             document.addEventListener('fekrah:products', renderGrid);
 
-            // تهيئة شريط عملاء وشركاء النجاح مع نصوص alt وصفية متنوعة
+            // شريط شركاء النجاح: لوجوهات حقيقية داخل كارت أبيض (واضحة على الثيم الغامق والفاتح)
             const track = document.getElementById('clientsTrack');
             if (track) {
                 const clientsData = [
-                    { file: 'client2.png', alt: 'عميل فكرة للدعاية والإعلان في مصر' },
-                    { file: 'client3.png', alt: 'شريك نجاح فكرة للطباعة وهدايا الشركات' },
-                    { file: 'client4.png', alt: 'توريد هدايا دعائية ومطبوعات للشركات' },
-                    { file: 'client5.png', alt: 'تنفيذ واجهات كلادينج ولافتات شركات' },
-                    { file: 'client6.png', alt: 'شركات متعاقدة مع فكرة للدعاية والإعلان' },
-                    { file: 'client10.png', alt: 'مؤسسات كبرى عملاء فكرة للدعاية بالقاهرة' },
-                    { file: 'client11.png', alt: 'تجهيز معارض ومطبوعات أوفست للشركات' }
+                    { file: 'wezaret-altadamon.webp',   alt: 'وزارة التضامن الاجتماعي Ministry of Social Solidarity - عميل فكرة للدعاية والإعلان' },
+                    { file: 'ghabbour-auto.webp',       alt: 'غبور أوتو GHABBOUR AUTO - عميل فكرة للدعاية والإعلان' },
+                    { file: 'tecnogas.webp',            alt: 'تكنوجاز Tecnogas - عميل فكرة للدعاية والإعلان' },
+                    { file: 'unionaire.webp',           alt: 'يونيون إير Unionaire - عميل فكرة للدعاية والإعلان' },
+                    { file: 'orascom.webp',             alt: 'أوراسكوم ORASCOM - عميل فكرة للدعاية والإعلان' },
+                    { file: 'arafa.webp',               alt: 'مجموعة عرفة ARAFA - عميل فكرة للدعاية والإعلان' },
+                    { file: 'toshiba.webp',             alt: 'توشيبا TOSHIBA - عميل فكرة للدعاية والإعلان' },
+                    { file: 'gourmet-food-stores.webp', alt: 'جورميه فود ستورز Gourmet Food Stores - عميل فكرة للدعاية والإعلان' }
                 ];
-                let logosHTML = '';
-                clientsData.forEach(client => {
-                    logosHTML += `
-                        <div class="client-logo" style="flex: 0 0 auto; width: 180px; padding: 15px; display: flex; align-items: center; justify-content: center;">
-                            <img src="assets/images/${client.file}" loading="lazy" 
-                                 onerror="if(!this.dataset.root){this.dataset.root=1;this.src='${client.file}';}else{this.parentElement.style.display='none';}" 
-                                 style="max-width: 140px; max-height: 90px; object-fit: contain; background: #fff; padding: 10px; border-radius: 8px;"
-                                 alt="${client.alt}">
-                        </div>`;
-                });
-                track.innerHTML = logosHTML + logosHTML + logosHTML;
+
+                function clientCard(client) {
+                    return '<div class="client-logo"><div class="logo-card">' +
+                           '<img src="assets/images/clients/' + client.file + '" loading="lazy" alt="' + client.alt + '">' +
+                           '</div></div>';
+                }
+                function renderClients(list) {
+                    const one = list.map(clientCard).join('');
+                    track.innerHTML = one + one + one;
+                }
+                renderClients(clientsData);
             }
         });
     </script>
