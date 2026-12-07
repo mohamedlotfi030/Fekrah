@@ -3,15 +3,15 @@
   var body = document.body;
   var KEY = 'siteColor';
   var LINKS = [
-    ['index.html', 'fa-home', 'الرئيسية'],
-    ['corporate-gifts.html', 'fa-gift', 'هدايا الشركات'],
-    ['offset-printing.html', 'fa-print', 'الأوفست والديجيتال'],
-    ['digital-printing.html', 'fa-bolt', 'الطباعة الديجيتال'],
-    ['signage-cladding.html', 'fa-city', 'الكلادينج واللافتات'],
-    ['gallery.html', 'fa-camera', 'أعمالنا'],
-    ['blog/index.html', 'fa-pen-nib', 'المدونة'],
-    ['about.html', 'fa-building', 'من نحن'],
-    ['index.html#contact-section', 'fa-envelope', 'تواصل معنا']
+    ['/index.html', 'fa-home', 'الرئيسية'],
+    ['/corporate-gifts.html', 'fa-gift', 'هدايا الشركات'],
+    ['/offset-printing.html', 'fa-print', 'الأوفست والديجيتال'],
+    ['/digital-printing.html', 'fa-bolt', 'الطباعة الديجيتال'],
+    ['/signage-cladding.html', 'fa-city', 'الكلادينج واللافتات'],
+    ['/gallery.html', 'fa-camera', 'أعمالنا'],
+    ['/blog/index.html', 'fa-pen-nib', 'المدونة'],
+    ['/about.html', 'fa-building', 'من نحن'],
+    ['/index.html#contact-section', 'fa-envelope', 'تواصل معنا']
   ];
   var PRODUCT_PAGES = [
     ['car-sunshade-printing.html', 'fa-car', 'شماسي السيارات الدعائية'],
