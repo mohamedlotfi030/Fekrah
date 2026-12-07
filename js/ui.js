@@ -38,7 +38,7 @@ const UI = {
             const line = (Number(item.price) > 0) ? Cart.money(Number(item.price) * (Number(item.qty) || 1)) : 'السعر عند الطلب';
             return `
             <div style="display:flex; align-items:center; gap:12px; border-bottom:1px solid #222; padding:12px 0;">
-                <img src="${item.image}" width="50" style="background:#fff; border-radius:5px;">
+                <img src="${(window.FKIMG ? FKIMG.best(item.image) : item.image)}" data-o="${item.image}" width="50" height="50" decoding="async" loading="lazy" style="background:#fff; border-radius:5px; object-fit:contain;" onerror="if(this.dataset.o&&!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.o}">
                 <div style="flex:1; color:#fff;">
                     <div style="font-size:0.9rem;">${item.name}</div>
                     <small style="color:#00bcd4;"><span>${item.size}</span> - <span>${item.option}</span> - <span>الكمية:</span> ${item.qty || 1}</small>
@@ -68,7 +68,10 @@ const UI = {
                 idx = (idx + 1) % cur.images.length;
                 img.style.opacity = '0.3';
                 setTimeout(() => {
-                    img.src = cur.images[idx];
+                    var nextSrc = cur.images[idx];
+                    img.dataset.o = nextSrc;
+                    img.dataset.fb = '';
+                    img.src = (window.FKIMG ? FKIMG.best(nextSrc) : nextSrc);
                     img.style.opacity = '1';
                 }, 400);
             }, 3000);

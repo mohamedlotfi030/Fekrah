@@ -107,6 +107,18 @@
       })
       .catch(function () { clearTimeout(timer); finish(); });
   });
+  /* صور أخف: بنستخدم نسخة WebP مضغوطة من نفس الصورة لو موجودة، ولو مش موجودة بترجع للأصل */
+  var FKIMG = {
+    best: function (src) {
+      src = String(src || '');
+      if (!src) return src;
+      var clean = src.replace(/^https?:\/\/[^\/]+\//, '').replace(/^\//, '');
+      var m = clean.match(/^assets\/images\/(?!opt\/)(.+)\.(?:png|jpe?g|webp)$/i);
+      if (!m) return src;
+      return 'assets/images/opt/' + m[1] + '.webp';
+    }
+  };
+  window.FKIMG = FKIMG;
   window.Store = Store;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', register); else register();
 })();

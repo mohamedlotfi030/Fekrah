@@ -6,8 +6,12 @@
     ['index.html', 'fa-home', 'الرئيسية'],
     ['corporate-gifts.html', 'fa-gift', 'هدايا الشركات'],
     ['offset-printing.html', 'fa-print', 'الأوفست والديجيتال'],
+    ['digital-printing.html', 'fa-bolt', 'الطباعة الديجيتال'],
     ['signage-cladding.html', 'fa-city', 'الكلادينج واللافتات'],
-    ['gallery.html', 'fa-camera', 'أعمالنا']
+    ['gallery.html', 'fa-camera', 'أعمالنا'],
+    ['blog/index.html', 'fa-pen-nib', 'المدونة'],
+    ['about.html', 'fa-building', 'من نحن'],
+    ['index.html#contact-section', 'fa-envelope', 'تواصل معنا']
   ];
   var PRODUCT_PAGES = [
     ['car-sunshade-printing.html', 'fa-car', 'شماسي السيارات الدعائية'],
@@ -28,11 +32,40 @@
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', light ? '#f8fafc' : '#0f172a');
   }
+  function reduceMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  var themeTimer = null;
   function setTheme(light) {
+    // حركة ناعمة وقت التبديل بدل ما الألوان تتقلب مرة واحدة
+    if (!reduceMotion()) {
+      var h = document.documentElement;
+      h.classList.add('fk-theme-anim');
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(function () { h.classList.remove('fk-theme-anim'); }, 500);
+    }
     body.classList.toggle('white-mode', light);
     try { localStorage.setItem(KEY, light ? 'white' : 'dark'); } catch (e) {}
     paintTheme();
   }
+  /* تبديل اللغة بحركة ناعمة (خروج بسيط ثم دخول) بدل ما الصفحة تتقلب فجأة */
+  (function () {
+    if (!window.I18N || I18N.__fkWrapped) return;
+    var origSet = I18N.set;
+    var langTimer = null;
+    I18N.set = function (l) {
+      var target = (l === 'en') ? 'en' : 'ar';
+      if (reduceMotion() || I18N.lang === target) return origSet.call(I18N, target);
+      var h = document.documentElement;
+      clearTimeout(langTimer);
+      h.classList.add('fk-lang-out');
+      langTimer = setTimeout(function () {
+        origSet.call(I18N, target);
+        h.classList.remove('fk-lang-out');
+        h.classList.add('fk-lang-in');
+        langTimer = setTimeout(function () { h.classList.remove('fk-lang-in'); }, 340);
+      }, 170);
+    };
+    I18N.__fkWrapped = true;
+  })();
   var qp = new URLSearchParams(location.search).get('theme');
   if (qp === 'light' || qp === 'dark') { try { localStorage.setItem(KEY, qp === 'light' ? 'white' : 'dark'); } catch (e) {} }
   body.classList.toggle('white-mode', savedLight());
@@ -47,26 +80,19 @@
   // شيل أي زرار لون قديم
   [].forEach.call(header.querySelectorAll('[onclick*="toggleColor"]'), function (el) { el.remove(); });
 
-  // لينكات أساسية ناقصة + تواصل معنا (للصفحات اللي فيها قائمة حقيقية)
-  var existing = nav.querySelectorAll('a.nav-link').length;
+  // قائمة موحّدة: نفس اللينكات بنفس الترتيب في كل صفحات الموقع
   var dd = nav.querySelector('.nav-dd');
-  if (existing >= 3 && dd) {
-    var have = function (h) { return !!nav.querySelector('a[href^="' + h + '"]'); };
+  (function normalizeNav() {
+    [].forEach.call(nav.querySelectorAll('a.nav-link'), function (a) { a.parentNode.removeChild(a); });
     LINKS.forEach(function (l) {
-      if (!have(l[0])) {
-        var a = document.createElement('a');
-        a.href = l[0]; a.className = 'nav-link';
-        a.innerHTML = '<i class="fas ' + l[1] + '"></i><span>' + l[2] + '</span>';
-        nav.insertBefore(a, dd);
-      }
+      var a = document.createElement('a');
+      a.href = l[0];
+      a.className = 'nav-link';
+      a.innerHTML = '<i class="fas ' + l[1] + '"></i><span>' + l[2] + '</span>';
+      if (dd) { nav.insertBefore(a, dd); } else { nav.appendChild(a); }
     });
-    if (!nav.querySelector('a[href*="contact-section"]')) {
-      var c = document.createElement('a');
-      c.href = 'index.html#contact-section'; c.className = 'nav-link';
-      c.innerHTML = '<i class="fas fa-address-book"></i><span>تواصل معنا</span>';
-      nav.appendChild(c);
-    }
-  }
+    if (dd && nav.lastElementChild !== dd) nav.appendChild(dd);
+  })();
 
   // الأدوات: سلة + لغة + لون + قائمة
   var tools = document.createElement('div');
@@ -117,6 +143,7 @@
   // قائمة منتجاتنا
   [].forEach.call(document.querySelectorAll('.nav-dd'), function (box) {
     var btn = box.querySelector('.nav-dd-btn');
+    if (!btn) { box.remove(); return; }   // مفيش زرار للقائمة → نشيل البلوك بدل ما يرمي إيرور في الكونسول
     btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); box.classList.toggle('open'); btn.setAttribute('aria-expanded', String(box.classList.contains('open'))); });
   });
   document.addEventListener('click', function (e) {
