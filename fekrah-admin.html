@@ -57,6 +57,30 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 .toast{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:auto;background:#111827;border:1px solid #d49b27;border-radius:10px;padding:10px 14px;display:none;z-index:99;text-align:center}
 .empty{background:#111827;border:1px dashed #334155;border-radius:12px;padding:20px;text-align:center;color:#94a3b8}
 @media(max-width:560px){.row2{grid-template-columns:1fr}.card{flex-wrap:wrap}.acts{max-width:none;width:100%;justify-content:flex-start}}
+
+.tabs{display:flex;gap:6px;padding:0 4%;background:#111827;border-bottom:1px solid #1f2937}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;font-weight:700;color:#94a3b8;font-size:.95rem}
+.tab.is-on{color:#d49b27;border-bottom-color:#d49b27}
+.pill{background:#7f1d1d;color:#fecaca;border-radius:10px;padding:0 7px;font-size:.75rem;margin-inline-start:6px}
+.rvcounts{display:flex;gap:10px;margin-bottom:14px}
+.rvcount{flex:1;background:#111827;border:1px solid #1f2937;border-radius:12px;padding:10px;text-align:center}
+.rvcount b{display:block;font-size:1.3rem;color:#d49b27}
+.rvcount span{color:#94a3b8;font-size:.8rem}
+.rvtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.rvt{background:#1f2937;border:1px solid #334155;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:.85rem}
+.rvt.is-on{border-color:#d49b27;color:#d49b27}
+.rvcard{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:12px;margin-bottom:10px}
+.rvstars{color:#d49b27;letter-spacing:2px}
+.rvtext{margin:8px 0;white-space:pre-wrap}
+.rvmeta{color:#94a3b8;font-size:.85rem}
+.rvbadge{display:inline-block;border-radius:10px;padding:0 8px;font-size:.75rem}
+.rvbadge.pending{background:#78350f;color:#fde68a}
+.rvbadge.published{background:#14532d;color:#bbf7d0}
+.rvbadge.rejected{background:#7f1d1d;color:#fecaca}
+.rvcontact{background:#0b1220;border:1px dashed #334155;border-radius:8px;padding:6px 8px;margin-top:8px;font-size:.85rem;color:#cbd5e1}
+.rvcontact a{color:#d49b27}
+.rvreply{background:#0b1220;border:1px solid #334155;border-radius:8px;padding:8px;margin-top:8px;font-size:.9rem}
+.rvacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
@@ -72,9 +96,14 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 
 <div id="appView" style="display:none">
   <div class="top">
-    <h1>المنتجات</h1>
+    <h1>لوحة التحكم</h1>
     <div style="display:flex;gap:8px"><a class="btn sm" href="index.html" target="_blank" style="text-decoration:none;color:inherit">عرض الموقع</a><button class="btn sm" id="logoutBtn">خروج</button></div>
   </div>
+  <div class="tabs" id="mainTabs">
+    <button class="tab is-on" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="reviews">الآراء <span class="pill" id="revPill" hidden>٠</span></button>
+  </div>
+  <div id="tabProducts">
   <div class="wrap">
     <div class="bar">
       <button class="btn main" id="addBtn">+ إضافة منتج</button>
@@ -86,6 +115,30 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     </div>
     <div class="hint" style="margin-bottom:12px">الصورة الأولى هي الصورة الرئيسية للمنتج. التغييرات بتظهر في الموقع خلال دقائق قليلة (الموقع بيحفظ نسخة قصيرة المدى).</div>
     <div id="list"></div>
+  </div>
+  </div>
+
+  <div id="tabReviews" style="display:none">
+    <div class="wrap">
+      <div class="bar">
+        <button class="btn sm" id="revReload">تحديث</button>
+        <span class="grow"></span>
+        <span class="hint">أي رأي جديد بيوصل هنا قيد المراجعة، ومش بيظهر في الموقع غير لما تنشره.</span>
+      </div>
+      <div class="rvcounts">
+        <div class="rvcount"><b id="cPending">٠</b><span>قيد المراجعة</span></div>
+        <div class="rvcount"><b id="cPub">٠</b><span>منشور</span></div>
+        <div class="rvcount"><b id="cRej">٠</b><span>مرفوض</span></div>
+      </div>
+      <div class="rvtabs" id="revTabs">
+        <button class="rvt is-on" data-tab="pending">قيد المراجعة</button>
+        <button class="rvt" data-tab="published">منشور</button>
+        <button class="rvt" data-tab="rejected">مرفوض</button>
+        <button class="rvt" data-tab="all">الكل</button>
+      </div>
+      <div id="revList"></div>
+      <div class="empty" id="revEmpty" hidden>مفيش آراء في القسم ده.</div>
+    </div>
   </div>
 </div>
 
@@ -157,6 +210,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 (function () {
   var URL_ = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
   var token = sessionStorage.getItem('fkAdminTok') || '';
+  window.fkToken_ = function () { return token; };
   var products = [];
   var settings = { currency: 'ج.م', announcement: { active: false, title: '', text: '', link: '', link_label: '' } };
   function priceFmt(n) { return (Number(n) || 0).toLocaleString('en-US') + ' ' + (settings.currency || 'ج.م'); }
@@ -172,6 +226,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
       .then(function (j) { if (j && j.error === 'auth') { logout(true); } return j; })
       .catch(function () { return { ok: false, message: 'مفيش اتصال بالسكربت. اتأكد من النت أو إن السكربت منشور (Deploy) والإضافة اتعملت صح.' }; });
   }
+  window.fkApi_ = api;
   function logout(expired) {
     token = ''; sessionStorage.removeItem('fkAdminTok');
     $('appView').style.display = 'none'; $('loginView').style.display = 'block';
@@ -193,7 +248,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   }
   $('logoutBtn').onclick = function () { logout(false); };
 
-  function showApp() { $('loginView').style.display = 'none'; $('appView').style.display = 'block'; load(); loadSettings(); }
+  function showApp() { $('loginView').style.display = 'none'; $('appView').style.display = 'block'; load(); loadSettings(); if (window.fkRefreshReviews) window.fkRefreshReviews(); }
   function loadSettings() {
     api('admin_settings_get').then(function (j) { if (j && j.ok && j.settings) { settings = j.settings; render(); } });
   }
@@ -399,5 +454,138 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   if (token) showApp();
 })();
 </script>
+
+<script>
+(function () {
+  var REJECT_REASONS = ['سبام', 'إساءة أو ألفاظ', 'تجربة غير مؤكدة'];
+  var reviews = [], tab = 'pending', openId = {};
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function dt(iso) { try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } }
+  function waLink(contact) {
+    var d = String(contact || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+') === 0) d = d.slice(1);
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.indexOf('0') === 0) d = '2' + d;
+    return d.length < 9 ? '' : 'https://wa.me/' + d;
+  }
+  function api(a, d) { return window.fkApi_(a, d); }
+
+  document.getElementById('mainTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.tab'); if (!b) return;
+    [].slice.call(document.querySelectorAll('#mainTabs .tab')).forEach(function (t) { t.classList.toggle('is-on', t === b); });
+    var rev = b.dataset.tab === 'reviews';
+    document.getElementById('tabProducts').style.display = rev ? 'none' : '';
+    document.getElementById('tabReviews').style.display = rev ? '' : 'none';
+    if (rev) loadReviews();
+  });
+  document.getElementById('revReload').addEventListener('click', loadReviews);
+  document.getElementById('revTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('.rvt'); if (!b) return;
+    tab = b.dataset.tab;
+    [].slice.call(document.querySelectorAll('#revTabs .rvt')).forEach(function (t) { t.classList.toggle('is-on', t === b); });
+    renderReviews();
+  });
+
+  function loadReviews() {
+    api('admin_reviews_list', {}).then(function (res) {
+      if (!res || !res.ok) return;
+      reviews = res.reviews || [];
+      var pend = reviews.filter(function (r) { return r.status === 'pending'; }).length;
+      document.getElementById('cPending').textContent = ar(pend);
+      document.getElementById('cPub').textContent = ar(reviews.filter(function (r) { return r.status === 'published'; }).length);
+      document.getElementById('cRej').textContent = ar(reviews.filter(function (r) { return r.status === 'rejected'; }).length);
+      var pill = document.getElementById('revPill');
+      pill.hidden = pend === 0; pill.textContent = ar(pend);
+      renderReviews();
+    });
+  }
+  window.fkRefreshReviews = loadReviews;
+
+  function badge(r) {
+    if (r.status === 'pending') return '<span class="rvbadge pending">قيد المراجعة</span>';
+    if (r.status === 'published') return '<span class="rvbadge published">منشور</span>';
+    return '<span class="rvbadge rejected">مرفوض' + (r.reason ? ': ' + esc(r.reason) : '') + '</span>';
+  }
+
+  function card(r) {
+    var isOpen = openId[r.id] || '';
+    var html = '<div class="rvcard" data-id="' + esc(r.id) + '">' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">' +
+      '<span class="rvstars">' + '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</span>' + badge(r) + '</div>' +
+      '<p class="rvtext">' + esc(r.text) + '</p>' +
+      '<p class="rvmeta">' + (r.name ? esc(r.name) : 'بدون اسم') + ' — ' + dt(r.createdAt) + '</p>';
+    if (r.order) html += '<p class="rvmeta" style="margin-top:6px">رقم الطلب: ' + esc(r.order) + '</p>';
+    if (r.contact) {
+      var wa = waLink(r.contact);
+      html += '<div class="rvcontact">تواصل العميل (للإدارة بس): ' + esc(r.contact) +
+        (wa ? ' — <a href="' + wa + '" target="_blank" rel="noopener">افتح واتساب</a>' : '') + '</div>';
+    }
+    if (r.reply) html += '<div class="rvreply"><b>رد فكرة</b><p>' + esc(r.reply) + '</p></div>';
+    if (r.privateMessage) html += '<div class="rvreply"><b>رسالة خاصة (مش ظاهرة للزوار)</b><p>' + esc(r.privateMessage) + '</p></div>';
+
+    html += '<div class="rvacts">';
+    if (r.status === 'pending') html += '<button class="btn main sm" data-act="publish">انشر</button><button class="btn sm" data-act="reject-open">مش هنشر</button>';
+    if (r.status === 'published') html += '<button class="btn sm" data-act="reply-open">رد علني</button><button class="btn sm danger" data-act="unpublish">إيقاف العرض</button>';
+    if (r.contact) html += '<button class="btn sm" data-act="private-open">رسالة خاصة</button>';
+    html += '</div>';
+
+    if (isOpen === 'reject') {
+      html += '<div style="margin-top:10px"><div class="hint">سبب الرفض (بيتسجل، ومش بيظهر للزوار):</div><div class="rvacts">' +
+        REJECT_REASONS.map(function (x) { return '<button class="btn sm" data-reason="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div></div>';
+    }
+    if (isOpen === 'reply') {
+      html += '<div style="margin-top:10px"><label for="rep-' + esc(r.id) + '">الرد العلني</label>' +
+        '<textarea id="rep-' + esc(r.id) + '" data-input="reply" placeholder="رد قصير ومحترم، من غير أرقام أو تفاصيل خاصة"></textarea>' +
+        '<div class="rvacts"><button class="btn main sm" data-act="reply-send">انشر الرد</button></div></div>';
+    }
+    if (isOpen === 'private') {
+      html += '<div style="margin-top:10px"><label for="pm-' + esc(r.id) + '">الرسالة الخاصة للعميل</label>' +
+        '<textarea id="pm-' + esc(r.id) + '" data-input="private" placeholder="بتتحفظ مع الرأي، وبتبعتها للعميل من واتساب"></textarea>' +
+        '<div class="rvacts"><button class="btn main sm" data-act="private-send">احفظ الرسالة</button></div></div>';
+    }
+    return html + '</div>';
+  }
+
+  function renderReviews() {
+    var list = reviews.filter(function (r) { return tab === 'all' || r.status === tab; });
+    document.getElementById('revList').innerHTML = list.map(card).join('');
+    document.getElementById('revEmpty').hidden = list.length > 0;
+  }
+
+  document.getElementById('revList').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-act],[data-reason]');
+    if (!btn) return;
+    var cardEl = e.target.closest('.rvcard');
+    var id = cardEl.dataset.id;
+    var act = btn.dataset.act;
+    if (btn.dataset.reason) return doAct(id, 'reject', { reason: btn.dataset.reason });
+    if (act === 'reject-open') { openId[id] = 'reject'; return renderReviews(); }
+    if (act === 'reply-open') { openId[id] = 'reply'; return renderReviews(); }
+    if (act === 'private-open') { openId[id] = 'private'; return renderReviews(); }
+    if (act === 'publish') return doAct(id, 'publish', {});
+    if (act === 'unpublish') return doAct(id, 'unpublish', {});
+    if (act === 'reply-send') {
+      var t = cardEl.querySelector('[data-input="reply"]').value;
+      if (t.trim().length < 2) return;
+      return doAct(id, 'reply', { text: t });
+    }
+    if (act === 'private-send') {
+      var m = cardEl.querySelector('[data-input="private"]').value;
+      if (m.trim().length < 2) return;
+      return doAct(id, 'private', { text: m });
+    }
+  });
+
+  function doAct(id, act, payload) {
+    api('admin_review_act', { id: id, act: act, payload: payload }).then(function (res) {
+      if (res && res.ok) { openId[id] = ''; loadReviews(); }
+    });
+  }
+
+  if (window.fkToken_ && window.fkToken_()) loadReviews();
+})();
+</script>
+
 </body>
 </html>

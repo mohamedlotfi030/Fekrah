@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آراء عملائنا | فكرة للدعاية والإعلان</title>
+<meta name="description" content="آراء عملاء فكرة للدعاية والإعلان في الطباعة وهدايا الشركات، وآراؤهم على Google.">
+<link rel="canonical" href="https://fekrah-adv.com/reviews.html">
+<link rel="stylesheet" href="assets/css/reviews.css">
+</head>
+<body class="rv-page">
+<div class="rv-wrap">
+    <div class="rv-top">
+        <a class="rv-brand" href="index.html">فكرة للدعاية والإعلان</a>
+        <a class="rv-link" href="gallery.html">معرض الأعمال</a>
+    </div>
+
+    <h1 class="rv-h1">آراء عملائنا</h1>
+    <p class="rv-intro">كل رأي بيوصلنا بنراجعه قبل ما ينشر، كويس أو وحش. بننشر الآراء الحقيقية زي ما هي، وبنرد على الشكاوى بدل ما نشيلها.</p>
+
+    <h2 class="rv-h2">آراء منشورة</h2>
+    <div class="rv-list" id="rv-list"></div>
+    <p class="rv-empty" id="rv-empty" hidden>لسه مفيش آراء منشورة.</p>
+
+    <h2 class="rv-h2">اكتب رأيك</h2>
+    <form class="rv-form" id="rv-form" novalidate>
+        <div id="rv-form-error" class="rv-err" hidden></div>
+        <div id="rv-form-ok" class="rv-ok" hidden></div>
+
+        <div class="rv-field">
+            <span class="rv-label">تقييمك</span>
+            <div class="rv-rating" id="rv-rating" role="group" aria-label="اختار تقييم من ١ لـ ٥">
+                <button type="button" class="rv-star" data-v="1" aria-label="١ من ٥">★</button>
+                <button type="button" class="rv-star" data-v="2" aria-label="٢ من ٥">★</button>
+                <button type="button" class="rv-star" data-v="3" aria-label="٣ من ٥">★</button>
+                <button type="button" class="rv-star" data-v="4" aria-label="٤ من ٥">★</button>
+                <button type="button" class="rv-star" data-v="5" aria-label="٥ من ٥">★</button>
+            </div>
+        </div>
+
+        <div class="rv-field">
+            <label class="rv-label" for="rv-name">الاسم (اختياري)</label>
+            <input class="rv-input" id="rv-name" maxlength="60" placeholder="اكتب اسمك أو سيبه فاضي">
+        </div>
+
+        <div class="rv-field">
+            <label class="rv-label" for="rv-text">رأيك</label>
+            <textarea class="rv-textarea" id="rv-text" maxlength="1500" placeholder="قولنا عملت معانا إيه ورأيك في الشغل"></textarea>
+        </div>
+
+        <div class="rv-field">
+            <label class="rv-label" for="rv-order">رقم الطلب أو الفاتورة (اختياري)</label>
+            <input class="rv-input" id="rv-order" maxlength="40" placeholder="يساعدنا نتأكد إن التجربة حقيقية">
+        </div>
+
+        <div class="rv-field">
+            <label class="rv-label" for="rv-contact">وسيلة تواصل (اختياري، للإدارة فقط)</label>
+            <input class="rv-input" id="rv-contact" maxlength="120" placeholder="رقم واتساب أو إيميل، مش بيظهر على الصفحة">
+        </div>
+
+        <button type="submit" class="rv-btn rv-btn-gold" id="rv-send">ابعت رأيك للمراجعة</button>
+        <p class="rv-hint">رأيك بيوصل للإدارة قيد المراجعة، ومش بيظهر لحد ما نوافق عليه. وسيلة التواصل بتوصل للإدارة بس.</p>
+    </form>
+
+    <h2 class="rv-h2">قيّمنا على Google</h2>
+    <p class="rv-intro">التقييم على Google مستقل عن الموقع، وبيفتح صفحة التقييم الرسمية على طول.</p>
+    <a class="rv-btn" id="rv-google" href="https://g.page/r/Cbp_DXxeGZKrEBM/review" target="_blank" rel="noopener">قيّمنا على Google</a>
+</div>
+
+<script src="assets/js/reviews-core.js"></script>
+<script>
+(function () {
+    var R = window.FekrahReviews;
+    /* نفس الـ endpoint بتاع الموقع والأدمن */
+    R.CONFIG.endpoint = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
+    document.getElementById('rv-google').href = R.CONFIG.googleReviewUrl;
+
+    var DEMO_SEED = [
+        { id: 'r1', createdAt: '2026-12-10T10:00:00Z', rating: 5, name: 'م. أحمد', text: 'الطلب طلع زي ما اتفقنا بالظبط، والتسليم كان في الميعاد.', order: '', contact: '', status: 'published', publishedAt: '2026-12-10T12:00:00Z', reply: 'شكرًا ليك، ونورتنا.' },
+        { id: 'r2', createdAt: '2026-12-15T09:00:00Z', rating: 4, name: '', text: 'الشغل عاجبني، بس كنت مستني الرد على الواتساب أسرع شوية.', order: '', contact: '', status: 'pending' }
+    ];
+    var store = R.store(DEMO_SEED);
+    var rating = 0;
+
+    var stars = [].slice.call(document.querySelectorAll('.rv-star'));
+    stars.forEach(function (b) {
+        b.addEventListener('click', function () {
+            rating = Number(b.dataset.v);
+            stars.forEach(function (s) { s.classList.toggle('is-on', Number(s.dataset.v) <= rating); });
+        });
+    });
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+    function renderList(reviews) {
+        var list = document.getElementById('rv-list');
+        var empty = document.getElementById('rv-empty');
+        list.innerHTML = reviews.map(function (r) {
+            return '<div class="rv-card">' +
+                '<div class="rv-stars" aria-label="' + r.rating + ' من 5">' + '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</div>' +
+                '<p class="rv-text">' + esc(r.text) + '</p>' +
+                '<p class="rv-meta">' + (r.name ? esc(r.name) + ' — ' : '') + 'عميل فكرة</p>' +
+                (r.reply ? '<div class="rv-reply"><b>رد فكرة</b><p>' + esc(r.reply) + '</p></div>' : '') +
+                '</div>';
+        }).join('');
+        empty.hidden = reviews.length > 0;
+    }
+
+    function refresh() {
+        store.publicList().then(function (res) { if (res && res.ok) renderList(res.reviews); });
+    }
+
+    document.getElementById('rv-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var err = document.getElementById('rv-form-error');
+        var ok = document.getElementById('rv-form-ok');
+        err.hidden = true; ok.hidden = true;
+        var data = R.normalize({
+            rating: rating,
+            name: document.getElementById('rv-name').value,
+            text: document.getElementById('rv-text').value,
+            order: document.getElementById('rv-order').value,
+            contact: document.getElementById('rv-contact').value
+        });
+        var v = R.validate(data);
+        if (!v.ok) {
+            err.textContent = v.errors.indexOf('rating') !== -1 && v.errors.indexOf('text') !== -1
+                ? 'اختار تقييم واكتب رأيك قبل الإرسال.'
+                : (v.errors.indexOf('rating') !== -1 ? 'اختار تقييم من ١ لـ ٥.' : 'اكتب رأيك الأول.');
+            err.hidden = false;
+            return;
+        }
+        var btn = document.getElementById('rv-send');
+        btn.disabled = true;
+        store.submit(data).then(function (res) {
+            btn.disabled = false;
+            if (res && res.ok) {
+                ok.textContent = 'وصلنا رأيك وهو قيد المراجعة. هيظهر على الصفحة بعد ما نراجعه.';
+                ok.hidden = false;
+                document.getElementById('rv-form').reset();
+                rating = 0; stars.forEach(function (s) { s.classList.remove('is-on'); });
+            } else {
+                err.textContent = res && res.error === 'rate_limited' ? 'وصلنا آراء كتير من نفس الجهاز. جرّب بعد شوية.' : 'مش عارفين نبعت رأيك دلوقتي. جرّب تاني.';
+                err.hidden = false;
+            }
+        }).catch(function () {
+            btn.disabled = false;
+            err.textContent = 'مش عارفين نبعت رأيك دلوقتي. جرّب تاني.';
+            err.hidden = false;
+        });
+    });
+
+    refresh();
+})();
+</script>
+</body>
+</html>
