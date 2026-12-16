@@ -6,7 +6,82 @@
 <title>آراء عملائنا | فكرة للدعاية والإعلان</title>
 <meta name="description" content="آراء عملاء فكرة للدعاية والإعلان في الطباعة وهدايا الشركات، وآراؤهم على Google.">
 <link rel="canonical" href="https://fekrah-adv.com/reviews.html">
-<link rel="stylesheet" href="assets/css/reviews.css">
+<style>
+/* صفحة الآراء — فكرة للدعاية والإعلان */
+.rv-page {
+    --rv-bg: #0a0f18;
+    --rv-card: #101826;
+    --rv-line: #1e2d42;
+    --rv-ink: #e8eef7;
+    --rv-muted: #94a3b8;
+    --rv-gold: #d49b27;
+    background: var(--rv-bg);
+    color: var(--rv-ink);
+    font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+}
+.rv-wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+.rv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--rv-line); }
+.rv-brand { font-weight: 700; color: var(--rv-gold); text-decoration: none; font-size: 1.05rem; }
+.rv-top a.rv-link { color: var(--rv-muted); text-decoration: none; font-size: 0.9rem; }
+.rv-top a.rv-link:hover { color: var(--rv-ink); }
+.rv-h1 { font-size: 1.7rem; margin: 28px 0 10px; line-height: 1.5; }
+.rv-intro { color: var(--rv-muted); line-height: 1.9; margin: 0 0 26px; font-size: 0.98rem; }
+.rv-note { border: 1px solid var(--rv-line); border-inline-start: 3px solid var(--rv-gold); background: #0d1522; border-radius: 10px; padding: 12px 14px; color: var(--rv-muted); font-size: 0.9rem; line-height: 1.8; margin: 0 0 26px; }
+.rv-h2 { font-size: 1.15rem; margin: 34px 0 14px; }
+.rv-list { display: grid; gap: 14px; }
+@media (min-width: 760px) { .rv-list { grid-template-columns: 1fr 1fr; } }
+.rv-card { border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 14px; padding: 16px 18px; }
+.rv-stars { color: var(--rv-gold); letter-spacing: 3px; font-size: 1rem; }
+.rv-text { margin: 10px 0 8px; line-height: 1.9; font-size: 0.98rem; }
+.rv-meta { margin: 0; color: var(--rv-muted); font-size: 0.8rem; }
+.rv-reply { margin-top: 12px; border-inline-start: 3px solid var(--rv-gold); background: #0d1726; border-radius: 8px; padding: 10px 12px; }
+.rv-reply b { color: var(--rv-gold); font-size: 0.78rem; display: block; margin-bottom: 4px; }
+.rv-reply p { margin: 0; font-size: 0.92rem; line-height: 1.8; }
+.rv-empty { color: var(--rv-muted); font-size: 0.92rem; border: 1px dashed var(--rv-line); border-radius: 12px; padding: 18px; text-align: center; }
+
+.rv-form { border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 16px; padding: 18px; }
+.rv-field { margin-bottom: 14px; }
+.rv-label { display: block; font-size: 0.85rem; color: var(--rv-muted); margin-bottom: 6px; }
+.rv-input, .rv-textarea {
+    width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 9px;
+    border: 1px solid var(--rv-line); background: #0b1421; color: var(--rv-ink);
+    font-family: inherit; font-size: 0.95rem;
+}
+.rv-textarea { min-height: 110px; resize: vertical; }
+.rv-input:focus, .rv-textarea:focus { outline: 2px solid rgba(212,155,39,0.45); outline-offset: 1px; }
+.rv-rating { display: flex; gap: 6px; }
+.rv-star { background: transparent; border: 1px solid var(--rv-line); color: #3d4c63; border-radius: 8px; width: 42px; height: 42px; font-size: 1.15rem; cursor: pointer; }
+.rv-star.is-on { color: var(--rv-gold); border-color: var(--rv-gold); }
+.rv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--rv-line); background: #142033; color: var(--rv-ink); font-family: inherit; font-size: 0.95rem; cursor: pointer; text-decoration: none; }
+.rv-btn:hover { border-color: #2c415e; }
+.rv-btn-gold { background: var(--rv-gold); border-color: var(--rv-gold); color: #171205; font-weight: 700; }
+.rv-btn-gold:hover { background: #e0a92f; }
+.rv-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.rv-btn-sm { min-height: 38px; padding: 0 12px; font-size: 0.85rem; }
+.rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rv-ok { border: 1px solid #2b6b4a; background: #0f2318; color: #b7f0cd; border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.8; }
+.rv-err { border: 1px solid #7a2f2f; background: #240f0f; color: #ffc9c9; border-radius: 10px; padding: 12px 14px; font-size: 0.9rem; margin-bottom: 14px; }
+.rv-hint { color: var(--rv-muted); font-size: 0.8rem; margin-top: 8px; line-height: 1.7; }
+
+/* أدمن */
+.rv-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+.rv-count { border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 12px; padding: 12px; text-align: center; }
+.rv-count b { display: block; font-size: 1.4rem; color: var(--rv-gold); }
+.rv-count span { font-size: 0.78rem; color: var(--rv-muted); }
+.rv-admin-card { border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.rv-badge { display: inline-block; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--rv-line); color: var(--rv-muted); }
+.rv-badge.pending { color: #ffd79a; border-color: #6b5325; background: #2a2210; }
+.rv-badge.published { color: #b7f0cd; border-color: #2b6b4a; background: #0f2318; }
+.rv-badge.rejected { color: #ffc9c9; border-color: #7a2f2f; background: #240f0f; }
+.rv-contact { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--rv-line); border-radius: 9px; font-size: 0.85rem; color: var(--rv-muted); }
+.rv-contact a { color: var(--rv-gold); }
+.rv-login { max-width: 420px; margin: 40px auto; border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 16px; padding: 22px; }
+.rv-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 10px; }
+.rv-tab { border: 1px solid var(--rv-line); background: #0d1522; color: var(--rv-muted); border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+.rv-tab.is-on { color: var(--rv-ink); border-color: var(--rv-gold); }
+</style>
 </head>
 <body class="rv-page">
 <div class="rv-wrap">
@@ -67,7 +142,179 @@
     <a class="rv-btn" id="rv-google" href="https://g.page/r/Cbp_DXxeGZKrEBM/review" target="_blank" rel="noopener">قيّمنا على Google</a>
 </div>
 
-<script src="assets/js/reviews-core.js"></script>
+<script>
+/* فكرة للدعاية والإعلان — منطق صفحة الآراء (public + admin)
+   نفس الملف بيتحمّل في الصفحة العامة وصفحة الأدمن، وبيشتغل بوضعين:
+   - remote: لما FEKRAH_REVIEWS.endpoint متظبط (Apps Script بعد الرفع)
+   - demo:   لما مفيش endpoint (المعاينة والتجربة المحلية)
+   المنطق هنا واحد في الحالتين، عشان اللي بيتجرب هو اللي بيترفع. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.FekrahReviews = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var CONFIG = {
+    endpoint: '', // بيتظبط في reviews.html و reviews-admin.html بعد نشر Apps Script
+    googleReviewUrl: 'https://g.page/r/Cbp_DXxeGZKrEBM/review',
+    maxText: 1500,
+    minText: 3,
+    maxName: 60,
+    maxOrder: 40,
+    maxContact: 120
+  };
+
+  var REJECT_REASONS = ['سبام', 'إساءة أو ألفاظ', 'تجربة غير مؤكدة'];
+
+  var STATUS = { PENDING: 'pending', PUBLISHED: 'published', REJECTED: 'rejected' };
+
+  function clean(v, max) {
+    if (v === null || v === undefined) return '';
+    var s = String(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+    return s.length > max ? s.slice(0, max) : s;
+  }
+
+  function validate(input) {
+    var errors = [];
+    var rating = Number(input && input.rating);
+    if (!isFinite(rating) || rating < 1 || rating > 5 || Math.floor(rating) !== rating) errors.push('rating');
+    var text = clean(input && input.text, CONFIG.maxText);
+    if (text.length < CONFIG.minText) errors.push('text');
+    return { ok: errors.length === 0, errors: errors };
+  }
+
+  function normalize(input) {
+    return {
+      rating: Number(input.rating),
+      name: clean(input.name, CONFIG.maxName),
+      text: clean(input.text, CONFIG.maxText),
+      order: clean(input.order, CONFIG.maxOrder),
+      contact: clean(input.contact, CONFIG.maxContact)
+    };
+  }
+
+  /* ---------- حالة الآراء: نفس الانتقالات في المتصفح والسيرفر ---------- */
+  function canAct(review, act) {
+    if (!review) return false;
+    if (act === 'publish' || act === 'reject') return review.status === STATUS.PENDING;
+    if (act === 'reply') return review.status === STATUS.PUBLISHED;
+    if (act === 'private') return review.status === STATUS.PENDING || review.status === STATUS.PUBLISHED || review.status === STATUS.REJECTED;
+    return false;
+  }
+
+  function applyAct(review, act, payload, nowIso) {
+    if (!canAct(review, act)) throw new Error('not_allowed');
+    var out = Object.assign({}, review);
+    if (act === 'publish') { out.status = STATUS.PUBLISHED; out.publishedAt = nowIso; }
+    if (act === 'reject') {
+      var reason = clean(payload && payload.reason, 60);
+      if (REJECT_REASONS.indexOf(reason) === -1) throw new Error('bad_reason');
+      out.status = STATUS.REJECTED; out.reason = reason; out.rejectedAt = nowIso;
+    }
+    if (act === 'reply') {
+      var reply = clean(payload && payload.text, 600);
+      if (reply.length < 2) throw new Error('empty_reply');
+      out.reply = reply; out.repliedAt = nowIso;
+    }
+    if (act === 'private') {
+      var msg = clean(payload && payload.text, 600);
+      if (msg.length < 2) throw new Error('empty_message');
+      out.privateMessage = msg; out.privateMessageAt = nowIso;
+    }
+    return out;
+  }
+
+  function publicView(reviews) {
+    return reviews.filter(function (r) { return r.status === STATUS.PUBLISHED; })
+      .sort(function (a, b) { return String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')); })
+      .map(function (r) {
+        return { id: r.id, rating: r.rating, name: r.name, text: r.text, reply: r.reply || '', publishedAt: r.publishedAt };
+      });
+  }
+
+  function waLink(contact) {
+    var digits = String(contact || '').replace(/[^\d+]/g, '');
+    if (digits.indexOf('+') === 0) digits = digits.slice(1);
+    if (digits.indexOf('00') === 0) digits = digits.slice(2);
+    if (digits.indexOf('0') === 0) digits = '2' + digits; // مصر
+    if (digits.length < 9) return '';
+    return 'https://wa.me/' + digits;
+  }
+
+  /* ---------- الوضع التجريبي ---------- */
+  function createDemoStore(seed) {
+    var rows = (seed || []).slice();
+    var seq = rows.length;
+    var token = null;
+    return {
+      mode: 'demo',
+      submit: function (data) {
+        seq += 1;
+        var row = Object.assign({ id: 'r' + seq, createdAt: new Date().toISOString(), status: STATUS.PENDING }, data);
+        rows.push(row);
+        return Promise.resolve({ ok: true, id: row.id });
+      },
+      login: function (password) {
+        if (password !== 'fekrah-demo') return Promise.resolve({ ok: false, error: 'bad_password' });
+        token = 'demo-token';
+        return Promise.resolve({ ok: true, token: token, exp: Date.now() + 3600 * 1000 });
+      },
+      publicList: function () { return Promise.resolve({ ok: true, reviews: publicView(rows) }); },
+      list: function (t) {
+        if (t !== token) return Promise.resolve({ ok: false, error: 'unauthorized' });
+        return Promise.resolve({ ok: true, reviews: rows.slice().sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); }) });
+      },
+      act: function (t, id, act, payload) {
+        if (t !== token) return Promise.resolve({ ok: false, error: 'unauthorized' });
+        var i = rows.findIndex(function (r) { return r.id === id; });
+        if (i === -1) return Promise.resolve({ ok: false, error: 'not_found' });
+        try { rows[i] = applyAct(rows[i], act, payload, new Date().toISOString()); }
+        catch (e) { return Promise.resolve({ ok: false, error: e.message }); }
+        return Promise.resolve({ ok: true, review: rows[i] });
+      }
+    };
+  }
+
+  /* ---------- الوضع الحقيقي (Apps Script) ---------- */
+  function createRemoteStore(endpoint) {
+    function post(body) {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // بدون preflight
+        body: JSON.stringify(body),
+        redirect: 'follow'
+      }).then(function (r) { return r.json(); });
+    }
+    return {
+      mode: 'remote',
+      submit: function (data) { return post({ action: 'submit', data: data }); },
+      login: function (password) { return post({ action: 'login', password: password }); },
+      publicList: function () { return post({ action: 'public' }); },
+      list: function (token) { return post({ action: 'list', token: token }); },
+      act: function (token, id, act, payload) { return post({ action: 'act', token: token, id: id, act: act, payload: payload || {} }); }
+    };
+  }
+
+  function store(seed) {
+    return CONFIG.endpoint ? createRemoteStore(CONFIG.endpoint) : createDemoStore(seed);
+  }
+
+  return {
+    CONFIG: CONFIG,
+    REJECT_REASONS: REJECT_REASONS,
+    STATUS: STATUS,
+    validate: validate,
+    normalize: normalize,
+    canAct: canAct,
+    applyAct: applyAct,
+    publicView: publicView,
+    waLink: waLink,
+    createDemoStore: createDemoStore,
+    createRemoteStore: createRemoteStore,
+    store: store
+  };
+});
+</script>
 <script>
 (function () {
     var R = window.FekrahReviews;
