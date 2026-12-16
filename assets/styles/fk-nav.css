@@ -117,3 +117,20 @@ html.fk-lang-in body { opacity: 1; transition: opacity .3s ease; }
   html.fk-lang-out body,
   html.fk-lang-in body { opacity: 1 !important; transition: none !important; }
 }
+
+/* ===== القائمة الجديدة: عنصران ظاهران + قائمة منسدلة ===== */
+.nav-dd-menu.nav-dd-wide{display:none;grid-template-columns:1fr 1fr;gap:0 14px;padding:10px;min-width:560px}
+.nav-dd.open .nav-dd-menu.nav-dd-wide{display:grid}
+@media (hover:hover) and (min-width:1201px){.nav-dd:hover .nav-dd-menu.nav-dd-wide{display:grid}}
+.nav-dd-menu .dd-col{display:flex;flex-direction:column;min-width:0}
+.nav-dd-menu .dd-ico{display:inline-block;width:20px;text-align:center;color:#d49b27;font-size:.95rem;line-height:1;font-family:inherit}
+.nav-dd-btn span i.fa-chevron-down{font-size:.6rem;margin-inline-start:5px;vertical-align:middle}
+.nav-dd-menu .dd-head{font-size:.72rem;color:#7c8ba1;padding:6px 12px 5px;border-bottom:1px solid #2a3648;margin-bottom:4px;white-space:nowrap}
+body.white-mode .nav-dd-menu .dd-head{color:#64748b;border-bottom-color:#e2e8f0}
+.nav-dd-btn:focus-visible,.nav-dd-menu a:focus-visible{outline:2px solid #d49b27;outline-offset:2px}
+@media (max-width:1200px){
+  .nav-dd-menu.nav-dd-wide{display:none;grid-template-columns:1fr;min-width:0;padding:0;background:transparent!important}
+  .nav-dd.open .nav-dd-menu.nav-dd-wide{display:block}
+  .nav-dd-menu .dd-head{padding:12px 8% 4px;border:0;color:#d49b27;font-size:.78rem}
+  body.white-mode .nav-dd-menu .dd-head{color:#a67512}
+}
