@@ -2,26 +2,111 @@
 (function () {
   var body = document.body;
   var KEY = 'siteColor';
-  var LINKS = [
-    ['/index.html', 'fa-home', 'الرئيسية'],
-    ['/corporate-gifts.html', 'fa-gift', 'هدايا الشركات'],
-    ['/offset-printing.html', 'fa-print', 'الأوفست والديجيتال'],
-    ['/digital-printing.html', 'fa-bolt', 'الطباعة الديجيتال'],
-    ['/signage-cladding.html', 'fa-city', 'الكلادينج واللافتات'],
-    ['/gallery.html', 'fa-camera', 'أعمالنا'],
-    ['/blog/index.html', 'fa-pen-nib', 'المدونة'],
-    ['/about.html', 'fa-building', 'من نحن'],
-    ['/index.html#contact-section', 'fa-envelope', 'تواصل معنا']
+  // ===== القائمة الجديدة: عنصران ظاهران + قائمة منسدلة =====
+  var NAV_VARIANT = 'B';
+  var NAV_PRIMARY = ['/index.html', 'fa-home', 'الرئيسية', 'Home'];
+  var NAV_SERVICES = [
+    ['/corporate-gifts.html', 'fa-gift', 'هدايا الشركات', 'Corporate Gifts'],
+    ['/offset-printing.html', 'fa-print', 'الأوفست والديجيتال', 'Offset & Digital'],
+    ['/digital-printing.html', 'fa-bolt', 'الطباعة الديجيتال', 'Digital Printing'],
+    ['/signage-cladding.html', 'fa-city', 'الكلادينج واللافتات', 'Cladding & Signage'],
+    ['/gallery.html', 'fa-camera', 'أعمالنا', 'Our Work'],
+    ['/blog/index.html', 'fa-pen-nib', 'المدونة', 'Blog'],
+    ['/about.html', 'fa-building', 'من نحن', 'About Us'],
+    ['/reviews.html', 'txt:★', 'قيّمنا', 'Reviews'],
+    ['/index.html#contact-section', 'fa-envelope', 'تواصل معنا', 'Contact Us']
   ];
-  var PRODUCT_PAGES = [
-    ['car-sunshade-printing.html', 'fa-car', 'شماسي السيارات الدعائية'],
-    ['branded-mugs.html', 'fa-mug-hot', 'المجات الحرارية'],
-    ['promotional-caps.html', 'fa-hat-cowboy', 'الكابات المطرزة'],
-    ['notebooks-diaries.html', 'fa-book', 'نتائج المكتب والأجندات'],
-    ['roll-up-banner.html', 'fa-flag', 'رول أب وستاندات'],
-    ['business-cards.html', 'fa-id-card', 'الكروت الشخصية'],
-    ['tote-bags.html', 'fa-bag-shopping', 'الشنط القماش والدعائية']
+  var NAV_PRODUCTS = [
+    ['/car-sunshade-printing.html', 'fa-car', 'شماسي السيارات الدعائية', 'Car Sunshades'],
+    ['/branded-mugs.html', 'fa-mug-hot', 'المجات الحرارية', 'Thermal Mugs'],
+    ['/promotional-caps.html', 'fa-hat-cowboy', 'الكابات المطرزة', 'Embroidered Caps'],
+    ['/notebooks-diaries.html', 'fa-book', 'نتائج المكتب والأجندات', 'Notebooks & Diaries'],
+    ['/roll-up-banner.html', 'fa-flag', 'رول أب وستاندات', 'Roll-up Banners'],
+    ['/business-cards.html', 'fa-id-card', 'الكروت الشخصية', 'Business Cards'],
+    ['/tote-bags.html', 'fa-bag-shopping', 'الشنط القماش والدعائية', 'Tote & Promo Bags'],
+    ['/index.html#productsGrid', 'fa-store', 'كل المنتجات والطلب المباشر', 'All Products & Order']
   ];
+
+  function fkNavBuild(nav, cart) {
+    var en = !!(window.I18N && I18N.lang === 'en');
+    function txt(ar, e) { return en ? e : ar; }
+    [].forEach.call(nav.querySelectorAll('a.nav-link, .nav-dd'), function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+
+    function ico(code) {
+      if (code.indexOf('txt:') === 0) return '<span class="dd-ico">' + code.slice(4) + '</span>';
+      return '<i class="fas ' + code + '"></i>';
+    }
+    function item(it) {
+      var a = document.createElement('a');
+      a.href = it[0];
+      a.className = 'nav-link';
+      a.innerHTML = ico(it[1]) + '<span>' + txt(it[2], it[3]) + '</span>';
+      return a;
+    }
+    function plain(it) {
+      var a = document.createElement('a');
+      a.href = it[0];
+      if (it[4]) a.className = it[4];
+      a.innerHTML = ico(it[1]) + '<span>' + txt(it[2], it[3]) + '</span>';
+      return a;
+    }
+    function ddBox(icon, labelAr, labelEn, cols) {
+      var box = document.createElement('div');
+      box.className = 'nav-dd';
+      var btn = document.createElement('a');
+      btn.href = '#';
+      btn.className = 'nav-link nav-dd-btn';
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('aria-haspopup', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<i class="fas ' + icon + '"></i><span>' + txt(labelAr, labelEn) + '<i class="fas fa-chevron-down"></i></span>';
+      var menu = document.createElement('div');
+      menu.className = 'nav-dd-menu' + (cols.length > 1 ? ' nav-dd-wide' : '');
+      cols.forEach(function (col) {
+        var c = document.createElement('div');
+        c.className = 'dd-col';
+        if (col.head) {
+          var h = document.createElement('div');
+          h.className = 'dd-head';
+          h.textContent = txt(col.head[0], col.head[1]);
+          c.appendChild(h);
+        }
+        col.items.forEach(function (it) { c.appendChild(plain(it)); });
+        menu.appendChild(c);
+      });
+      box.appendChild(btn);
+      box.appendChild(menu);
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        [].forEach.call(nav.querySelectorAll('.nav-dd.open'), function (o) {
+          if (o !== box) {
+            o.classList.remove('open');
+            var ob = o.querySelector('.nav-dd-btn');
+            if (ob) ob.setAttribute('aria-expanded', 'false');
+          }
+        });
+        box.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(box.classList.contains('open')));
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); btn.click(); }
+      });
+      return box;
+    }
+
+    var out = [item(NAV_PRIMARY)];
+    if (NAV_VARIANT === 'A') {
+      out.push(ddBox('fa-bars', 'القائمة', 'Menu', [
+        { head: ['الخدمات والصفحات', 'Services & Pages'], items: NAV_SERVICES },
+        { head: ['منتجاتنا', 'Our Products'], items: NAV_PRODUCTS }
+      ]));
+    } else {
+      out.push(ddBox('fa-gift', 'خدماتنا', 'Services', [{ items: NAV_SERVICES }]));
+      out.push(ddBox('fa-box-open', 'منتجاتنا', 'Products', [{ items: NAV_PRODUCTS }]));
+    }
+    out.forEach(function (el) { nav.insertBefore(el, cart || null); });
+  }
 
   // ---------- الوضع الفاتح / الداكن ----------
   function savedLight() { try { return localStorage.getItem(KEY) === 'white'; } catch (e) { return false; } }
@@ -81,18 +166,7 @@
   [].forEach.call(header.querySelectorAll('[onclick*="toggleColor"]'), function (el) { el.remove(); });
 
   // قائمة موحّدة: نفس اللينكات بنفس الترتيب في كل صفحات الموقع
-  var dd = nav.querySelector('.nav-dd');
-  (function normalizeNav() {
-    [].forEach.call(nav.querySelectorAll('a.nav-link'), function (a) { a.parentNode.removeChild(a); });
-    LINKS.forEach(function (l) {
-      var a = document.createElement('a');
-      a.href = l[0];
-      a.className = 'nav-link';
-      a.innerHTML = '<i class="fas ' + l[1] + '"></i><span>' + l[2] + '</span>';
-      if (dd) { nav.insertBefore(a, dd); } else { nav.appendChild(a); }
-    });
-    if (dd && nav.lastElementChild !== dd) nav.appendChild(dd);
-  })();
+  fkNavBuild(nav, nav.querySelector('[onclick*="toggleCart"]'));
 
   // الأدوات: سلة + لغة + لون + قائمة
   var tools = document.createElement('div');
@@ -133,6 +207,7 @@
   });
   paintLang(); paintTheme();
   document.addEventListener('fekrah:lang', paintLang);
+  document.addEventListener('fekrah:lang', function () { fkNavBuild(nav, nav.querySelector('[onclick*="toggleCart"]')); });
 
   if (burger) burger.addEventListener('click', function () {
     var open = header.classList.toggle('fk-open');
@@ -140,12 +215,7 @@
     burger.firstChild.className = open ? 'fas fa-times' : 'fas fa-bars';
   });
 
-  // قائمة منتجاتنا
-  [].forEach.call(document.querySelectorAll('.nav-dd'), function (box) {
-    var btn = box.querySelector('.nav-dd-btn');
-    if (!btn) { box.remove(); return; }   // مفيش زرار للقائمة → نشيل البلوك بدل ما يرمي إيرور في الكونسول
-    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); box.classList.toggle('open'); btn.setAttribute('aria-expanded', String(box.classList.contains('open'))); });
-  });
+  // قائمة الموقع: الفتح والقفل متظبطين جوه fkNavBuild
   document.addEventListener('click', function (e) {
     [].forEach.call(document.querySelectorAll('.nav-dd.open'), function (b) { if (!b.contains(e.target)) b.classList.remove('open'); });
   });
