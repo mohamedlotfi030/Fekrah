@@ -78,6 +78,30 @@
 .rv-contact { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--rv-line); border-radius: 9px; font-size: 0.85rem; color: var(--rv-muted); }
 .rv-contact a { color: var(--rv-gold); }
 .rv-login { max-width: 420px; margin: 40px auto; border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 16px; padding: 22px; }
+
+/* روابط أعلى الصفحة */
+.rv-top { flex-wrap: wrap; }
+.rv-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; }
+.rv-nav a.rv-link { white-space: nowrap; }
+.rv-dd { position: relative; }
+.rv-dd-btn { display: inline-flex; align-items: center; gap: 5px; }
+.rv-caret { font-size: 0.7rem; line-height: 1; opacity: 0.85; }
+.rv-dd-menu { display: none; position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 232px; background: var(--rv-card); border: 1px solid var(--rv-line); border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.55); padding: 6px; z-index: 50; }
+.rv-dd.open .rv-dd-menu { display: block; }
+.rv-dd-menu a { display: block; padding: 9px 12px; color: var(--rv-ink); text-decoration: none; font-size: 0.9rem; border-radius: 7px; white-space: nowrap; }
+.rv-dd-menu a:hover { background: #1a2637; color: var(--rv-gold); }
+@media (max-width: 640px) {
+    .rv-nav { justify-content: flex-start; gap: 8px 12px; font-size: 0.85rem; }
+    .rv-dd-menu { position: static; box-shadow: none; border: 0; border-radius: 0; min-width: 0; background: transparent; padding: 0 0 4px; }
+    .rv-dd-menu a { padding: 8px 10px; font-size: 0.85rem; }
+}
+
+/* صندوق التقييم على Google (أعلى الصفحة) */
+.rv-gbox { border: 1px solid var(--rv-line); border-inline-start: 3px solid var(--rv-gold); background: var(--rv-card); border-radius: 14px; padding: 16px 18px; margin: 22px 0 30px; }
+.rv-gbox .rv-h2 { margin: 0 0 8px; }
+.rv-gbox .rv-intro { margin: 0 0 10px; }
+.rv-gbox .rv-hint { margin: 0; }
+.rv-form-google { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rv-line); font-size: 0.9rem; color: var(--rv-muted); }
 .rv-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 10px; }
 .rv-tab { border: 1px solid var(--rv-line); background: #0d1522; color: var(--rv-muted); border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
 .rv-tab.is-on { color: var(--rv-ink); border-color: var(--rv-gold); }
@@ -87,11 +111,46 @@
 <div class="rv-wrap">
     <div class="rv-top">
         <a class="rv-brand" href="index.html">فكرة للدعاية والإعلان</a>
-        <a class="rv-link" href="gallery.html">معرض الأعمال</a>
+        <nav class="rv-nav" aria-label="روابط الموقع">
+            <a class="rv-link" href="/index.html">الرئيسية</a>
+            <div class="rv-dd">
+                <a class="rv-link rv-dd-btn" href="#" role="button" aria-haspopup="true" aria-expanded="false">خدماتنا<span class="rv-caret" aria-hidden="true">▾</span></a>
+                <div class="rv-dd-menu">
+                    <a href="/corporate-gifts.html">هدايا الشركات</a>
+                    <a href="/offset-printing.html">الأوفست والديجيتال</a>
+                    <a href="/digital-printing.html">الطباعة الديجيتال</a>
+                    <a href="/signage-cladding.html">الكلادينج واللافتات</a>
+                    <a href="/gallery.html">أعمالنا</a>
+                    <a href="/blog/index.html">المدونة</a>
+                    <a href="/about.html">من نحن</a>
+                    <a href="/reviews.html">قيّمنا</a>
+                    <a href="/index.html#contact-section">تواصل معنا</a>
+                </div>
+            </div>
+            <div class="rv-dd">
+                <a class="rv-link rv-dd-btn" href="#" role="button" aria-haspopup="true" aria-expanded="false">منتجاتنا<span class="rv-caret" aria-hidden="true">▾</span></a>
+                <div class="rv-dd-menu">
+                    <a href="/car-sunshade-printing.html">شماسي السيارات الدعائية</a>
+                    <a href="/branded-mugs.html">المجات الحرارية</a>
+                    <a href="/promotional-caps.html">الكابات المطرزة</a>
+                    <a href="/notebooks-diaries.html">نتائج المكتب والأجندات</a>
+                    <a href="/roll-up-banner.html">رول أب وستاندات</a>
+                    <a href="/business-cards.html">الكروت الشخصية</a>
+                    <a href="/tote-bags.html">الشنط القماش والدعائية</a>
+                    <a href="/index.html#productsGrid">كل المنتجات والطلب المباشر</a>
+                </div>
+            </div>
+        </nav>
     </div>
 
     <h1 class="rv-h1">آراء عملائنا</h1>
     <p class="rv-intro">كل رأي بيوصلنا بنراجعه قبل ما ينشر، كويس أو وحش. بننشر الآراء الحقيقية زي ما هي، وبنرد على الشكاوى بدل ما نشيلها.</p>
+
+    <div class="rv-gbox">
+        <h2 class="rv-h2">قيّمنا على Google</h2>
+        <p class="rv-intro">تقييمك على Google هو أول حاجة الناس بتشوفها لما تدور على مطبعة، وبيفرق معانا جدًا. التقييم مستقل عن الموقع وبيفتح صفحة التقييم الرسمية على طول: لو الشغل عجبك دوس على اللينك وقيّمنا بالنجوم، ولو فيه حاجة مش عاجبتك اكتبها في الفورم تحت وإحنا بنرد عليها.</p>
+        <p class="rv-hint">لينك التقييم موجود تحت في صندوق «اكتب رأيك» جنب الفورم.</p>
+    </div>
 
     <h2 class="rv-h2">آراء منشورة</h2>
     <div class="rv-list" id="rv-list"></div>
@@ -135,11 +194,12 @@
 
         <button type="submit" class="rv-btn rv-btn-gold" id="rv-send">ابعت رأيك للمراجعة</button>
         <p class="rv-hint">رأيك بيوصل للإدارة قيد المراجعة، ومش بيظهر لحد ما نوافق عليه. وسيلة التواصل بتوصل للإدارة بس.</p>
+        <div class="rv-form-google">
+            <span>أو قيّمنا على Google من هنا مباشرة:</span>
+            <a class="rv-btn rv-btn-sm" id="rv-google" href="https://g.page/r/Cbp_DXxeGZKrEBM/review" target="_blank" rel="noopener">قيّمنا على Google</a>
+        </div>
     </form>
 
-    <h2 class="rv-h2">قيّمنا على Google</h2>
-    <p class="rv-intro">التقييم على Google مستقل عن الموقع، وبيفتح صفحة التقييم الرسمية على طول.</p>
-    <a class="rv-btn" id="rv-google" href="https://g.page/r/Cbp_DXxeGZKrEBM/review" target="_blank" rel="noopener">قيّمنا على Google</a>
 </div>
 
 <script>
@@ -305,100 +365,4 @@
     STATUS: STATUS,
     validate: validate,
     normalize: normalize,
-    canAct: canAct,
-    applyAct: applyAct,
-    publicView: publicView,
-    waLink: waLink,
-    createDemoStore: createDemoStore,
-    createRemoteStore: createRemoteStore,
-    store: store
-  };
-});
-</script>
-<script>
-(function () {
-    var R = window.FekrahReviews;
-    /* نفس الـ endpoint بتاع الموقع والأدمن */
-    R.CONFIG.endpoint = 'https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec';
-    document.getElementById('rv-google').href = R.CONFIG.googleReviewUrl;
-
-    var DEMO_SEED = [
-        { id: 'r1', createdAt: '2026-12-10T10:00:00Z', rating: 5, name: 'م. أحمد', text: 'الطلب طلع زي ما اتفقنا بالظبط، والتسليم كان في الميعاد.', order: '', contact: '', status: 'published', publishedAt: '2026-12-10T12:00:00Z', reply: 'شكرًا ليك، ونورتنا.' },
-        { id: 'r2', createdAt: '2026-12-15T09:00:00Z', rating: 4, name: '', text: 'الشغل عاجبني، بس كنت مستني الرد على الواتساب أسرع شوية.', order: '', contact: '', status: 'pending' }
-    ];
-    var store = R.store(DEMO_SEED);
-    var rating = 0;
-
-    var stars = [].slice.call(document.querySelectorAll('.rv-star'));
-    stars.forEach(function (b) {
-        b.addEventListener('click', function () {
-            rating = Number(b.dataset.v);
-            stars.forEach(function (s) { s.classList.toggle('is-on', Number(s.dataset.v) <= rating); });
-        });
-    });
-
-    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
-
-    function renderList(reviews) {
-        var list = document.getElementById('rv-list');
-        var empty = document.getElementById('rv-empty');
-        list.innerHTML = reviews.map(function (r) {
-            return '<div class="rv-card">' +
-                '<div class="rv-stars" aria-label="' + r.rating + ' من 5">' + '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</div>' +
-                '<p class="rv-text">' + esc(r.text) + '</p>' +
-                '<p class="rv-meta">' + (r.name ? esc(r.name) + ' — ' : '') + 'عميل فكرة</p>' +
-                (r.reply ? '<div class="rv-reply"><b>رد فكرة</b><p>' + esc(r.reply) + '</p></div>' : '') +
-                '</div>';
-        }).join('');
-        empty.hidden = reviews.length > 0;
-    }
-
-    function refresh() {
-        store.publicList().then(function (res) { if (res && res.ok) renderList(res.reviews); });
-    }
-
-    document.getElementById('rv-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var err = document.getElementById('rv-form-error');
-        var ok = document.getElementById('rv-form-ok');
-        err.hidden = true; ok.hidden = true;
-        var data = R.normalize({
-            rating: rating,
-            name: document.getElementById('rv-name').value,
-            text: document.getElementById('rv-text').value,
-            order: document.getElementById('rv-order').value,
-            contact: document.getElementById('rv-contact').value
-        });
-        var v = R.validate(data);
-        if (!v.ok) {
-            err.textContent = v.errors.indexOf('rating') !== -1 && v.errors.indexOf('text') !== -1
-                ? 'اختار تقييم واكتب رأيك قبل الإرسال.'
-                : (v.errors.indexOf('rating') !== -1 ? 'اختار تقييم من ١ لـ ٥.' : 'اكتب رأيك الأول.');
-            err.hidden = false;
-            return;
-        }
-        var btn = document.getElementById('rv-send');
-        btn.disabled = true;
-        store.submit(data).then(function (res) {
-            btn.disabled = false;
-            if (res && res.ok) {
-                ok.textContent = 'وصلنا رأيك وهو قيد المراجعة. هيظهر على الصفحة بعد ما نراجعه.';
-                ok.hidden = false;
-                document.getElementById('rv-form').reset();
-                rating = 0; stars.forEach(function (s) { s.classList.remove('is-on'); });
-            } else {
-                err.textContent = res && res.error === 'rate_limited' ? 'وصلنا آراء كتير من نفس الجهاز. جرّب بعد شوية.' : 'مش عارفين نبعت رأيك دلوقتي. جرّب تاني.';
-                err.hidden = false;
-            }
-        }).catch(function () {
-            btn.disabled = false;
-            err.textContent = 'مش عارفين نبعت رأيك دلوقتي. جرّب تاني.';
-            err.hidden = false;
-        });
-    });
-
-    refresh();
-})();
-</script>
-</body>
-</html>
+    can
