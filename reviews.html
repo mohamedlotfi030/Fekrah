@@ -30,8 +30,33 @@
 .rv-intro { color: var(--rv-muted); line-height: 1.9; margin: 0 0 26px; font-size: 0.98rem; }
 .rv-note { border: 1px solid var(--rv-line); border-inline-start: 3px solid var(--rv-gold); background: #0d1522; border-radius: 10px; padding: 12px 14px; color: var(--rv-muted); font-size: 0.9rem; line-height: 1.8; margin: 0 0 26px; }
 .rv-h2 { font-size: 1.15rem; margin: 34px 0 14px; }
-.rv-list { display: grid; gap: 14px; }
-@media (min-width: 760px) { .rv-list { grid-template-columns: 1fr 1fr; } }
+/* شريط الآراء المتحرك */
+.rv-strip { position: relative; overflow: hidden; padding: 2px 0 8px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); }
+.rv-track { display: flex; gap: 14px; width: max-content; }
+.rv-track .rv-card { width: 330px; flex: 0 0 auto; margin: 0; }
+.rv-strip.is-anim .rv-track { animation-name: fkRvScroll; animation-timing-function: linear; animation-iteration-count: infinite; }
+.rv-strip.is-anim:hover .rv-track,
+.rv-strip.is-anim:focus-within .rv-track,
+.rv-strip.is-anim.is-touched .rv-track { animation-play-state: paused; }
+.rv-strip.is-static .rv-track { justify-content: center; width: 100%; flex-wrap: wrap; }
+.rv-strip.is-static .rv-dup { display: none; }
+@keyframes fkRvScroll { from { transform: translateX(0); } to { transform: translateX(50%); } }
+@media (max-width: 640px) { .rv-track .rv-card { width: 268px; } }
+
+/* هيكل التحميل */
+.rv-skel { display: flex; gap: 14px; overflow: hidden; }
+.rv-skel .sk { width: 330px; flex: 0 0 auto; height: 158px; border-radius: 14px; border: 1px solid var(--rv-line); background: linear-gradient(90deg, #0d1522 25%, #16202f 37%, #0d1522 63%); background-size: 400% 100%; animation: fkRvShimmer 1.5s ease-in-out infinite; }
+@keyframes fkRvShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* احترام تقليل الحركة: شريط عادي بيتسحب بالإيد */
+@media (prefers-reduced-motion: reduce) {
+    .rv-strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .rv-strip.is-anim .rv-track { animation: none !important; transform: none !important; }
+    .rv-strip .rv-dup { display: none; }
+    .rv-skel .sk { animation: none; }
+}
 .rv-card { border: 1px solid var(--rv-line); background: var(--rv-card); border-radius: 14px; padding: 16px 18px; }
 .rv-stars { color: var(--rv-gold); letter-spacing: 3px; font-size: 1rem; }
 .rv-text { margin: 10px 0 8px; line-height: 1.9; font-size: 0.98rem; }
@@ -153,8 +178,9 @@
     </div>
 
     <h2 class="rv-h2">آراء منشورة</h2>
-    <div class="rv-list" id="rv-list"></div>
+    <div class="rv-strip" id="rv-list"></div>
     <p class="rv-empty" id="rv-empty" hidden>لسه مفيش آراء منشورة.</p>
+    <p class="rv-empty" id="rv-load-err" hidden>مش قادرين نحمّل الآراء دلوقتي. حدّث الصفحة وجرّب تاني.</p>
 
     <h2 class="rv-h2">اكتب رأيك</h2>
     <form class="rv-form" id="rv-form" novalidate>
@@ -399,22 +425,91 @@
 
     function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
+    /* الآراء: عرض فوري من الكاش + شريط بيتحرك بهدوء */
+    var CACHE_KEY = 'fkReviewsPublic_v1';
+    var SPEED = 26;            // بكسل في الثانية
+    var lastSig = null;
+    var hasFresh = false;
+
+    function cardHtml(r, dup) {
+        return '<div class="rv-card' + (dup ? ' rv-dup" aria-hidden="true"' : '"') + '>' +
+            '<div class="rv-stars" aria-label="' + r.rating + ' من 5">' + '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</div>' +
+            '<p class="rv-text">' + esc(r.text) + '</p>' +
+            '<p class="rv-meta">' + (r.name ? esc(r.name) + ' — ' : '') + 'عميل فكرة</p>' +
+            (r.reply ? '<div class="rv-reply"><b>رد فكرة</b><p>' + esc(r.reply) + '</p></div>' : '') +
+            '</div>';
+    }
+
+    function sig(reviews) {
+        return reviews.map(function (r) { return [r.id || '', r.rating, r.name || '', r.text, r.reply || ''].join('~'); }).join('|');
+    }
+    function readCache() {
+        try {
+            var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (c && c.reviews && c.reviews.length) return c.reviews;
+        } catch (e) {}
+        return null;
+    }
+    function writeCache(reviews) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), reviews: reviews })); } catch (e) {}
+    }
+
+    function tuneSpeed() {
+        var strip = document.getElementById('rv-list');
+        var track = strip.querySelector('.rv-track');
+        if (!track) return;
+        strip.classList.remove('is-anim', 'is-static');
+        var cards = track.querySelectorAll('.rv-card').length / 2;
+        if (cards < 2 || !track.scrollWidth || track.scrollWidth <= strip.clientWidth + 8) { strip.classList.add('is-static'); return; }
+        var setWidth = track.scrollWidth / 2;
+        strip.classList.add('is-anim');
+        track.style.animationDuration = Math.max(18, Math.round(setWidth / SPEED)) + 's';
+    }
+
     function renderList(reviews) {
         var list = document.getElementById('rv-list');
         var empty = document.getElementById('rv-empty');
-        list.innerHTML = reviews.map(function (r) {
-            return '<div class="rv-card">' +
-                '<div class="rv-stars" aria-label="' + r.rating + ' من 5">' + '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</div>' +
-                '<p class="rv-text">' + esc(r.text) + '</p>' +
-                '<p class="rv-meta">' + (r.name ? esc(r.name) + ' — ' : '') + 'عميل فكرة</p>' +
-                (r.reply ? '<div class="rv-reply"><b>رد فكرة</b><p>' + esc(r.reply) + '</p></div>' : '') +
-                '</div>';
-        }).join('');
-        empty.hidden = reviews.length > 0;
+        var err = document.getElementById('rv-load-err');
+        if (err) err.hidden = true;
+        var s = sig(reviews);
+        if (s === lastSig) return;   // نفس المحتوى: الشريط الشغال بيفضل زي ما هو
+        lastSig = s;
+        if (!reviews.length) {
+            list.innerHTML = '';
+            list.classList.remove('is-anim', 'is-static');
+            empty.hidden = false;
+            return;
+        }
+        empty.hidden = true;
+        list.innerHTML = '<div class="rv-track">' +
+            reviews.map(function (r) { return cardHtml(r, false); }).join('') +
+            reviews.map(function (r) { return cardHtml(r, true); }).join('') +
+            '</div>';
+        tuneSpeed();
+    }
+
+    function showSkeleton() {
+        var list = document.getElementById('rv-list');
+        if (list.querySelector('.rv-track')) return;
+        list.innerHTML = '<div class="rv-skel" aria-hidden="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
+    }
+    function hideSkeleton() {
+        var sk = document.querySelector('#rv-list .rv-skel');
+        if (sk && sk.parentNode) sk.parentNode.removeChild(sk);
+    }
+    function failQuietly() {
+        hideSkeleton();
+        if (!hasFresh && lastSig === null) {
+            var e = document.getElementById('rv-load-err');
+            if (e) e.hidden = false;
+        }
     }
 
     function refresh() {
-        store.publicList().then(function (res) { if (res && res.ok) renderList(res.reviews); });
+        return store.publicList().then(function (res) {
+            if (res && res.ok) { hasFresh = true; hideSkeleton(); renderList(res.reviews); writeCache(res.reviews); }
+            else { failQuietly(); }
+        }).catch(failQuietly);
     }
 
     document.getElementById('rv-form').addEventListener('submit', function (e) {
@@ -457,7 +552,26 @@
         });
     });
 
+    /* أول حاجة: الكاش على طول، وبعده تحديث من السيرفر في الخلفية */
+    var cachedReviews = readCache();
+    if (cachedReviews) { renderList(cachedReviews); } else { showSkeleton(); }
     refresh();
+
+    /* وقف الحركة وقت اللمس، وإعادة حساب السرعة لو المقاس اتغير */
+    (function () {
+        var strip = document.getElementById('rv-list');
+        if (!strip) return;
+        var holdTimer = null, sizeTimer = null;
+        function hold() { strip.classList.add('is-touched'); clearTimeout(holdTimer); }
+        function release() { clearTimeout(holdTimer); holdTimer = setTimeout(function () { strip.classList.remove('is-touched'); }, 1200); }
+        strip.addEventListener('touchstart', hold, { passive: true });
+        strip.addEventListener('touchend', release, { passive: true });
+        strip.addEventListener('touchcancel', release, { passive: true });
+        strip.addEventListener('pointerdown', hold);
+        strip.addEventListener('pointerup', release);
+        strip.addEventListener('pointercancel', release);
+        window.addEventListener('resize', function () { clearTimeout(sizeTimer); sizeTimer = setTimeout(tuneSpeed, 250); });
+    })();
 })();
 </script>
 <script>
