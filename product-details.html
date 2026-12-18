@@ -24,11 +24,12 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تفاصيل المنتج | فكرة</title>
-    <meta name="robots" id="fkRobots" content="index, follow">
+    <meta name="robots" id="fkRobots" content="noindex, follow">
     <meta name="description" id="fkDesc" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
     <link rel="canonical" id="fkCanonical" href="https://fekrah-adv.com/product-details.html">
     <meta property="og:type" content="product">
     <meta property="og:site_name" content="فكرة للدعاية والإعلان">
+    <meta name="twitter:card" content="summary_large_image">
     <meta property="og:title" id="fkOgTitle" content="تفاصيل المنتج | فكرة">
     <meta property="og:description" id="fkOgDesc" content="تفاصيل المنتج - فكرة للدعاية والإعلان">
     <meta property="og:url" id="fkOgUrl" content="https://fekrah-adv.com/product-details.html">
@@ -258,7 +259,7 @@ body.white-mode::before{opacity:.07}
             if (descTxt.length > 158) descTxt = descTxt.slice(0, 155).replace(/[\s,،]+$/, '') + '...';
             setMeta({
                 canonical: 'https://fekrah-adv.com/product-details.html?type=' + encodeURIComponent(productType),
-                robots: 'index, follow',
+                robots: 'noindex, follow',
                 desc: descTxt,
                 title: product.name + ' | فكرة',
                 image: absImg
