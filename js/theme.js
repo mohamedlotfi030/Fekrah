@@ -175,12 +175,17 @@
   if (cart) tools.appendChild(cart);
 
   var langSeg = document.createElement('div');
-  langSeg.className = 'fk-seg'; langSeg.setAttribute('role', 'group'); langSeg.setAttribute('aria-label', 'اللغة');
+  langSeg.className = 'fk-seg fk-lang'; langSeg.setAttribute('role', 'group'); langSeg.setAttribute('aria-label', 'اللغة');
   langSeg.innerHTML = '<button type="button" data-l="ar">عربي</button><button type="button" data-l="en">EN</button>';
+  // المؤشر اللي بيزحلق بين العربي والإنجليزي بدل ما يثبت على التاب
+  var langInd = document.createElement('i');
+  langInd.className = 'fk-seg-ind';
+  langInd.setAttribute('aria-hidden', 'true');
+  langSeg.appendChild(langInd);
   tools.appendChild(langSeg);
 
   seg = document.createElement('div');
-  seg.className = 'fk-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'اللون');
+  seg.className = 'fk-seg fk-theme'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'اللون');
   seg.innerHTML = '<button type="button" data-t="light" title="الوضع الفاتح"><i class="fas fa-sun"></i><span>فاتح</span></button><button type="button" data-t="dark" title="الوضع الداكن"><i class="fas fa-moon"></i><span>داكن</span></button>';
   tools.appendChild(seg);
 
@@ -195,8 +200,21 @@
 
   function paintLang() {
     var l = window.I18N ? I18N.lang : 'ar';
-    [].forEach.call(langSeg.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.l === l); b.setAttribute('aria-pressed', String(b.dataset.l === l)); });
+    var act = null;
+    [].forEach.call(langSeg.querySelectorAll('button'), function (b) {
+      var on = b.dataset.l === l;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      if (on) act = b;
+    });
+    if (act) {
+      var first = !langInd.style.width;
+      if (first) langInd.style.transition = 'none';   // أول مرة: من غير حركة
+      langInd.style.width = act.offsetWidth + 'px';
+      langInd.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+      if (first) requestAnimationFrame(function () { requestAnimationFrame(function () { langInd.style.transition = ''; }); });
+    }
   }
+  window.addEventListener('resize', function () { paintLang(); });
   langSeg.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !window.I18N) return;
     I18N.set(b.dataset.l); paintLang();
@@ -296,4 +314,18 @@
       .catch(function () { clearTimeout(t); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* ===== زرار "اطلب الآن": بيتحول لشريط تقدم لحظة الضغط، والانتقال للصفحة بيكمل زي ما هو ===== */
+(function () {
+  function rm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.fk-go') : null;
+    if (!a || rm()) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (e.button && e.button !== 0)) return;
+    a.classList.add('fk-going');
+  }, true);
+  window.addEventListener('pageshow', function () {
+    [].forEach.call(document.querySelectorAll('a.fk-go.fk-going'), function (a) { a.classList.remove('fk-going'); });
+  });
 })();

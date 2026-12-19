@@ -47,6 +47,68 @@ const API = {
         }
     },
 
+    // إرسال الطلب وقراءة رد السكربت (بيرجع رقم الطلب)
+    async submitOrder(customerName, customerPhone, customerEmail) {
+        const items = JSON.parse(localStorage.getItem('fekra_cart')) || [];
+        if (items.length === 0) return { status: 'fail', error: 'empty_cart' };
+
+        const ref = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const orderData = {
+            ref: ref,
+            customer: customerName,
+            phone: customerEmail ? customerPhone + " | البريد: " + customerEmail : customerPhone,
+            items: items,
+            total: this.cartTotal(items),
+            currency: this.currency(),
+            date: new Date().toLocaleString('ar-EG'),
+            type: "طلب موقع (بدون واتساب)"
+        };
+
+        try {
+            const res = await fetch(this.GOOGLE_SHEET_URL, {
+                method: 'POST',
+                mode: 'cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(orderData)
+            });
+            const txt = await res.text();
+            let data = null;
+            try { data = JSON.parse(txt); } catch (e) {}
+            if (data && data.ok === true && data.order) return { status: 'ok', order: String(data.order) };
+            if (data && data.ok === false) return { status: 'fail', error: data.error || 'server' };
+            // رد قديم (زي "Success") يعني الطلب اتسجل بس من غير رقم
+            if (txt && txt.trim()) return { status: 'unknown' };
+        } catch (e) {
+            console.error("خطأ في جوجل شيت", e);
+        }
+        // الرد مش مقروء أو غير متوقع: بنسأل السكربت تاني بنفس المرجع
+        return await this.checkOrderStatus(ref);
+    },
+
+    // سؤال السكربت عن رقم الطلب بالمرجع (JSONP)
+    checkOrderStatus(ref) {
+        return new Promise(function (resolve) {
+            var done = false;
+            var name = 'fkOrdCb_' + Math.random().toString(36).slice(2, 9);
+            var s = document.createElement('script');
+            function finish(res) {
+                if (done) return;
+                done = true;
+                try { delete window[name]; } catch (e) { window[name] = undefined; }
+                if (s.parentNode) s.parentNode.removeChild(s);
+                resolve(res);
+            }
+            window[name] = function (data) {
+                if (data && data.ok === true && data.order) finish({ status: 'ok', order: String(data.order) });
+                else finish({ status: 'unknown' });
+            };
+            s.onerror = function () { finish({ status: 'unknown' }); };
+            s.src = API.GOOGLE_SHEET_URL + '?fkstatus=' + encodeURIComponent(ref) + '&callback=' + name + '&_=' + Date.now();
+            document.head.appendChild(s);
+            setTimeout(function () { finish({ status: 'unknown' }); }, 8000);
+        });
+    },
+
     // دالة لإرسال البيانات + فتح الواتساب
     async sendOrderWhatsApp(customerName, customerPhone, customerEmail) {
         const items = JSON.parse(localStorage.getItem('fekra_cart')) || [];
