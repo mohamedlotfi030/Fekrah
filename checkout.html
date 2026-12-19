@@ -207,6 +207,26 @@
         }
 
     </style>
+<style id="fk-float-label">
+/* ===== الليبل الطاير في فورم الطلب =====
+   الليبل بيطلع فوق الحقل ويتصغر لما الحقل يتفعل أو يتكتب فيه، وبيرجع مكانه لو الحقل فضي.
+   الليبل نفسه بيتبني بالجافاسكريبت، فلو الجافاسكريبت وقف الحقول بترجع للـplaceholder العادي. */
+.fk-float{position:relative;display:block}
+.fk-flabel{
+  position:absolute;top:50%;left:14px;transform:translateY(-50%);transform-origin:left center;
+  pointer-events:none;font-size:.95rem;line-height:1;color:var(--text-muted,#94a3b8);
+  background:transparent;padding:0 6px;border-radius:5px;
+  white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;
+  transition:transform .22s cubic-bezier(.2,.85,.3,1),color .22s ease;
+}
+.fk-float.fk-up .fk-flabel{transform:translateY(-50%) translateY(calc(-1 * var(--fk-lift,26px))) scale(.82);background:var(--bg-card,#101826)}
+.fk-float.fk-focus .fk-flabel{color:var(--gold-main,#d49b27)}
+body.fk-fl-on .fk-float input::placeholder{color:transparent}
+body.white-mode .fk-float .fk-flabel{color:#475569!important}
+body.white-mode .fk-float.fk-up .fk-flabel{background:#fff!important}
+body.white-mode .fk-float.fk-focus .fk-flabel{color:#a67512!important}
+@media (prefers-reduced-motion:reduce){.fk-flabel{transition:none}}
+</style>
 <style id="fekrah-watermark">
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
 body.white-mode::before{opacity:.07}
@@ -532,6 +552,84 @@ body.white-mode::before{opacity:.07}
         }
     });
     </script>
+<script id="fk-float-label-js">
+/* الليبل الطاير: بيتبني بالجافاسكريبت، فلو الجافاسكريبت وقف مفيش حقل بيخسر الـplaceholder بتاعه */
+(function () {
+  var IDS = ['custName', 'custPhone', 'custEmail', 'extraPhone'];
+  var fields = [];
+
+  function labelText(inp) { return (inp.getAttribute('placeholder') || '').trim(); }
+
+  function alignSide(f) {
+    var cs = getComputedStyle(f.input), ta = cs.textAlign, dir = cs.direction;
+    var right = ta === 'right' || (ta === 'start' && dir === 'rtl') || (ta === 'end' && dir === 'ltr');
+    f.label.style.left = right ? 'auto' : '14px';
+    f.label.style.right = right ? '14px' : 'auto';
+    f.label.style.transformOrigin = right ? 'right center' : 'left center';
+  }
+
+  function measure(f) {
+    var h = f.input.offsetHeight;
+    if (h > 0) {
+      /* مركز الليبل = نص ارتفاع الحقل نفسه جوه الغلاف (مش نص ارتفاع الغلاف، لأن الغلاف فيه الهامش) */
+      f.label.style.top = (f.input.offsetTop + h / 2) + 'px';
+      f.wrap.style.setProperty('--fk-lift', (h / 2) + 'px');
+    }
+  }
+
+  function sync(f) {
+    var has = (f.input.value || '').length > 0;
+    var foc = document.activeElement === f.input;
+    f.wrap.classList.toggle('fk-up', has || foc);
+    f.wrap.classList.toggle('fk-focus', foc);
+    var t = labelText(f.input);
+    if (t && f.label.textContent !== t) f.label.textContent = t;
+  }
+
+  function build(inp) {
+    if (inp.closest('.fk-float')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'fk-float';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    var label = document.createElement('label');
+    label.className = 'fk-flabel';
+    if (inp.id) label.setAttribute('for', inp.id);
+    label.textContent = labelText(inp);
+    wrap.insertBefore(label, inp);
+    var f = { input: inp, wrap: wrap, label: label };
+    fields.push(f);
+    alignSide(f); measure(f); sync(f);
+    inp.addEventListener('focus', function () { measure(f); sync(f); });
+    inp.addEventListener('blur', function () { sync(f); });
+    inp.addEventListener('input', function () { sync(f); });
+    inp.addEventListener('change', function () { sync(f); });
+    if (window.MutationObserver) {
+      new MutationObserver(function () { sync(f); })
+        .observe(inp, { attributes: true, attributeFilter: ['placeholder'] });
+    }
+  }
+
+  function all() { fields.forEach(function (f) { alignSide(f); sync(f); }); }
+
+  function boot() {
+    IDS.forEach(function (id) { var inp = document.getElementById(id); if (inp) build(inp); });
+    if (!fields.length) return;
+    document.body.classList.add('fk-fl-on');
+    /* i18n بيعيد ترجمة الـplaceholder، فالليبل بيتزامن معاه في الاتجاهين */
+    document.addEventListener('fekrah:lang', function () { all(); setTimeout(all, 0); });
+    var t = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { fields.forEach(measure); }, 150);
+    });
+    setTimeout(function () { fields.forEach(measure); all(); }, 400);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
 </body>

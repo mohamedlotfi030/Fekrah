@@ -311,7 +311,37 @@ body.white-mode::before{opacity:.07}
       .fk-go::after{display:none}
     }
     </style>
-    <style id="fk-seo-blocks">
+    <style id="fk-spotlight">
+/* ===== سبلاتلايت على كروت المنتجات (#productsGrid) وكروت الخدمات (#our-services) =====
+   النور overlay مش border، فقواعد border !important بتاعة الوضع الفاتح مش بتأثر عليه.
+   z-index سالب + isolation عشان النور يفضل تحت محتوى الكارت. بيشتغل بالماوس بس. */
+:root{--fk-spot:212,155,39}
+body.white-mode{--fk-spot:166,117,18}
+.fk-spot{position:relative;isolation:isolate}
+.fk-spot::before,.fk-spot::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .28s ease;z-index:-1;
+}
+.fk-spot::before{
+  padding:2.4px;
+  background:radial-gradient(330px circle at var(--mx,50%) var(--my,50%),
+    rgba(var(--fk-spot),1) 0%,rgba(var(--fk-spot),.95) 40%,rgba(var(--fk-spot),.55) 70%,rgba(var(--fk-spot),0) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.fk-spot::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(var(--fk-spot),.20),transparent 70%)}
+.fk-spot.fk-hot::before,.fk-spot.fk-hot::after{opacity:1}
+/* الكارت بيسيب لون الحدود القديم (السماوي في الهوفر) وهو مضيّء، عشان النور الذهبي يبان لوحده */
+.fk-spot.fk-hot{border-color:var(--border-color)!important}
+@media (pointer:coarse){.fk-spot::before,.fk-spot::after{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .fk-spot::before,.fk-spot::after{display:none}
+  .fk-spot.fk-hot{outline:1px solid rgb(var(--fk-spot));outline-offset:-1px}
+}
+</style>
+<style id="fk-seo-blocks">
         .fkb { padding: 55px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
         .fkb:nth-of-type(even) { background-color: var(--bg-card); }
         .fkb-in { max-width: 1000px; margin: 0 auto; }
@@ -1067,6 +1097,39 @@ body.white-mode::before{opacity:.07}
         }
     });
     </script>
+<script id="fk-spotlight-js">
+/* سبلاتلايت: النور بيتبع الماوس على كروت المنتجات وكروت الخدمات. على اللمس بيتوقف خالص. */
+(function () {
+  /* على الأجهزة اللمس بس (موبايل/تابلت) الحركة بتتقفل. أي جهاز فيه ماوس بيشتغل. */
+  if (window.matchMedia && window.matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+  var SEL = '#productsGrid > .card, #our-services .service-box';
+  var hot = null, raf = 0, ev = null;
+  function clear() { if (hot) { hot.classList.remove('fk-hot'); hot = null; } }
+  function run() {
+    raf = 0;
+    var e = ev;
+    if (!e) return;
+    var t = e.target;
+    var card = t && t.closest ? t.closest(SEL) : null;
+    if (!card) { clear(); return; }
+    if (!card.classList.contains('fk-spot')) card.classList.add('fk-spot');
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+    if (hot !== card) { clear(); card.classList.add('fk-hot'); hot = card; }
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    ev = e;
+    if (!raf) raf = requestAnimationFrame(run);
+  }, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') clear();
+  }, { passive: true });
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) clear(); });
+  window.addEventListener('scroll', clear, { passive: true });
+})();
+</script>
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
 </body>

@@ -873,14 +873,26 @@ body.white-mode::before{opacity:.07}
         function filterGallery(category, btnElement) {
             const items = document.querySelectorAll('.portfolio-item');
             const buttons = document.querySelectorAll('.filter-btn');
-            
+            // تقليل الحركة: الكروت بتظهر على طول من غير أي أنيميشن
+            const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
             buttons.forEach(btn => btn.classList.remove('active'));
             if (btnElement) btnElement.classList.add('active');
 
+            let shown = 0;
             items.forEach(item => {
-                if(category === 'all' || item.classList.contains(category)) {
+                const show = category === 'all' || item.classList.contains(category);
+                if (item.getAnimations) item.getAnimations().forEach(a => a.cancel());
+                if (show) {
                     item.style.display = 'block';
-                    item.animate([{opacity: 0, transform: 'scale(0.95)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 350, fill: 'forwards'});
+                    // stagger 20ms: الكروت الظاهرة بتظهر ورا بعضها بدل ما تقفز مرة واحدة
+                    if (!still && item.animate) {
+                        item.animate(
+                            [{opacity: 0, transform: 'scale(0.96)'}, {opacity: 1, transform: 'scale(1)'}],
+                            {duration: 260, delay: shown * 20, easing: 'cubic-bezier(.2,.85,.3,1)', fill: 'both'}
+                        );
+                    }
+                    shown += 1;
                 } else {
                     item.style.display = 'none';
                 }
