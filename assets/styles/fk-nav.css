@@ -183,3 +183,8 @@ body.white-mode .logo{background-image:url("../images/opt/logo-official-horiz-bl
 @media (max-width:480px){body.white-mode .logo{padding:0;background-color:transparent}}
 /* موبايلات أضيق من ٣٦٠ (زي ٣٢٠): ٤٦ مش بيسع جنب القائمة والسلة، فننزّل لحجم آمن */
 @media (max-width:359px){:root{--fk-logo-h:31px}}
+
+/* ===== رجة رقم السلة مع كل إضافة (بتتنادى من UI.updateCartBadge) ===== */
+@keyframes fkBadgePop{0%{transform:scale(1)}25%{transform:scale(1.45)}45%{transform:scale(.9)}65%{transform:scale(1.12)}85%{transform:scale(.97)}100%{transform:scale(1)}}
+.cart-badge.fk-pop{animation:fkBadgePop .55s cubic-bezier(.3,.8,.3,1)}
+@media (prefers-reduced-motion:reduce){.cart-badge.fk-pop{animation:none}}
