@@ -81,6 +81,19 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 .rvcontact a{color:#d49b27}
 .rvreply{background:#0b1220;border:1px solid #334155;border-radius:8px;padding:8px;margin-top:8px;font-size:.9rem}
 .rvacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* ===== تاب الطلبات ===== */
+.ordcard{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:12px;margin-bottom:10px}
+.ordtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ordno{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;color:#d49b27;font-weight:800;letter-spacing:.04em;font-size:1rem}
+.ordno.none{color:#64748b;font-family:inherit;font-size:.85rem;font-weight:600;letter-spacing:0}
+.orddate{color:#64748b;font-size:.8rem;direction:rtl}
+.ordwho{font-size:.95rem;margin-top:6px}
+.ordwho a{color:#d49b27;text-decoration:none;direction:ltr;display:inline-block}
+.orditems{white-space:pre-line;font-size:.82rem;color:#94a3b8;border-top:1px solid #1f2937;margin-top:8px;padding-top:8px;line-height:1.75}
+.ordfoot{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.82rem;color:#94a3b8}
+.ordfoot b{color:#d49b27}
+#ordSearch{max-width:260px}
 </style>
 </head>
 <body>
@@ -102,6 +115,7 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   <div class="tabs" id="mainTabs">
     <button class="tab is-on" data-tab="products">المنتجات</button>
     <button class="tab" data-tab="reviews">الآراء <span class="pill" id="revPill" hidden>٠</span></button>
+    <button class="tab" data-tab="orders">الطلبات <span class="pill" id="ordPill" hidden>٠</span></button>
   </div>
   <div id="tabProducts">
   <div class="wrap">
@@ -138,6 +152,19 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
       </div>
       <div id="revList"></div>
       <div class="empty" id="revEmpty" hidden>مفيش آراء في القسم ده.</div>
+    </div>
+  </div>
+
+  <div id="tabOrders" style="display:none">
+    <div class="wrap">
+      <div class="bar">
+        <button class="btn sm" id="ordReload">تحديث</button>
+        <input type="text" id="ordSearch" placeholder="دور برقم الطلب أو اسم العميل" autocomplete="off">
+        <span class="grow"></span>
+        <span class="hint">الطلبات اللي وصلت من الموقع، الأحدث فوق. القايمة دي للإدارة بس.</span>
+      </div>
+      <div id="ordList"><div class="empty">لسه ما اتحملتش. دوس تحديث.</div></div>
+      <div class="empty" id="ordEmpty" hidden>مفيش طلبات مطابقة.</div>
     </div>
   </div>
 </div>
@@ -474,10 +501,12 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   document.getElementById('mainTabs').addEventListener('click', function (e) {
     var b = e.target.closest('.tab'); if (!b) return;
     [].slice.call(document.querySelectorAll('#mainTabs .tab')).forEach(function (t) { t.classList.toggle('is-on', t === b); });
-    var rev = b.dataset.tab === 'reviews';
-    document.getElementById('tabProducts').style.display = rev ? 'none' : '';
-    document.getElementById('tabReviews').style.display = rev ? '' : 'none';
-    if (rev) loadReviews();
+    var which = b.dataset.tab;
+    document.getElementById('tabProducts').style.display = which === 'products' ? '' : 'none';
+    document.getElementById('tabReviews').style.display = which === 'reviews' ? '' : 'none';
+    document.getElementById('tabOrders').style.display = which === 'orders' ? '' : 'none';
+    if (which === 'reviews') loadReviews();
+    if (which === 'orders' && window.fkLoadOrders) window.fkLoadOrders();
   });
   document.getElementById('revReload').addEventListener('click', loadReviews);
   document.getElementById('revTabs').addEventListener('click', function (e) {
@@ -584,6 +613,71 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   }
 
   if (window.fkToken_ && window.fkToken_()) loadReviews();
+})();
+</script>
+
+<script>
+// ===== تاب الطلبات: بيقرا من نفس شيت الطلبات، وبعد الدخول بس =====
+(function () {
+  var orders = [], q = '';
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function waLink(contact) {
+    var d = String(contact || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+') === 0) d = d.slice(1);
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.indexOf('0') === 0) d = '2' + d;
+    return d.length < 9 ? '' : 'https://wa.me/' + d;
+  }
+  function api(a, d) { return window.fkApi_(a, d); }
+
+  function card(o) {
+    var wa = waLink(o.phone);
+    var num = o.no
+      ? '<span class="ordno">' + esc(o.no) + '</span>'
+      : '<span class="ordno none">من غير رقم (طلب قديم)</span>';
+    var phone = o.phone
+      ? (wa ? '<a href="' + wa + '" target="_blank" rel="noopener">' + esc(o.phone) + '</a>' : esc(o.phone))
+      : 'من غير تليفون';
+    var foot = '<div class="ordfoot"><span>' + (o.count ? ar(o.count) + ' قطعة' : '') + '</span>' +
+      (o.total ? '<span>الإجمالي <b>' + esc(o.total) + '</b></span>' : '') + '</div>';
+    return '<div class="ordcard">' +
+      '<div class="ordtop">' + num + '<span class="orddate">' + esc(o.date) + '</span></div>' +
+      '<div class="ordwho"><b>' + esc(o.customer || 'من غير اسم') + '</b> — ' + phone + '</div>' +
+      (o.items ? '<div class="orditems">' + esc(o.items) + '</div>' : '') + foot +
+      '</div>';
+  }
+
+  function render() {
+    var needle = q.trim().toLowerCase();
+    var list = orders.filter(function (o) {
+      if (!needle) return true;
+      return String(o.no || '').toLowerCase().indexOf(needle) >= 0 ||
+             String(o.customer || '').toLowerCase().indexOf(needle) >= 0 ||
+             String(o.phone || '').toLowerCase().indexOf(needle) >= 0;
+    });
+    document.getElementById('ordList').innerHTML = list.map(card).join('');
+    document.getElementById('ordEmpty').hidden = list.length > 0;
+  }
+
+  function load() {
+    document.getElementById('ordList').innerHTML = '<div class="empty">جاري تحميل الطلبات...</div>';
+    document.getElementById('ordEmpty').hidden = true;
+    api('admin_orders', {}).then(function (res) {
+      if (!res || !res.ok) {
+        document.getElementById('ordList').innerHTML = '<div class="empty">' + esc((res && res.message) || 'تعذر تحميل الطلبات') + '</div>';
+        return;
+      }
+      orders = res.orders || [];
+      var pill = document.getElementById('ordPill');
+      pill.hidden = orders.length === 0; pill.textContent = ar(orders.length);
+      render();
+    });
+  }
+  window.fkLoadOrders = load;
+
+  document.getElementById('ordReload').addEventListener('click', load);
+  document.getElementById('ordSearch').addEventListener('input', function (e) { q = e.target.value || ''; render(); });
 })();
 </script>
 

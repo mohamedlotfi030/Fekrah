@@ -173,6 +173,39 @@
         body.white-mode .popup-content { background: #fff !important; color: #0f172a !important; }
         body.white-mode .popup-content input { background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 
+        /* ===== شاشة تأكيد الطلب (جديدة) ===== */
+        #resultSection { display:none; text-align:center; }
+        .fk-res-icon { width:78px; height:78px; margin:0 auto 18px; color: var(--gold-main, #d49b27); }
+        .fk-res-icon svg { display:block; width:100%; height:100%; overflow:visible; }
+        #resultSection.is-fail .fk-res-icon { color:#e5484d; }
+        #resultSection.is-unknown .fk-res-icon { color:#d49b27; }
+        #resultSection .fk-ring, #resultSection .fk-tick, #resultSection .fk-cross, #resultSection .fk-bang { stroke-dasharray:1; stroke-dashoffset:1; }
+        #resultSection .fk-cross, #resultSection .fk-bang { display:none; }
+        #resultSection.is-fail .fk-cross, #resultSection.is-unknown .fk-bang { display:block; }
+        #resultSection.is-fail .fk-tick, #resultSection.is-unknown .fk-tick { display:none; }
+        #resultSection.show .fk-ring { animation: fkDraw .5s ease-out forwards; }
+        #resultSection.show .fk-tick,
+        #resultSection.show .fk-cross,
+        #resultSection.show .fk-bang { animation: fkDraw .3s .42s ease-out forwards; }
+        @keyframes fkDraw { to { stroke-dashoffset:0; } }
+        .fk-res-title { color: var(--gold-main,#d49b27); font-size:1.3rem; margin:0 0 10px; }
+        #resultSection.is-fail .fk-res-title { color:#e5484d; }
+        .fk-res-text { color: var(--text-muted,#94a3b8); font-size:.95rem; line-height:1.85; margin:0 0 18px; }
+        .fk-ordbox { border:1px solid var(--gold-main,#d49b27); border-radius:10px; padding:12px; margin:0 0 18px; background: rgba(212,155,39,.08); cursor:pointer; -webkit-tap-highlight-color:transparent; transition: transform .12s ease; }
+        .fk-ordbox:active { transform: scale(.985); }
+        .fk-ordlabel { display:block; color: var(--text-muted,#94a3b8); font-size:.78rem; margin-bottom:6px; }
+        .fk-ordno { display:block; color: var(--gold-main,#d49b27); font-size:1.25rem; font-weight:800; letter-spacing:.06em; direction:ltr; font-family: ui-monospace, Menlo, Consolas, monospace; }
+        .fk-ressummary { text-align:right; border-top:1px solid var(--border-color,#1e2d42); padding-top:12px; margin-bottom:18px; font-size:.9rem; color:var(--text-primary,#e2e8f0); }
+        .fk-ressummary div { display:flex; justify-content:space-between; gap:10px; padding:5px 0; }
+        .fk-ressummary small { color: var(--gold-main,#d49b27); }
+        .fk-btn-wa { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:15px; border-radius:8px; background:#25d366; color:#fff !important; text-decoration:none; font-size:1.05rem; margin-bottom:10px; }
+        .fk-btn-ghost { display:block; width:100%; padding:13px; border-radius:8px; border:1px solid var(--border-color,#1e2d42); color: var(--text-primary,#e2e8f0); text-decoration:none; background:transparent; cursor:pointer; font-size:.95rem; font-family:inherit; }
+        @media (prefers-reduced-motion: reduce) {
+            #resultSection.show .fk-ring, #resultSection.show .fk-tick,
+            #resultSection.show .fk-cross, #resultSection.show .fk-bang { animation:none; stroke-dashoffset:0; }
+            .fk-ordbox, .fk-ordbox:active { transition:none; transform:none; }
+        }
+
     </style>
 <style id="fekrah-watermark">
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
@@ -236,6 +269,29 @@ body.white-mode::before{opacity:.07}
         <div id="loading" class="loading-overlay">
             <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 10px;"></i>
             <p>جاري إرسال طلبك إلى فكرة...</p>
+        </div>
+
+        <div id="resultSection" aria-live="polite">
+            <div class="fk-res-icon">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="fk-ring" cx="32" cy="32" r="28" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path class="fk-tick" d="M18.5 33 L27.5 42.5 L45.5 22.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="fk-cross" d="M23 23 L41 41" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <path class="fk-cross" d="M41 23 L23 41" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <path class="fk-bang" d="M32 19 L32 38" pathLength="1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                    <path class="fk-bang" d="M32 45 L32 46.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h2 class="fk-res-title" id="resTitle">تم استلام طلبك</h2>
+            <p class="fk-res-text" id="resText"></p>
+            <div class="fk-ordbox" id="resOrderBox">
+                <span class="fk-ordlabel">رقم الطلب</span>
+                <span class="fk-ordno" id="resOrderNo">&mdash;</span>
+            </div>
+            <div class="fk-ressummary" id="resSummary"></div>
+            <a class="fk-btn-wa" id="resWa" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> كلمنا على واتساب</a>
+            <button type="button" class="fk-btn-ghost" id="resRetry" style="display:none">حاول تاني</button>
+            <a href="index.html" class="back-link">العودة للصفحة الرئيسية (المتجر)</a>
         </div>
     </div>
 
@@ -306,6 +362,134 @@ body.white-mode::before{opacity:.07}
             }
         }
 
+        // ===== شاشة تأكيد الطلب =====
+        var FK_WA = '201041349663';
+
+        function fkEsc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+            });
+        }
+
+        function fkCartItems() {
+            try { return JSON.parse(localStorage.getItem('fekra_cart')) || []; } catch (e) { return []; }
+        }
+
+        function fkSummaryHtml(items) {
+            if (!items || !items.length) return '';
+            var rows = items.map(function (it) {
+                var size = it.size ? ' <span style="color:var(--text-muted,#94a3b8);font-size:.82rem">' + fkEsc(it.size) + '</span>' : '';
+                return '<div><span>' + fkEsc(it.name) + ' <small>× ' + (Number(it.qty) || 1) + '</small>' + size + '</span></div>';
+            }).join('');
+            var total = 0, unpriced = 0;
+            items.forEach(function (it) {
+                var p = Number(it.price) || 0;
+                if (p > 0) total += p * (Number(it.qty) || 1); else unpriced++;
+            });
+            var money = (typeof Cart !== 'undefined' && Cart.money) ? Cart.money(total) : String(total);
+            var sum = (total > 0) ? '<div style="font-weight:800"><span>الإجمالي</span><span>' + money + '</span></div>' : '';
+            var note = unpriced ? '<div style="color:var(--text-muted,#94a3b8);font-size:.8rem"><span>' + unpriced + ' منتج سعره عند الطلب</span><span></span></div>' : '';
+            return rows + sum + note;
+        }
+
+        function fkWaHref(orderNo, items) {
+            var msg = 'مرحباً فكرة، بخصوص طلب الموقع' + (orderNo ? (' رقم ' + orderNo) : '') + '.';
+            if (items && items.length) {
+                msg += '\n' + items.map(function (it, i) {
+                    return (i + 1) + '. ' + it.name + ' × ' + (Number(it.qty) || 1);
+                }).join('\n');
+            }
+            return 'https://api.whatsapp.com/send?phone=' + FK_WA + '&text=' + encodeURIComponent(msg);
+        }
+
+        function fkShowResult(state, data) {
+            data = data || {};
+            var box = document.getElementById('resultSection');
+            var items = fkCartItems();
+            var title = document.getElementById('resTitle');
+            var text = document.getElementById('resText');
+            var ordBox = document.getElementById('resOrderBox');
+            var retry = document.getElementById('resRetry');
+            var summary = document.getElementById('resSummary');
+
+            box.className = '';
+            var topSum = document.getElementById('orderSummary');
+            if (topSum) topSum.style.display = 'none';
+            var pageH2 = document.querySelector('.checkout-container > h2');
+            if (pageH2) pageH2.style.display = 'none';
+            ordBox.style.display = 'none';
+            retry.style.display = 'none';
+            summary.style.display = 'none';
+
+            if (state === 'ok') {
+                title.textContent = 'تم استلام طلبك';
+                text.textContent = 'طلبك اتسجل في نظام فكرة برقم الطلب اللي تحت. احتفظ بالرقم، ولو عندك أي استفسار ابعتهولنا على واتساب.';
+                document.getElementById('resOrderNo').textContent = data.order;
+                ordBox.style.display = 'block';
+                summary.innerHTML = fkSummaryHtml(data.items || items);
+                summary.style.display = 'block';
+            } else if (state === 'fail') {
+                box.className = 'is-fail';
+                title.textContent = 'الطلب ما اتسجلش';
+                text.textContent = 'حصلت مشكلة والطلب ما وصلش لنظامنا. السلة زي ما هي — تقدر تحاول تاني، أو تكلمنا على واتساب.';
+                retry.style.display = 'block';
+            } else {
+                box.className = 'is-unknown';
+                title.textContent = 'مش متأكدين إن الطلب اتسجل';
+                text.textContent = 'الطلب اتبعت بس ما وصلناش تأكيد من النظام. متعملش الطلب تاني — كلمنا على واتساب وابعتلنا اسمك ورقمك.';
+            }
+
+            document.getElementById('resWa').href = fkWaHref(data.order || '', items);
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('loading').style.display = 'none';
+            box.style.display = 'block';
+            box.classList.add('show');
+            var cont = document.querySelector('.checkout-container');
+            if (cont) cont.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+
+        // نسخ رقم الطلب بلمسة واحدة (العميل يحتفظ بالرقم)
+        (function () {
+            var box = document.getElementById('resOrderBox');
+            var label = box.querySelector('.fk-ordlabel');
+            var t = null;
+            function flash(txt) {
+                if (!label) return;
+                label.textContent = txt;
+                clearTimeout(t);
+                t = setTimeout(function () { label.textContent = 'رقم الطلب'; }, 1800);
+            }
+            function copy() {
+                var num = document.getElementById('resOrderNo').textContent.trim();
+                if (!num || num === '—') return;
+                function fallback() {
+                    var r = document.createRange(); r.selectNodeContents(document.getElementById('resOrderNo'));
+                    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+                    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+                    s.removeAllRanges();
+                    flash(ok ? 'اتنسخ ✓' : 'اضغط مطوّل وانسخ');
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(num).then(function () { flash('اتنسخ ✓'); }, fallback);
+                } else { fallback(); }
+            }
+            box.setAttribute('role', 'button');
+            box.setAttribute('tabindex', '0');
+            box.addEventListener('click', copy);
+            box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } });
+        })();
+
+        document.getElementById('resRetry').addEventListener('click', function () {
+            var box = document.getElementById('resultSection');
+            box.style.display = 'none';
+            box.className = '';
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('loading').style.display = 'none';
+            var pageH2 = document.querySelector('.checkout-container > h2');
+            if (pageH2) pageH2.style.display = 'block';
+            if (typeof renderSummary === 'function') renderSummary();
+        });
+
         async function confirmPhone() {
             const extraPhone = document.getElementById('extraPhone').value;
             const name = document.getElementById('custName').value;
@@ -321,15 +505,15 @@ body.white-mode::before{opacity:.07}
             document.getElementById('formSection').style.display = 'none';
             document.getElementById('loading').style.display = 'block';
 
-            const success = await API.submitToSheet(name, phone + " | رقم إضافي: " + extraPhone, email);
-            if(success) {
-                alert("تم استلام طلبك بنجاح! سنتواصل معك قريباً.");
+            const res = await API.submitOrder(name, phone + " | رقم إضافي: " + extraPhone, email);
+
+            if (res && res.status === 'ok') {
+                fkShowResult('ok', { order: res.order });
                 localStorage.removeItem('fekra_cart');
-                window.location.href = 'index.html';
+            } else if (res && res.status === 'unknown') {
+                fkShowResult('unknown');
             } else {
-                alert("عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.");
-                document.getElementById('formSection').style.display = 'block';
-                document.getElementById('loading').style.display = 'none';
+                fkShowResult('fail');
             }
         }
     </script>

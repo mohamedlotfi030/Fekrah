@@ -458,6 +458,18 @@ body.white-mode::before{opacity:.07}
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
 <link rel="stylesheet" href="/assets/styles/fk-nav.css">
+<style id="fk-odo">
+/* عدّاد الأرقام في "فكرة في أرقام": كل رقم بيلف لمكانه بدل ما الرقم يظهر مرة واحدة.
+   الشكل النهائي هو نفس النص الأصلي بالحرف، والعدّاد بيتشال بعد ما يخلص. */
+.counter-num.fk-odo-on{position:relative}
+.fk-odo-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:ltr;pointer-events:none;font-variant-numeric:tabular-nums}
+.fk-odo-col{display:block;overflow:hidden;height:1.2em;line-height:1.2em;flex:0 0 auto}
+.fk-odo-col.fk-odo-tail{overflow:visible}
+.fk-odo-strip{display:block;transform:translateY(0);transition:transform .3s steps(1,end);transition-delay:calc(var(--fk-i,0) * 60ms)}
+.fk-odo-strip b{display:block;height:1.2em;line-height:1.2em;font-weight:inherit}
+.fk-odo-go .fk-odo-strip{transform:translateY(calc(var(--fk-d,0) * -1.2em))}
+@media (prefers-reduced-motion: reduce){.fk-odo-ov{display:none}}
+</style>
 </head>
 <body>
 
@@ -725,5 +737,77 @@ body.white-mode::before{opacity:.07}
     </script>
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
+<script>
+/* عدّاد الأرقام: أول ما قسم "فكرة في أرقام" يبان في الشاشة، كل رقم بيلف لمكانه مرة واحدة.
+   لو الجهاز فيه تقليل الحركة، الأرقام بتفضل زي ما هي بالظبط من غير أي تغيير. */
+(function () {
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  if (!('IntersectionObserver' in window)) return;
+  var nums = document.querySelectorAll('.counter-num');
+  if (!nums.length) return;
+
+  function roll(el) {
+    var txt = (el.textContent || '').trim();
+    var m = /^(\d+)(\D*)$/.exec(txt);
+    if (!m) return;
+    var digits = m[1], tail = m[2], ov, col, strip, b, i, k, d;
+
+    ov = document.createElement('span');
+    ov.className = 'fk-odo-ov';
+    ov.setAttribute('aria-hidden', 'true');
+
+    /* علامة الزايدة بتتقري في العربي على شمال الرقم، فبنحطها الأول والصف كله LTR */
+    if (tail) {
+      col = document.createElement('span');
+      col.className = 'fk-odo-col fk-odo-tail';
+      col.textContent = tail;
+      ov.appendChild(col);
+    }
+    for (i = 0; i < digits.length; i++) {
+      d = Number(digits.charAt(i));
+      col = document.createElement('span');
+      col.className = 'fk-odo-col';
+      col.style.setProperty('--fk-d', String(d));
+      col.style.setProperty('--fk-i', String(digits.length - 1 - i));
+      strip = document.createElement('span');
+      strip.className = 'fk-odo-strip';
+      if (d > 0) {
+        strip.style.transitionDuration = Math.max(140, d * 100) + 'ms';
+        strip.style.transitionTimingFunction = 'steps(' + d + ', end)';
+      }
+      for (k = 0; k <= d; k++) {
+        b = document.createElement('b');
+        b.textContent = String(k);
+        strip.appendChild(b);
+      }
+      col.appendChild(strip);
+      ov.appendChild(col);
+    }
+
+    ov.style.color = getComputedStyle(el).color; /* الأرقام المتدحرجة تاخد نفس لون الرقم الأصلي */
+    el.classList.add('fk-odo-on');
+    el.style.color = 'transparent';
+    el.appendChild(ov);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { ov.classList.add('fk-odo-go'); });
+    });
+    setTimeout(function () {
+      el.style.color = '';
+      el.classList.remove('fk-odo-on');
+      if (ov.parentNode) ov.parentNode.removeChild(ov);
+    }, 1600);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (!entries[i].isIntersecting) continue;
+      io.unobserve(entries[i].target);
+      roll(entries[i].target);
+    }
+  }, { threshold: 0.4 });
+
+  for (var j = 0; j < nums.length; j++) io.observe(nums[j]);
+})();
+</script>
 </body>
 </html>

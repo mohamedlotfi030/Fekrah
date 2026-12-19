@@ -284,6 +284,33 @@ body.white-mode::before{opacity:.07}
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="فكرة">
 <link rel="stylesheet" href="/assets/styles/fk-nav.css">
+    <style id="fk-motion">
+    /* سكلتون كروت المنتجات + فيد دخول الكروت + شريط تقدم زرار اطلب الآن */
+    .fk-sk{pointer-events:none;padding:20px 20px 29px}
+    .fk-sk-img{height:220px;margin:0 0 15px;border-radius:8px}
+    .fk-sk-line{height:28px;width:60%;margin:0 auto 46px;border-radius:6px}
+    .fk-sk-line.fk-sk-short{height:27px;width:38%;margin:0 auto 26px}
+    .fk-sk-btn{height:46px;width:120px;margin:15px auto;border-radius:8px}
+    .fk-sk-img,.fk-sk-line,.fk-sk-btn{background:linear-gradient(90deg,rgba(148,163,184,.16) 25%,rgba(148,163,184,.32) 37%,rgba(148,163,184,.16) 63%);background-size:400% 100%;animation:fkSkShimmer 1.4s ease-in-out infinite}
+    body.white-mode .fk-sk-img,body.white-mode .fk-sk-line,body.white-mode .fk-sk-btn{background-image:linear-gradient(90deg,rgba(15,23,42,.07) 25%,rgba(15,23,42,.15) 37%,rgba(15,23,42,.07) 63%)}
+    @keyframes fkSkShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+    #productsGrid.fk-grid-in>.card{animation:fkCardIn .34s ease backwards}
+    #productsGrid.fk-grid-in>.card:nth-child(2){animation-delay:.05s}
+    #productsGrid.fk-grid-in>.card:nth-child(3){animation-delay:.1s}
+    #productsGrid.fk-grid-in>.card:nth-child(n+4){animation-delay:.15s}
+    @keyframes fkCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .fk-go{position:relative;overflow:hidden}
+    .fk-go::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.34);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+    html[dir="rtl"] .fk-go::after{transform-origin:100% 50%}
+    .fk-go.fk-going::after{transform:scaleX(1);animation:fkGo .5s linear forwards}
+    @keyframes fkGo{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    /* تقليل الحركة: مفيش أي حركة */
+    @media (prefers-reduced-motion: reduce){
+      .fk-sk-img,.fk-sk-line,.fk-sk-btn{animation:none}
+      #productsGrid.fk-grid-in>.card{animation:none!important}
+      .fk-go::after{display:none}
+    }
+    </style>
     <style id="fk-seo-blocks">
         .fkb { padding: 55px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
         .fkb:nth-of-type(even) { background-color: var(--bg-card); }
@@ -840,6 +867,10 @@ body.white-mode::before{opacity:.07}
             <a href="signage-cladding.html" class="btn-main">تصفح المواصفات</a>
         </div>
     </main>
+    <script>
+    /* سكلتون: بيحل مكان كروت المنتجات وهي بتحمّل من الشيت، وبعدها الكروت الحقيقية بتدخل بفيد */
+    (function(){var g=document.getElementById('productsGrid');if(!g)return;var s='',i;for(i=0;i<8;i++)s+='<div class="card fk-sk" aria-hidden="true"><div class="fk-sk-img"></div><div class="fk-sk-line"></div><div class="fk-sk-line fk-sk-short"></div><div class="fk-sk-btn"></div></div>';g.innerHTML=s;})();
+    </script>
 
     <!-- قسم شركاء النجاح -->
     <section id="clients" style="padding:60px 5%; background-color: var(--bg-card); color: var(--text-primary); border-top: 1px solid var(--border-color); direction: ltr;">
@@ -977,13 +1008,22 @@ body.white-mode::before{opacity:.07}
                             </div>
                             <h3 style="color: var(--gold-main); margin-bottom: 15px;">${p.name}</h3>
                             <div class="fk-price">${(Number(p.price) > 0 && window.Store && Store.money) ? Store.money(p.price) : '&nbsp;'}</div>
-                            <a href="product-details.html?type=${encodeURIComponent(key)}" class="btn-main">اطلب الآن</a>
+                            <a href="product-details.html?type=${encodeURIComponent(key)}" class="btn-main fk-go">اطلب الآن</a>
                         </div>`;
                 });
+                grid.classList.add('fk-grid-in');
+                setTimeout(function () { grid.classList.remove('fk-grid-in'); }, 1200);
                 if (window.I18N) I18N.refresh();
             }
-            renderGrid();
-            document.addEventListener('fekrah:products', renderGrid);
+            // السكلتون بيفضل لحد ما الشيت يرد (بحد أقصى 1.5 ثانية) وبعدها الكروت بتدخل بفيد
+            (function () {
+                var shown = false;
+                function show() { if (shown) return; shown = true; renderGrid(); }
+                setTimeout(show, 1500);
+                if (window.Store && Store.ready && Store.ready.then) Store.ready.then(show, show);
+                else show();
+            })();
+            document.addEventListener('fekrah:products', function () { renderGrid(); });
 
             // شريط شركاء النجاح: لوجوهات حقيقية داخل كارت أبيض (واضحة على الثيم الغامق والفاتح)
             const track = document.getElementById('clientsTrack');
