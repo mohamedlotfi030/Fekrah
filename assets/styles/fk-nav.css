@@ -134,3 +134,52 @@ body.white-mode .nav-dd-menu .dd-head{color:#64748b;border-bottom-color:#e2e8f0}
   .nav-dd-menu .dd-head{padding:12px 8% 4px;border:0;color:#d49b27;font-size:.78rem}
   body.white-mode .nav-dd-menu .dd-head{color:#a67512}
 }
+
+/* ===== حركتين صغيرين في الهيدر (ديسمبر 2026) ===== */
+/* 1) زرار الوضع الفاتح/الداكن: الأيقونة والزرار يتفلطحوا لحظة الضغط وبعدين يرجعوا بسرعة */
+.fk-seg button i{display:inline-block}
+.fk-seg.fk-theme button,.fk-seg.fk-theme button i{transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.fk-seg.fk-theme button:active{transform:scale(.94,.9)}
+.fk-seg.fk-theme button:active i{transform:scale(1.16,.8)}
+
+/* 2) العربي/EN: المؤشر الذهبي بيتزحلق بين التابين بدل ما يقفز من واحد للتاني */
+.fk-seg.fk-lang{position:relative;direction:rtl} /* ترتيب التابين ثابت مهما اتغير اتجاه الصفحة */
+.fk-seg.fk-lang button{position:relative;z-index:1;background:transparent}
+.fk-seg.fk-lang button.on{background:transparent}
+body.white-mode .fk-seg.fk-lang button.on{background:transparent}
+.fk-seg-ind{position:absolute;top:0;bottom:0;left:0;z-index:0;width:0;background:#d49b27;pointer-events:none;transition:transform .3s cubic-bezier(.22,.9,.3,1),width .3s cubic-bezier(.22,.9,.3,1)}
+body.white-mode .fk-seg-ind{background:#a67512}
+
+/* لو الجهاز مفعّل عليه تقليل الحركة: كل حاجة زي ما هي من غير أي حركة */
+@media (prefers-reduced-motion: reduce){
+  .fk-seg.fk-theme button,.fk-seg.fk-theme button i,.fk-seg-ind{transition:none!important}
+  .fk-seg.fk-theme button:active,.fk-seg.fk-theme button:active i{transform:none!important}
+}
+
+/* ===== لوجو الهيدر: النسخة الرسمية من الفيكتور، أبيض في الوضع الغامق وأسود في الفاتح =====
+   الصورة الأصلية بتفضل في الـHTML بشفافية عشان نص alt والمساحة بتاعتها، والشكل الحقيقي
+   بيجي من خلفية .logo نفسها. الشفافية دي هي اللي بتخلي mix-blend-mode على الصورة مش مؤثر. */
+:root{--fk-logo-h:136px}
+.logo{
+  background-image:url("../images/opt/logo-official-horiz-white.webp");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-origin:content-box;
+  background-clip:content-box;
+}
+.logo img{
+  display:block;
+  opacity:0;
+  height:var(--fk-logo-h)!important;
+  width:calc(var(--fk-logo-h) * 2.45218)!important;
+}
+body.white-mode .logo{background-image:url("../images/opt/logo-official-horiz-black.webp")}
+@media (max-width:480px){:root{--fk-logo-h:46px}}
+
+/* على الموبايل: شيل حشو اللوحة البيضا اللي حوالين اللوجو في الوضع الفاتح.
+   لون اللوحة هو نفس لون الهيدر بالظبط، فشيلها مش بيغيّر أي شكل، بس بيفرج ٢٤ بكسل
+   من عرض السطر كانت بتخلي اللوجو ينزل سطر تاني على ٣٦٠ في الوضع الفاتح. */
+@media (max-width:480px){body.white-mode .logo{padding:0;background-color:transparent}}
+/* موبايلات أضيق من ٣٦٠ (زي ٣٢٠): ٤٦ مش بيسع جنب القائمة والسلة، فننزّل لحجم آمن */
+@media (max-width:359px){:root{--fk-logo-h:31px}}
