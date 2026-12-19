@@ -51,10 +51,18 @@ const UI = {
 
     updateCartBadge() {
         const badge = document.getElementById("cartBadge");
-        if (badge) {
-            badge.innerText = Cart.items.length;
-            badge.style.display = Cart.items.length > 0 ? "flex" : "none";
+        if (!badge) return;
+        const n = Cart.items.length;
+        // الرجة بتحصل بس لما الرقم يزيد، مش مع تحميل الصفحة ولا مع الحذف
+        const grew = this._fkBadgeCount !== undefined && n > this._fkBadgeCount;
+        badge.innerText = n;
+        badge.style.display = n > 0 ? "flex" : "none";
+        if (grew) {
+            badge.classList.remove("fk-pop");
+            void badge.offsetWidth;
+            badge.classList.add("fk-pop");
         }
+        this._fkBadgeCount = n;
     },
 
     startProductSlideshow(productId) {
