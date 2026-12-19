@@ -159,7 +159,7 @@ body.white-mode .fk-seg-ind{background:#a67512}
 /* ===== لوجو الهيدر: النسخة الرسمية من الفيكتور، أبيض في الوضع الغامق وأسود في الفاتح =====
    الصورة الأصلية بتفضل في الـHTML بشفافية عشان نص alt والمساحة بتاعتها، والشكل الحقيقي
    بيجي من خلفية .logo نفسها. الشفافية دي هي اللي بتخلي mix-blend-mode على الصورة مش مؤثر. */
-:root{--fk-logo-h:136px}
+:root{--fk-logo-h:112px}
 .logo{
   background-image:url("../images/opt/logo-official-horiz-white.webp");
   background-repeat:no-repeat;
