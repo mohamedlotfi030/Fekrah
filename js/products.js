@@ -6,10 +6,10 @@ const Products = {
         name: "تيشيرت قطن فاخر",
         name_en: "Premium Cotton T-Shirt",
         images: [
-            "assets/images/tshirt-main.png", "assets/images/tshirt-1.png", "assets/images/tshirt-2.png",
-            "assets/images/tshirt-3.png", "assets/images/tshirt-4.png", "assets/images/tshirt-5.png",
-            "assets/images/tshirt-6.png", "assets/images/tshirt-7.png", "assets/images/tshirt-8.png",
-            "assets/images/tshirt-9.png", "assets/images/tshirt-10.png"
+            "assets/images/tshirt-main.webp", "assets/images/tshirt-1.webp", "assets/images/tshirt-2.webp",
+            "assets/images/tshirt-3.webp", "assets/images/tshirt-4.webp", "assets/images/tshirt-5.webp",
+            "assets/images/tshirt-6.webp", "assets/images/tshirt-7.webp", "assets/images/tshirt-8.webp",
+            "assets/images/tshirt-9.webp", "assets/images/tshirt-10.webp"
         ],
         options: {
             sizes: ["S", "M", "L", "XL", "XXL", "3XL"],
@@ -23,7 +23,7 @@ const Products = {
         name: "رول أب ستاند",
         name_en: "Roll-up Stand",
         images: [
-            "assets/images/rollup-1.png", "assets/images/rollup-2.jpg", 
+            "assets/images/rollup-1.webp", "assets/images/rollup-2.jpg", 
             "assets/images/rollup-3.jpg", "assets/images/rollup-4.jpg"
         ],
         options: {
@@ -45,7 +45,7 @@ const Products = {
         id: "bcard",
         name: "كروت شخصية",
         name_en: "Business Cards",
-        images: ["assets/images/business-card-1.png", "assets/images/business-card-3.png"],
+        images: ["assets/images/business-card-1.webp", "assets/images/business-card-3.webp"],
         options: { sizes: ["9×5 سم"], types: ["سلوفان مط", "سلوفان لامع", "يو في بارز"],
                    sizes_en: ["9×5 cm"], types_en: ["Matte Cellophane", "Glossy Cellophane", "Raised Spot UV"] }
     },
@@ -61,7 +61,7 @@ const Products = {
         id: "bloknote",
         name: "بلوك نوت (مفكرة)",
         name_en: "Notepad",
-        images: ["assets/images/bloknote.jpg", "assets/images/bloknote-2.jpg", "assets/images/bloknote-3.jpg"],
+        images: ["assets/images/bloknote.jpg", "assets/images/bloknote-2.jpg", "assets/images/bloknote-3.webp"],
         options: { sizes: ["A5", "A6"], types: ["سلك حلزوني", "لصق حراري"],
                    sizes_en: ["A5", "A6"], types_en: ["Spiral Wire", "Thermal Glue"] }
     },
@@ -69,7 +69,7 @@ const Products = {
         id: "popupcounter",
         name: "بوب أب كاونتر",
         name_en: "Pop-up Counter",
-        images: ["assets/images/pop-up-counter.png", "assets/images/pop-up-counter-2.png", "assets/images/pop-up-counter-3.jpg", "assets/images/pop-up-counter-4.jpg"],
+        images: ["assets/images/pop-up-counter.webp", "assets/images/pop-up-counter-2.webp", "assets/images/pop-up-counter-3.jpg", "assets/images/pop-up-counter-4.jpg"],
         options: { sizes: ["قياسي"], types: ["بي في سي مع طباعة", "بي في سي بدون طباعة"],
                    sizes_en: ["Standard"], types_en: ["PVC with Printing", "PVC without Printing"] }
     }
