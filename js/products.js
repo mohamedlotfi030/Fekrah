@@ -27,9 +27,9 @@ const Products = {
             "assets/images/rollup-3.jpg", "assets/images/rollup-4.jpg"
         ],
         options: {
-            sizes: ["60×160 سم", "80×200 سم", "100×200 سم", "120×200 سم", "150×200 سم"],
+            sizes: ["80×200 سم", "100×200 سم", "120×200 سم", "150×200 سم"],
             types: ["مستورد ثقيل", "محلي اقتصادي", "فاخر مجهز"],
-            sizes_en: ["60×160 cm", "80×200 cm", "100×200 cm", "120×200 cm", "150×200 cm"],
+            sizes_en: ["80×200 cm", "100×200 cm", "120×200 cm", "150×200 cm"],
             types_en: ["Heavy Imported", "Economical Local", "Premium Equipped"]
         }
     },
