@@ -37,7 +37,7 @@ const Products = {
         id: "xbanner",
         name: "إكس بانر ستاند",
         name_en: "X-Banner Stand",
-        images: ["assets/images/x-banner-1.jpg", "assets/images/x-banner-2.jpg", "assets/images/x-banner-3.jpg", "assets/images/x-banner-4.jpg"],
+        images: ["assets/images/x-banner-1.jpg"],
         options: { sizes: ["60×160 سم", "80×180 سم"], types: ["هيكل كربون", "هيكل حديد"],
                    sizes_en: ["60×160 cm", "80×180 cm"], types_en: ["Carbon Frame", "Iron Frame"] }
     },
@@ -53,7 +53,7 @@ const Products = {
         id: "mug",
         name: "المج الحراري",
         name_en: "Thermal Mug",
-        images: ["assets/images/mug-main.jpg", "assets/images/mug-1.jpg", "assets/images/mug-2.jpg"],
+        images: ["assets/images/mug-main.jpg", "assets/images/mug-1.jpg"],
         options: { sizes: ["قياسي"], types: ["سيراميك أبيض", "سحري"],
                    sizes_en: ["Standard"], types_en: ["White Ceramic", "Magic"] }
     },

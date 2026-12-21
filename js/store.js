@@ -14,9 +14,11 @@
       announcement: {
         active: !!a.active,
         title: String(a.title || '').slice(0, 120),
-        text: String(a.text || '').slice(0, 400),
+        text: String(a.text || '').slice(0, 600),
         link: String(a.link || '').slice(0, 300),
-        link_label: String(a.link_label || '').slice(0, 60)
+        link_label: String(a.link_label || '').slice(0, 60),
+        start: String(a.start || '').slice(0, 10),
+        end: String(a.end || '').slice(0, 10)
       }
     };
   }

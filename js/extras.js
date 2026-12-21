@@ -133,3 +133,14 @@
   if (document.readyState === 'complete') restore();
   else window.addEventListener('load', function () { setTimeout(restore, 50); });
 })();
+
+/* حركات الديسكتوب (زرار مغناطيسي + نص بيضيء مع السكرول + صور بتتبدل في الأعمال).
+   الملف نفسه بيتحمّل هنا مرة واحدة، وبيقفل نفسه على أجهزة اللمس أو لو المستخدم طالب تقليل الحركة. */
+(function () {
+  if (window.__fkMotion || document.getElementById('fk-motion-js')) return;
+  var s = document.createElement('script');
+  s.id = 'fk-motion-js';
+  s.src = '/js/fk-motion.js';
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();

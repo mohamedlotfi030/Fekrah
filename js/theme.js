@@ -275,12 +275,33 @@
     document.body.insertBefore(bar, document.body.firstChild);
     return bar;
   }
+  /* مدة الإعلان: تاريخ بداية ونهاية (YYYY-MM-DD) — بتتحسب في المتصفح وقت فتح الصفحة */
+  function annDay(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '').trim());
+    return m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) : 0;
+  }
+  function annToday() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  /* التواريخ بتتخزن جوه نص الإعلان نفسه (السكربت مش بيحفظ حقول زيادة)، وبتتشال قبل العرض */
+  function annSplit(text) {
+    var raw = String(text || '');
+    var m = /\[\[\s*fk-sched\s*:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})?\s*\.\.\s*([0-9]{4}-[0-9]{2}-[0-9]{2})?\s*\]\]/i.exec(raw);
+    if (!m) return { text: raw, start: '', end: '' };
+    return { text: raw.replace(m[0], '').replace(/\s+$/, ''), start: m[1] || '', end: m[2] || '' };
+  }
+  function annInWindow(a, sch) {
+    var t = annToday();
+    var f = annDay(sch.start || (a && a.start)), u = annDay(sch.end || (a && a.end));
+    if (f && t < f) return false;   // لسه ما بدأش
+    if (u && t > u) return false;   // اليوم اللي بعد آخر يوم = خلص
+    return true;
+  }
   function render() {
     var st = cached(), a = st && st.announcement;
-    var text = a && a.text ? String(a.text).trim() : '';
+    var sch = annSplit(a && a.text);
+    var text = sch.text ? String(sch.text).trim() : '';
     var b = ensure(), track = document.getElementById('fkAnnTrack');
     if (!track) return;
-    if (!a || !a.active || !text) {
+    if (!a || !a.active || !text || !annInWindow(a, sch)) {
       b.style.display = 'none';
       document.documentElement.classList.remove('fk-ann-on');
       return;
