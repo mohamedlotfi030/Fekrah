@@ -94,6 +94,12 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 .ordfoot{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.82rem;color:#94a3b8}
 .ordfoot b{color:#d49b27}
 #ordSearch{max-width:260px}
+
+/* ===== الإعلان: الحالة والمدة ===== */
+.annstatus{background:#0b1220;border:1px solid #334155;border-radius:8px;padding:8px 10px;margin:0 0 6px;font-size:.85rem;color:#cbd5e1;line-height:1.7}
+.annstatus b.on{color:#86efac}.annstatus b.off{color:#fca5a5}
+select,input[type=date]{width:100%;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:10px 12px;outline:none;color:inherit;font:inherit}
+select:focus,input[type=date]:focus{border-color:#d49b27}
 </style>
 </head>
 <body>
@@ -213,15 +219,61 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
 <div class="modal" id="annModal">
   <div class="sheet">
     <h2>الإعلان / العرض في الصفحة الرئيسية</h2>
+
+    <div class="annstatus" id="aStatus">جاري قراءة الحالة من الموقع…</div>
+
     <label class="chk"><input type="checkbox" id="aActive"> <span>شريط الإعلان ظاهر في الموقع</span></label>
+    <div class="hint">ده المفتاح الوحيد اللي بيشغّل الشريط. لو مقفول، الشريط مش بيظهر مهما كتبت نص.</div>
+
     <div><label>عنوان قصير (اختياري)</label><input type="text" id="aTitle" maxlength="120" placeholder="خصم 15%"></div>
     <div><label>نص الإعلان *</label><textarea id="aText" maxlength="400" placeholder="خصم 15% على الكروت الشخصية لحد آخر الشهر..."></textarea>
-      <div class="hint">النص بيمشي في شريط متحرك في أول الصفحة الرئيسية، والشريط بيفضل ظاهر وإنت بتنزل في الصفحة.</div>
+      <div class="hint">النص بيمشي في شريط متحرك أعلى كل صفحات الموقع، والشريط بيفضل ظاهر وإنت بتنزل في الصفحة.</div>
     </div>
     <div class="row2">
-      <div><label>لينك (اختياري)</label><input type="url" id="aLink" dir="ltr" placeholder="https://... أو business-cards.html"></div>
+      <div>
+        <label>اللينك (اختياري)</label>
+        <select id="aLinkSel">
+          <option value="https://wa.me/201041349663">واتساب — اطلب على طول</option>
+          <optgroup label="الصفحات الرئيسية">
+            <option value="index.html">الرئيسية</option>
+            <option value="index.html#contact-section">تواصل معنا</option>
+            <option value="gallery.html">أعمالنا</option>
+            <option value="about.html">من نحن / قصتنا</option>
+            <option value="reviews.html">آراء العملاء</option>
+          </optgroup>
+          <optgroup label="صفحات الخدمات">
+            <option value="offset-printing.html">طباعة أوفست</option>
+            <option value="digital-printing.html">طباعة ديجيتال</option>
+            <option value="corporate-gifts.html">هدايا الشركات</option>
+            <option value="signage-cladding.html">لافتات وكلادينج</option>
+          </optgroup>
+          <optgroup label="صفحات المنتجات">
+            <option value="business-cards.html">الكروت الشخصية</option>
+            <option value="branded-mugs.html">المجات الحرارية</option>
+            <option value="tote-bags.html">الشنط القماش</option>
+            <option value="promotional-caps.html">الكابات</option>
+            <option value="roll-up-banner.html">الرول أب</option>
+            <option value="notebooks-diaries.html">النتائج والأجندات</option>
+            <option value="car-sunshade-printing.html">شماسي السيارات</option>
+          </optgroup>
+          <optgroup label="المدونة">
+            <option value="blog/index.html">المدونة — كل المقالات</option>
+          </optgroup>
+          <option value="__custom">لينك مخصص…</option>
+          <option value="">بدون لينك</option>
+        </select>
+        <input type="text" id="aLink" dir="ltr" placeholder="https://... أو business-cards.html" style="margin-top:6px;display:none">
+        <div class="hint">اختار من القائمة. لو محتاج لينك تاني، اختار «لينك مخصص» واكتبه.</div>
+      </div>
       <div><label>نص اللينك</label><input type="text" id="aLabel" maxlength="60" placeholder="اطلب العرض"></div>
     </div>
+    <div class="row2">
+      <div><label>يبدأ من تاريخ (اختياري)</label><input type="date" id="aStart" dir="ltr">
+        <div class="hint">سيبه فاضي = يظهر من دلوقتي.</div></div>
+      <div><label>ينتهي في تاريخ (اختياري)</label><input type="date" id="aEnd" dir="ltr">
+        <div class="hint">آخر يوم يظهر فيه (شامل اليوم ده). بعد كده بيختفي لوحده.</div></div>
+    </div>
+    <div class="hint" id="aDurHint">المدة بتتحسب في المتصفح وقت فتح الصفحة، فمفيش حاجة محتاجة تتشال بإيدك بعد الميعاد.</div>
     <div><label>عملة الأسعار</label><input type="text" id="aCur" maxlength="12" placeholder="ج.م" style="max-width:160px">
       <div class="hint">مثال: ج.م أو EGP. بتتطبق على كل الأسعار اللي بتظهر في الموقع.</div>
     </div>
@@ -229,7 +281,6 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
     <div class="foot"><button class="btn main" id="aSave">حفظ</button><button class="btn" id="aCancel">إلغاء</button></div>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script src="js/products.js"></script>
@@ -449,32 +500,111 @@ label{display:block;margin:12px 0 4px;color:#cbd5e1;font-size:.9rem;font-weight:
   };
 
   // ----- الإعلان / الإعدادات -----
+  function dnum(v) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '').trim()); return m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]) : 0; }
+  function todayNum() { var d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function annSplit(txt) {
+    var raw = String(txt || '');
+    var m = /\[\[\s*fk-sched\s*:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})?\s*\.\.\s*([0-9]{4}-[0-9]{2}-[0-9]{2})?\s*\]\]/i.exec(raw);
+    if (!m) return { text: raw, start: '', end: '' };
+    return { text: raw.replace(m[0], '').replace(/\s+$/, ''), start: m[1] || '', end: m[2] || '' };
+  }
+  function annBuild(txt, start, end) {
+    txt = String(txt || '').trim();
+    if (!start && !end) return txt;
+    return txt + ' [[fk-sched:' + (start || '') + '..' + (end || '') + ']]';
+  }
+  function annStatus(st) {
+    var a = (st && st.announcement) || {};
+    var sp = annSplit(a.text);
+    var t = todayNum(), f = dnum(sp.start), u = dnum(sp.end);
+    var hasText = String(sp.text || '').trim().length > 0;
+    var live = !!a.active && hasText && (!f || t >= f) && (!u || t <= u);
+    var h = 'الحالة على الموقع دلوقتي: ' + (live ? '<b class="on">ظاهر</b>' : '<b class="off">مخفي</b>');
+    if (!a.active) h += ' — مفتاح التشغيل مقفول';
+    else if (!hasText) h += ' — مفيش نص';
+    else if (f && t < f) h += ' — لسه بدري، بيبدأ ' + sp.start;
+    else if (u && t > u) h += ' — المدة خلصت (' + sp.end + ')';
+    else if (sp.end) h += ' — آخر يوم ' + sp.end;
+    $('aStatus').innerHTML = h;
+  }
+  function setLinkValue(v) {
+    v = String(v || '').trim();
+    var sel = $('aLinkSel'), inp = $('aLink'), known = false;
+    [].forEach.call(sel.options, function (o) { if (o.value === v && v !== '__custom') known = true; });
+    if (v && !known) { sel.value = '__custom'; inp.value = v; inp.style.display = ''; }
+    else { sel.value = v; inp.value = ''; inp.style.display = v === '__custom' ? '' : 'none'; }
+  }
+  function getLinkValue() {
+    return $('aLinkSel').value === '__custom' ? $('aLink').value.trim() : $('aLinkSel').value;
+  }
+  function clearAnnDismiss() {
+    try {
+      var kill = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('fkAnnOff_') === 0) kill.push(k); }
+      kill.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+  }
   $('annBtn').onclick = function () {
     var a = settings.announcement || {};
     $('aActive').checked = !!a.active;
+    var sp = annSplit(a.text);
     $('aTitle').value = a.title || '';
-    $('aText').value = a.text || '';
-    $('aLink').value = a.link || '';
+    $('aText').value = sp.text || '';
+    setLinkValue(a.link);
     $('aLabel').value = a.link_label || '';
+    $('aStart').value = sp.start || a.start || '';
+    $('aEnd').value = sp.end || a.end || '';
     $('aCur').value = settings.currency || 'ج.م';
     $('aMsg').textContent = ''; $('aMsg').className = 'msg';
+    annStatus(settings);
     $('annModal').classList.add('open');
+    api('admin_settings_get').then(function (j) {
+      if (j && j.ok && j.settings) { settings = j.settings; annStatus(settings); }
+    });
   };
   $('aCancel').onclick = function () { $('annModal').classList.remove('open'); };
   $('aSave').onclick = function () {
     var text = $('aText').value.trim();
     if ($('aActive').checked && !text) { $('aMsg').className = 'msg err'; $('aMsg').textContent = 'اكتب نص الإعلان الأول'; return; }
-    $('aSave').disabled = true; $('aMsg').className = 'msg'; $('aMsg').textContent = 'جاري الحفظ...';
-    api('admin_settings_save', { settings: {
+    var start = ($('aStart').value || '').trim(), end = ($('aEnd').value || '').trim();
+    if (start && end && end < start) { $('aMsg').className = 'msg err'; $('aMsg').textContent = 'تاريخ النهاية قبل تاريخ البداية'; return; }
+    var payload = {
       currency: $('aCur').value.trim() || 'ج.م',
       announcement: {
-        active: $('aActive').checked, title: $('aTitle').value.trim(), text: text,
-        link: $('aLink').value.trim(), link_label: $('aLabel').value.trim()
+        active: $('aActive').checked, title: $('aTitle').value.trim(), text: annBuild(text, start, end),
+        link: getLinkValue(), link_label: $('aLabel').value.trim(), start: start, end: end
       }
-    } }).then(function (r) {
-      $('aSave').disabled = false;
-      if (r && r.ok) { settings = r.settings || settings; render(); $('annModal').classList.remove('open'); toast('اتحفظ'); }
-      else { $('aMsg').className = 'msg err'; $('aMsg').textContent = (r && r.message) || 'فشل الحفظ'; }
+    };
+    $('aSave').disabled = true; $('aMsg').className = 'msg'; $('aMsg').textContent = 'جاري الحفظ...';
+    api('admin_settings_save', { settings: payload }).then(function (r) {
+      if (!r || !r.ok) {
+        $('aSave').disabled = false;
+        $('aMsg').className = 'msg err'; $('aMsg').textContent = (r && r.message) || 'فشل الحفظ'; return;
+      }
+      clearAnnDismiss();
+      api('admin_settings_get').then(function (j) {
+        $('aSave').disabled = false;
+        var got = (j && j.ok && j.settings) ? j.settings : null;
+        if (!got) {
+          settings = r.settings || settings; annStatus(settings);
+          $('aMsg').className = 'msg'; $('aMsg').textContent = 'اتحفظ، بس مش قادر أتأكد من السيرفر دلوقتي. افتح الموقع وشوف.';
+          return;
+        }
+        settings = got;
+        var g = got.announcement || {}, bad = [];
+        var back = annSplit(g.text);
+        if (!!g.active !== !!payload.announcement.active) bad.push('مفتاح التشغيل');
+        if (String(back.start || '') !== start) bad.push('تاريخ البداية');
+        if (String(back.end || '') !== end) bad.push('تاريخ النهاية');
+        annStatus(settings);
+        if (bad.length) {
+          $('aMsg').className = 'msg err';
+          $('aMsg').textContent = 'النص اتحفظ، بس السكربت مش بيحفظ: ' + bad.join(' و ') + '. قولّي وأنا أظبطها من ناحية السكربت.';
+          return;
+        }
+        $('annModal').classList.remove('open');
+        toast(payload.announcement.active ? 'اتحفظ — الشريط ظاهر على الموقع' : 'اتحفظ — الشريط مقفول');
+      });
     });
   };
 
