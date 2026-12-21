@@ -2,24 +2,31 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <!-- Google Analytics 4 -->
+    <!-- Google Analytics 4 — بيتحمّل بعد موافقة الكوكيز بس -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WE9TW1V3DB');
-      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
       (function () {
-        var done = false;
-        function load() {
-          if (done) return; done = true;
+        var ok = false;
+        try { var c = JSON.parse(localStorage.getItem('fk_consent_v1') || 'null'); ok = !!(c && c.analytics === true); } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        var loaded = false;
+        window.fkLoadGA = function () {
+          if (loaded) return; loaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WE9TW1V3DB');
           var s = document.createElement('script');
           s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
           document.head.appendChild(s);
-        }
-        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        };
+        window.fkAnalyticsAllowed = ok;
+        if (!ok) return;
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(window.fkLoadGA, { timeout: 3000 }); } else { setTimeout(window.fkLoadGA, 1500); } }
         if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
-        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, window.fkLoadGA, { once: true, passive: true }); });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,37 +46,38 @@
     <meta property="og:image:height" content="630">
 
     <!-- Schema.org: Organization -->
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
+  "alternateName": "Fekrah Advertising",
+  "url": "https://fekrah-adv.com/",
+  "logo": "https://fekrah-adv.com/logo-main.png",
+  "foundingDate": "2015",
+  "telephone": "+201041349663",
+  "taxID": "471344052",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "حلوان",
+    "addressRegion": "القاهرة",
+    "addressCountry": "EG",
+    "streetAddress": "١٠ شارع مصطفى صفوت"
+  },
+  "areaServed": "EG",
+  "contactPoint": [
     {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
-      "alternateName": "Fekrah Advertising",
-      "url": "https://fekrah-adv.com/",
-      "logo": "https://fekrah-adv.com/logo-main.png",
-      "foundingDate": "2015",
-      "telephone": "+201041349663",
-      "taxID": "471344052",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "حلوان",
-        "addressRegion": "القاهرة",
-        "addressCountry": "EG"
-      },
+      "@type": "ContactPoint",
+      "telephone": "+201111049778",
+      "contactType": "الخط المباشر للمدير التنفيذي",
       "areaServed": "EG",
-      "contactPoint": [{
-        "@type": "ContactPoint",
-        "telephone": "+201111049778",
-        "contactType": "الخط المباشر للمدير التنفيذي",
-        "areaServed": "EG",
-        "availableLanguage": "ar"
-      }],
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61596525311584",
-        "https://maps.app.goo.gl/KJwTh8bToaBd5Nvs7?g_st=aw"
-      ]
+      "availableLanguage": "ar"
     }
-    </script>
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61596525311584",
+    "https://maps.app.goo.gl/KJwTh8bToaBd5Nvs7?g_st=aw"
+  ]
+}</script>
     <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
     <link rel="stylesheet" href="assets/styles/fk-icons.css">
     <link rel="stylesheet" href="assets/styles/style.css">
@@ -675,44 +683,47 @@ body.white-mode::before{opacity:.07}
                 <h3>اتصال هاتفي</h3>
                 <p>متاحون للرد على مكالماتكم</p>
                 <span class="num">01041349663</span>
-                <span class="num"><a href="tel:+201275209778" style="color: inherit; text-decoration: none;">01275209778</a></span>
                 <a href="tel:+201041349663" class="btn-main">اتصل الآن</a>
             </div>
-            <div class="card">
-                <i class="fas fa-phone-alt" style="color: var(--gold-main);"></i>
-                <h3>الخط المباشر للمدير التنفيذي</h3>
+            <div class="card fk-ceo-card">
+                <i class="fas fa-address-book" style="color: var(--gold-main);"></i>
+                <h3>المدير التنفيذي</h3>
+                <p class="fk-ceo-name" style="color:var(--text-primary);font-weight:700;">مصطفى إبراهيم</p>
                 <p>للطلبات الكبيرة والمناقشات المباشرة</p>
-                <span class="num">01111049778</span>
-                <a href="tel:+201111049778" class="btn-main">اتصل بالمدير التنفيذي</a>
+                <span class="num fk-ceo-tel"><a href="tel:+201111049778" style="color: inherit; text-decoration: none; direction: ltr; display: inline-block;">01111049778</a></span>
+                <a href="https://wa.me/201111049778" target="_blank" rel="noopener" class="btn-main" style="display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;"><i class="fab fa-whatsapp" aria-hidden="true"></i> واتساب</a>
             </div>
             <div class="card">
                 <i class="fas fa-map-marked-alt" style="color: var(--gold-main);"></i>
                 <h3>موقعنا</h3>
-                <p>حلوان، القاهرة - تشرفنا بزيارتك</p>
-                <span class="num" style="font-size:1rem; direction:rtl;">حلوان، القاهرة</span>
+                <p>١٠ شارع مصطفى صفوت، حلوان، القاهرة — تشرفنا بزيارتك</p>
                 <a href="https://maps.app.goo.gl/KJwTh8bToaBd5Nvs7?g_st=aw" target="_blank" rel="noopener" class="btn-main">الخريطة</a>
             </div>
         </div>
     </section>
-    <footer style="padding:25px 20px; text-align:center; background-color: var(--bg-primary); color: var(--text-muted); border-top: 1px solid var(--border-color); line-height: 1.8;">
-        <div style="margin-bottom: 8px;">
-            <a href="index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الرئيسية</a> |
-            <a href="corporate-gifts.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">هدايا الشركات</a> |
-            <a href="offset-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الأوفست والديجيتال</a> |
-            <a href="digital-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الطباعة الديجيتال</a> |
-            <a href="signage-cladding.html" style="color: var(--gold-main); text-decoration: none; margin: 0 10px; font-weight: bold;">الكلادينج واللافتات</a> |
-            <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a> |
-            <a href="blog/index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">المدونة</a>
+    <footer class="fk-footer" id="site-footer">
+    <div class="fk-footer-in">
+        <div class="fk-footer-brand">
+            <span class="fk-footer-name">فكرة للدعاية والإعلان</span>
+            <span class="fk-footer-tag">وكالة دعاية وإعلان ومطبعة — حلوان، القاهرة</span>
         </div>
-        <div style="margin-bottom: 8px; font-size: 0.92rem;"><strong>منتجاتنا:</strong> <a href="car-sunshade-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">شماسي السيارات الدعائية</a> | <a href="branded-mugs.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">المجات الحرارية</a> | <a href="promotional-caps.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكابات المطرزة</a> | <a href="notebooks-diaries.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">نتائج المكتب والأجندات</a> | <a href="roll-up-banner.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">رول أب وستاندات</a> | <a href="business-cards.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكروت الشخصية</a> | <a href="tote-bags.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الشنط القماش والدعائية</a></div>
-        <div><strong>فكرة للدعاية والإعلان</strong> | حلوان، القاهرة، مصر — هاتف / واتساب: <a href="tel:+201041349663" style="color: var(--gold-main); text-decoration: none;">01041349663</a> | سجل ضريبي: 471344052 (الفاتورة الإلكترونية متاحة)</div>
-        <div style="font-size: 0.9rem; margin-top: 5px;">© جميع الحقوق محفوظة لدى فكرة للدعاية والإعلان 2026</div>
-            <div style="margin-top: 8px; font-size: 0.92rem;">
-            <a href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener" style="color: var(--gold-main); text-decoration: none; margin: 0 8px;">فيسبوك</a> |
-            <span style="margin: 0 8px;">الخط المباشر للمدير التنفيذي: <a href="tel:+201111049778" style="color: var(--gold-main); text-decoration: none;">01111049778</a></span> |
-            <span style="margin: 0 8px;">تليفون: <a href="tel:+201275209778" style="color: var(--gold-main); text-decoration: none;">01275209778</a></span>
+        <nav class="fk-footer-links" aria-label="روابط الفوتر">
+            <a href="index.html">الرئيسية</a>
+            <a href="corporate-gifts.html">هدايا الشركات</a>
+            <a href="offset-printing.html">الأوفست والديجيتال</a>
+            <a href="digital-printing.html">الطباعة الديجيتال</a>
+            <a href="signage-cladding.html">الكلادينج واللافتات</a>
+        </nav>
+        <div class="fk-footer-contact">
+            <span class="fk-footer-tel-wrap">هاتف وواتساب: <a class="fk-footer-tel" href="tel:+201041349663" dir="ltr">01041349663</a></span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-addr">١٠ شارع مصطفى صفوت، حلوان، القاهرة</span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <a class="fk-footer-fb" href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener">فيسبوك</a>
         </div>
-    </footer>
+        <div class="fk-footer-note">© ٢٠٢٦ فكرة للدعاية والإعلان — سجل ضريبي 471344052 — الفاتورة الإلكترونية متاحة</div>
+    </div>
+</footer>
     <script>
         function toggleColor() {
             document.body.classList.toggle('white-mode');

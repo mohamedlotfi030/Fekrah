@@ -44,7 +44,7 @@
     var deferred = null;
     var btn = document.createElement('div');
     btn.id = 'fkInstall';
-    btn.innerHTML = '<span>📲 حمّل التطبيق</span><b id="fkInstX" aria-label="إغلاق">×</b>';
+    btn.innerHTML = '<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:5px"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 20.5h15"/></svg>حمّل التطبيق</span><b id="fkInstX" aria-label="إغلاق">×</b>';
     document.body.appendChild(btn);
     var help = document.createElement('div');
     help.id = 'fkInstHelp';

@@ -2,24 +2,31 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <!-- Google Analytics 4 -->
+    <!-- Google Analytics 4 — بيتحمّل بعد موافقة الكوكيز بس -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WE9TW1V3DB');
-      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
       (function () {
-        var done = false;
-        function load() {
-          if (done) return; done = true;
+        var ok = false;
+        try { var c = JSON.parse(localStorage.getItem('fk_consent_v1') || 'null'); ok = !!(c && c.analytics === true); } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        var loaded = false;
+        window.fkLoadGA = function () {
+          if (loaded) return; loaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WE9TW1V3DB');
           var s = document.createElement('script');
           s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
           document.head.appendChild(s);
-        }
-        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        };
+        window.fkAnalyticsAllowed = ok;
+        if (!ok) return;
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(window.fkLoadGA, { timeout: 3000 }); } else { setTimeout(window.fkLoadGA, 1500); } }
         if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
-        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, window.fkLoadGA, { once: true, passive: true }); });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,8 +45,7 @@
     <meta property="og:image:height" content="630">
 
     <!-- Schema.org: Service -->
-    <script type="application/ld+json">
-{
+    <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "طباعة كروت شخصية سلوفان ويو في بارز في القاهرة",
@@ -53,17 +59,17 @@
     "logo": "https://fekrah-adv.com/logo-main.png",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "حلوان، القاهرة",
+      "addressLocality": "حلوان",
       "addressRegion": "القاهرة",
-      "addressCountry": "EG"
+      "addressCountry": "EG",
+      "streetAddress": "١٠ شارع مصطفى صفوت"
     }
   },
   "areaServed": "EG",
   "description": "طباعة كروت شخصية فاخرة للشركات والأفراد في القاهرة: سلوفان مط أو لامع أو UV بارز. أقل كمية ١٠٠ كارت. اطلب عرض سعر عبر واتساب.",
   "url": "https://fekrah-adv.com/business-cards.html",
   "image": "https://fekrah-adv.com/assets/images/og-fekrah.jpg"
-}
-    </script>
+}</script>
 
     <!-- Schema.org: FAQPage -->
     <script type="application/ld+json">
@@ -644,8 +650,6 @@ body.white-mode::before{opacity:.07}
             <div class="faq-item"><h3><i class="fas fa-question-circle"></i> ينفع أطبع كروت بأسماء مختلفة؟</h3><p>أيوه، في الديجيتال بنطبع بيانات متغيرة: اسم ومسمى وموبايل وإيميل وكود QR، كل نسخة ببياناتها في نفس الطلب.</p></div>
             <div class="faq-item"><h3><i class="fas fa-question-circle"></i> المدة كام يوم؟</h3><p>الديجيتال عادة من ٢٤ لـ ٤٨ ساعة بعد اعتماد الملف، والأوفست أطول بسبب التجهيز، والتشطيبات بتضيف أيام.</p></div>
         </div>
-        <h3>خدمات مرتبطة</h3>
-        <div class="fkb-links"><a href="digital-printing.html">الطباعة الديجيتال</a><a href="offset-printing.html">الطباعة الأوفست</a><a href="blog/business-cards-printing.html">مقال: طباعة الكروت الشخصية</a><a href="notebooks-diaries.html">نتائج المكتب والأجندات</a></div>
     </div>
 </section>
 
@@ -661,25 +665,29 @@ body.white-mode::before{opacity:.07}
         </div>
     </section>
 
-    <footer style="padding:25px 20px; text-align:center; background-color: var(--bg-primary); color: var(--text-muted); border-top: 1px solid var(--border-color); line-height: 1.8;">
-        <div style="margin-bottom: 8px;">
-            <a href="index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الرئيسية</a> |
-            <a href="corporate-gifts.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">هدايا الشركات</a> |
-            <a href="offset-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الأوفست والديجيتال</a> |
-            <a href="digital-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الطباعة الديجيتال</a> |
-            <a href="signage-cladding.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">الكلادينج واللافتات</a> |
-            <a href="gallery.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">سابقة الأعمال</a> |
-            <a href="blog/index.html" style="color: var(--text-primary); text-decoration: none; margin: 0 10px;">المدونة</a>
+    <footer class="fk-footer" id="site-footer">
+    <div class="fk-footer-in">
+        <div class="fk-footer-brand">
+            <span class="fk-footer-name">فكرة للدعاية والإعلان</span>
+            <span class="fk-footer-tag">وكالة دعاية وإعلان ومطبعة — حلوان، القاهرة</span>
         </div>
-        <div style="margin-bottom: 8px; font-size: 0.92rem;"><strong>منتجاتنا:</strong> <a href="car-sunshade-printing.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">شماسي السيارات الدعائية</a> | <a href="branded-mugs.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">المجات الحرارية</a> | <a href="promotional-caps.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكابات المطرزة</a> | <a href="notebooks-diaries.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">نتائج المكتب والأجندات</a> | <a href="roll-up-banner.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">رول أب وستاندات</a> | <a href="business-cards.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الكروت الشخصية</a> | <a href="tote-bags.html" style="color: var(--text-primary); text-decoration: none; margin: 0 8px;">الشنط القماش والدعائية</a></div>
-        <div><strong>فكرة للدعاية والإعلان</strong> | حلوان، القاهرة، مصر — هاتف / واتساب: <a href="tel:+201041349663" style="color: var(--gold-main); text-decoration: none;">01041349663</a> | سجل ضريبي: 471344052 (الفاتورة الإلكترونية متاحة)</div>
-        <div style="font-size: 0.9rem; margin-top: 5px;">© جميع الحقوق محفوظة لدى فكرة للدعاية والإعلان 2026</div>
-            <div style="margin-top: 8px; font-size: 0.92rem;">
-            <a href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener" style="color: var(--gold-main); text-decoration: none; margin: 0 8px;">فيسبوك</a> |
-            <span style="margin: 0 8px;">الخط المباشر للمدير التنفيذي: <a href="tel:+201111049778" style="color: var(--gold-main); text-decoration: none;">01111049778</a></span> |
-            <span style="margin: 0 8px;">تليفون: <a href="tel:+201275209778" style="color: var(--gold-main); text-decoration: none;">01275209778</a></span>
+        <nav class="fk-footer-links" aria-label="روابط الفوتر">
+            <a href="index.html">الرئيسية</a>
+            <a href="corporate-gifts.html">هدايا الشركات</a>
+            <a href="offset-printing.html">الأوفست والديجيتال</a>
+            <a href="digital-printing.html">الطباعة الديجيتال</a>
+            <a href="signage-cladding.html">الكلادينج واللافتات</a>
+        </nav>
+        <div class="fk-footer-contact">
+            <span class="fk-footer-tel-wrap">هاتف وواتساب: <a class="fk-footer-tel" href="tel:+201041349663" dir="ltr">01041349663</a></span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-addr">١٠ شارع مصطفى صفوت، حلوان، القاهرة</span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <a class="fk-footer-fb" href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener">فيسبوك</a>
         </div>
-    </footer>
+        <div class="fk-footer-note">© ٢٠٢٦ فكرة للدعاية والإعلان — سجل ضريبي 471344052 — الفاتورة الإلكترونية متاحة</div>
+    </div>
+</footer>
 
     <script>
         function toggleColor() {

@@ -188,3 +188,43 @@ body.white-mode .logo{background-image:url("../images/opt/logo-official-horiz-bl
 @keyframes fkBadgePop{0%{transform:scale(1)}25%{transform:scale(1.45)}45%{transform:scale(.9)}65%{transform:scale(1.12)}85%{transform:scale(.97)}100%{transform:scale(1)}}
 .cart-badge.fk-pop{animation:fkBadgePop .55s cubic-bezier(.3,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){.cart-badge.fk-pop{animation:none}}
+
+/* ===== فوتر موحّد نظيف: صف لينكات واحد + سطر تواصل + سطر صغير (٢١ ديسمبر ٢٠٢٦) ===== */
+.fk-footer{
+  padding:34px 5% 26px;
+  background-color:var(--bg-primary);
+  color:var(--text-muted);
+  border-top:1px solid var(--border-color);
+  text-align:center;
+  line-height:1.85;
+  font-size:.9rem;
+}
+.fk-footer-in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fk-footer-brand{display:flex;flex-direction:column;gap:1px}
+.fk-footer-name{color:var(--gold-main);font-weight:800;font-size:1.06rem}
+.fk-footer-tag{font-size:.82rem;opacity:.85}
+.fk-footer-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 20px;margin:6px 0 2px;padding:0}
+.fk-footer-links a{color:var(--text-primary);text-decoration:none;font-size:.9rem;line-height:1.6;transition:color .18s ease}
+.fk-footer-links a:hover,.fk-footer-links a:focus-visible{color:var(--gold-main)}
+.fk-footer-contact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;font-size:.86rem}
+.fk-footer-contact a{color:var(--gold-main);text-decoration:none}
+.fk-footer-contact a:hover,.fk-footer-contact a:focus-visible{text-decoration:underline}
+.fk-footer-tel{font-weight:700;letter-spacing:.3px}
+.fk-footer-sep{opacity:.35}
+.fk-footer-note{font-size:.76rem;opacity:.65;margin-top:2px}
+@media (max-width:600px){
+  /* مساحة تحت عشان اللينكات القانونية متتغطاش بزرار الواتساب الطاير وزراير التطبيق */
+  .fk-footer{padding:26px 16px 82px}
+  .fk-footer-links{gap:2px 14px;margin:4px 0 0}
+  .fk-footer-links a{font-size:.84rem}
+  .fk-footer-contact{flex-direction:column;gap:1px;font-size:.84rem}
+  .fk-footer-sep{display:none}
+  .fk-footer-note{font-size:.71rem;line-height:1.7}
+}
+/* كارت المدير التنفيذي في «تواصل معنا» */
+.fk-ceo-card .fk-ceo-name{letter-spacing:.2px}
+.fk-ceo-card .fk-ceo-tel{transition:opacity .18s ease}
+.fk-ceo-card .fk-ceo-tel:hover{opacity:.8}
+/* الوضع الفاتح: ذهبي أغمق شوية في الفوتر لتباين أوضح */
+body.white-mode .fk-footer-name{color:#8a5f0a}
+body.white-mode .fk-footer-contact a{color:#8a5f0a}

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google Analytics 4 — بيتحمّل بعد موافقة الكوكيز بس -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var ok = false;
+        try { var c = JSON.parse(localStorage.getItem('fk_consent_v1') || 'null'); ok = !!(c && c.analytics === true); } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        var loaded = false;
+        window.fkLoadGA = function () {
+          if (loaded) return; loaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WE9TW1V3DB');
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        };
+        window.fkAnalyticsAllowed = ok;
+        if (!ok) return;
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(window.fkLoadGA, { timeout: 3000 }); } else { setTimeout(window.fkLoadGA, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, window.fkLoadGA, { once: true, passive: true }); });
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية | فكرة للدعاية والإعلان</title>
+    <meta name="description" content="سياسة الخصوصية في فكرة: كل بيانات بيجمعها موقع fekrah-adv.com، وليه، ومين بيشوفها، ومدة الاحتفاظ، وحقوقك.">
+    <link rel="canonical" href="https://fekrah-adv.com/privacy.html">
+    <meta name="robots" content="index,follow">
+    <meta property="og:title" content="سياسة الخصوصية | فكرة للدعاية والإعلان">
+    <meta property="og:description" content="سياسة الخصوصية في فكرة: كل بيانات بيجمعها موقع fekrah-adv.com، وليه، ومين بيشوفها، ومدة الاحتفاظ، وحقوقك.">
+    <meta property="og:url" content="https://fekrah-adv.com/privacy.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
+    <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="stylesheet" href="/assets/styles/fk-nav.css">
+    <style>
+      .legal-main{padding:30px 5% 70px}
+      .legal-wrap{max-width:900px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-color);border-radius:14px;padding:26px 24px}
+      .legal-wrap h1{font-size:1.85rem;line-height:1.45;color:var(--gold-main);margin:0 0 4px}
+      .legal-wrap h5{font-size:1.05rem;color:var(--gold-main);margin:22px 0 6px}
+      .legal-wrap p,.legal-wrap li{line-height:1.95;font-size:.96rem}
+      .legal-wrap .tiny{color:var(--text-muted);font-size:.84rem;margin-bottom:14px}
+      .legal-wrap ul,.legal-wrap ol{padding-right:20px}
+      .legal-wrap a{color:var(--gold-main);text-decoration:underline}
+      .legal-wrap h5{scroll-margin-top:160px}
+      @media(max-width:700px){.legal-wrap h5{scroll-margin-top:104px}}
+      .legal-wrap table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.86rem}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main);text-align:right;padding:7px 8px;border:1px solid var(--border-color);font-weight:700}
+      .legal-wrap td{padding:7px 8px;border:1px solid var(--border-color);vertical-align:top}
+      .ph{background:#ffeaa0;color:#6b4a00 !important;padding:0 5px;border-radius:3px;font-weight:700}
+      .mono{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed;font-size:.87em;background:rgba(148,163,184,.16);padding:1px 5px;border-radius:3px}
+      .legal-ar{direction:rtl;text-align:right}
+      .legal-en{direction:ltr;text-align:left}
+      .legal-sep{display:flex;align-items:center;gap:14px;margin:36px 0 20px;color:var(--text-muted);font-size:.82rem;letter-spacing:.12em}
+      .legal-sep:before,.legal-sep:after{content:"";flex:1;height:1px;background:var(--border-color)}
+      .legal-top{max-width:900px;margin:0 auto 14px;font-size:.9rem;color:var(--text-muted)}
+      .legal-top a{color:var(--gold-main);text-decoration:none}
+      @media(max-width:600px){.legal-wrap{padding:18px 14px;border-radius:10px}.legal-wrap h1{font-size:1.45rem}.legal-main{padding:18px 4% 60px}}
+    
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+
+
+      :root{--bg-primary:#090d14;--bg-card:#101826;--border-color:#1e2d42;--gold-main:#d49b27;--gold-dark:#b88218;--text-primary:#e2e8f0;--text-muted:#94a3b8}
+      body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--gold-main:#a67512;--text-primary:#0f172a;--text-muted:#475569;background-color:#f8fafc!important;color:#0f172a!important}
+      body.white-mode .legal-wrap{border-color:#cbd5e1;box-shadow:0 4px 15px rgba(16,24,38,.08)}
+      body.white-mode .legal-note{background:#fff8e1;border-color:#d4a017;color:#3f2d00}
+      body.white-mode .legal-wrap td .mono,body.white-mode .legal-wrap .mono{background:rgba(15,23,42,.07)}
+      .legal-ar ol{list-style-type:arabic-indic}
+      .legal-wrap h1{color:var(--gold-main)!important}
+      .legal-wrap .legal-en-h{color:var(--gold-main)!important;font-size:1.6rem;line-height:1.4;margin:0 0 4px}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main)}
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+
+
+      :root{--bg-primary:#090d14;--bg-card:#101826;--border-color:#1e2d42;--gold-main:#d49b27;--gold-dark:#b88218;--text-primary:#e2e8f0;--text-muted:#94a3b8}
+      body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--gold-main:#a67512;--text-primary:#0f172a;--text-muted:#475569;background-color:#f8fafc!important;color:#0f172a!important}
+      body.white-mode .legal-wrap{border-color:#cbd5e1;box-shadow:0 4px 15px rgba(16,24,38,.08)}
+      body.white-mode .legal-note{background:#fff8e1;border-color:#d4a017;color:#3f2d00}
+      body.white-mode .legal-wrap td .mono,body.white-mode .legal-wrap .mono{background:rgba(15,23,42,.07)}
+      .legal-ar ol{list-style-type:arabic-indic}
+      .legal-wrap table.tCookies td:nth-child(1),.legal-wrap table.tCookies th:nth-child(1){white-space:nowrap;width:14%}
+      .legal-wrap table.tCookies td:nth-child(2),.legal-wrap table.tCookies th:nth-child(2){width:19%}
+      .legal-wrap table.tCookies td:nth-child(3),.legal-wrap table.tCookies th:nth-child(3){width:11%}
+      .legal-wrap table.tCookies td:nth-child(4),.legal-wrap table.tCookies th:nth-child(4){width:34%}
+      .legal-wrap table.tCookies td:nth-child(5),.legal-wrap table.tCookies th:nth-child(5){width:22%}
+      .legal-wrap h1{color:var(--gold-main)!important}
+      .legal-wrap .legal-en-h{color:var(--gold-main)!important;font-size:1.6rem;line-height:1.4;margin:0 0 4px}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main)}
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+
+
+      :root{--bg-primary:#090d14;--bg-card:#101826;--border-color:#1e2d42;--gold-main:#d49b27;--gold-dark:#b88218;--text-primary:#e2e8f0;--text-muted:#94a3b8}
+      body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--gold-main:#a67512;--text-primary:#0f172a;--text-muted:#475569;background-color:#f8fafc!important;color:#0f172a!important}
+      body.white-mode .legal-wrap{border-color:#cbd5e1;box-shadow:0 4px 15px rgba(16,24,38,.08)}
+      body.white-mode .legal-note{background:#fff8e1;border-color:#d4a017;color:#3f2d00}
+      body.white-mode .legal-wrap td .mono,body.white-mode .legal-wrap .mono{background:rgba(15,23,42,.07)}
+      .legal-ar ol{list-style-type:arabic-indic}
+      .legal-wrap table.tCookies{table-layout:fixed}
+      .legal-wrap table.tCookies .mono{white-space:normal;overflow-wrap:anywhere}
+      @media(max-width:700px){
+        .legal-wrap table.tCookies{display:block;border:0;font-size:.9rem}
+        .legal-wrap table.tCookies tr{display:block;border:1px solid var(--border-color);border-radius:9px;margin:0 0 10px;padding:8px 11px;background:rgba(148,163,184,.06)}
+        .legal-wrap table.tCookies tr:first-child{display:none}
+        .legal-wrap table.tCookies td{display:block;border:0;padding:3px 0;width:auto!important;white-space:normal}
+        .legal-wrap table.tCookies td:before{content:attr(data-l) ": ";color:var(--gold-main);font-weight:700}
+      }
+      .legal-wrap table.tCookies td:nth-child(1),.legal-wrap table.tCookies th:nth-child(1){white-space:nowrap;width:14%}
+      .legal-wrap table.tCookies td:nth-child(2),.legal-wrap table.tCookies th:nth-child(2){width:19%}
+      .legal-wrap table.tCookies td:nth-child(3),.legal-wrap table.tCookies th:nth-child(3){width:11%}
+      .legal-wrap table.tCookies td:nth-child(4),.legal-wrap table.tCookies th:nth-child(4){width:34%}
+      .legal-wrap table.tCookies td:nth-child(5),.legal-wrap table.tCookies th:nth-child(5){width:22%}
+      .legal-wrap h1{color:var(--gold-main)!important}
+      .legal-wrap .legal-en-h{color:var(--gold-main)!important;font-size:1.6rem;line-height:1.4;margin:0 0 4px}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main)}
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+
+
+      :root{--bg-primary:#090d14;--bg-card:#101826;--border-color:#1e2d42;--gold-main:#d49b27;--gold-dark:#b88218;--text-primary:#e2e8f0;--text-muted:#94a3b8}
+      body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--gold-main:#a67512;--text-primary:#0f172a;--text-muted:#475569;background-color:#f8fafc!important;color:#0f172a!important}
+      body.white-mode .legal-wrap{border-color:#cbd5e1;box-shadow:0 4px 15px rgba(16,24,38,.08)}
+      body.white-mode .legal-note{background:#fff8e1;border-color:#d4a017;color:#3f2d00}
+      body.white-mode .legal-wrap td .mono,body.white-mode .legal-wrap .mono{background:rgba(15,23,42,.07)}
+      .legal-ar ol{list-style-type:arabic-indic}
+      .legal-wrap .mono{display:inline-block;max-width:100%}
+      .legal-wrap table.tCookies{table-layout:fixed}
+      .legal-wrap table.tCookies .mono{white-space:normal;overflow-wrap:anywhere}
+      @media(max-width:700px){
+        .legal-wrap table.tCookies{display:block;border:0;font-size:.9rem}
+        .legal-wrap table.tCookies tr{display:block;border:1px solid var(--border-color);border-radius:9px;margin:0 0 10px;padding:8px 11px;background:rgba(148,163,184,.06)}
+        .legal-wrap table.tCookies tr:first-child{display:none}
+        .legal-wrap table.tCookies td{display:block;border:0;padding:3px 0;width:auto!important;white-space:normal}
+        .legal-wrap table.tCookies td:before{content:attr(data-l) ": ";color:var(--gold-main);font-weight:700}
+      }
+      .legal-wrap table.tCookies td:nth-child(1),.legal-wrap table.tCookies th:nth-child(1){white-space:nowrap;width:14%}
+      .legal-wrap table.tCookies td:nth-child(2),.legal-wrap table.tCookies th:nth-child(2){width:19%}
+      .legal-wrap table.tCookies td:nth-child(3),.legal-wrap table.tCookies th:nth-child(3){width:11%}
+      .legal-wrap table.tCookies td:nth-child(4),.legal-wrap table.tCookies th:nth-child(4){width:34%}
+      .legal-wrap table.tCookies td:nth-child(5),.legal-wrap table.tCookies th:nth-child(5){width:22%}
+      .legal-wrap h1{color:var(--gold-main)!important}
+      .legal-wrap .legal-en-h{color:var(--gold-main)!important;font-size:1.6rem;line-height:1.4;margin:0 0 4px}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main)}
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+
+
+      :root{--bg-primary:#090d14;--bg-card:#101826;--border-color:#1e2d42;--gold-main:#d49b27;--gold-dark:#b88218;--text-primary:#e2e8f0;--text-muted:#94a3b8}
+      body.white-mode{--bg-primary:#f8fafc;--bg-card:#ffffff;--border-color:#cbd5e1;--gold-main:#a67512;--text-primary:#0f172a;--text-muted:#475569;background-color:#f8fafc!important;color:#0f172a!important}
+      body.white-mode .legal-wrap{border-color:#cbd5e1;box-shadow:0 4px 15px rgba(16,24,38,.08)}
+      body.white-mode .legal-note{background:#fff8e1;border-color:#d4a017;color:#3f2d00}
+      body.white-mode .legal-wrap td .mono,body.white-mode .legal-wrap .mono{background:rgba(15,23,42,.07)}
+      .legal-ar ol{list-style-type:arabic-indic}
+      .legal-wrap .mono{display:inline-block;max-width:100%;unicode-bidi:isolate;padding:1px 5px}
+      .legal-wrap table.tCookies{table-layout:fixed}
+      .legal-wrap table.tCookies .mono{white-space:normal;overflow-wrap:anywhere}
+      @media(max-width:700px){
+        .legal-wrap table.tCookies{display:block;border:0;font-size:.9rem}
+        .legal-wrap table.tCookies tr{display:block;border:1px solid var(--border-color);border-radius:9px;margin:0 0 10px;padding:8px 11px;background:rgba(148,163,184,.06)}
+        .legal-wrap table.tCookies tr:first-child{display:none}
+        .legal-wrap table.tCookies td{display:block;border:0;padding:3px 0;width:auto!important;white-space:normal}
+        .legal-wrap table.tCookies td:before{content:attr(data-l) ": ";color:var(--gold-main);font-weight:700}
+      }
+      .legal-wrap table.tCookies td:nth-child(1),.legal-wrap table.tCookies th:nth-child(1){white-space:nowrap;width:14%}
+      .legal-wrap table.tCookies td:nth-child(2),.legal-wrap table.tCookies th:nth-child(2){width:19%}
+      .legal-wrap table.tCookies td:nth-child(3),.legal-wrap table.tCookies th:nth-child(3){width:11%}
+      .legal-wrap table.tCookies td:nth-child(4),.legal-wrap table.tCookies th:nth-child(4){width:34%}
+      .legal-wrap table.tCookies td:nth-child(5),.legal-wrap table.tCookies th:nth-child(5){width:22%}
+      .legal-wrap h1{color:var(--gold-main)!important}
+      .legal-wrap .legal-en-h{color:var(--gold-main)!important;font-size:1.6rem;line-height:1.4;margin:0 0 4px}
+      .legal-wrap th{background:var(--bg-primary);color:var(--gold-main)}
+      .legal-wrap h6{font-size:.98rem;color:var(--text-primary);margin:16px 0 4px;font-weight:700}
+      .legal-wrap .lead{font-size:1rem;line-height:2}
+      .legal-toc{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:10px;padding:14px 18px;margin:14px 0 18px}
+      .legal-toc b{color:var(--gold-main);display:block;margin-bottom:6px;font-size:.92rem}
+      .legal-toc ol{margin:0;padding-right:20px;font-size:.9rem;line-height:1.95}
+      .legal-toc a{text-decoration:none}
+      .legal-note{background:rgba(255,234,160,.12);border:1px solid #d4a017;border-radius:10px;padding:12px 16px;margin:14px 0 18px;font-size:.9rem;line-height:1.9}
+      .legal-note b{color:var(--gold-main)}
+      .legal-wrap table.t5{font-size:.82rem}
+      .legal-wrap table.t5 th,.legal-wrap table.t5 td{padding:6px 7px}
+      .legal-wrap td .mono{white-space:nowrap}
+      @media(max-width:700px){.legal-wrap table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة للدعاية والإعلان">
+            </a>
+        </div>
+        <nav class="nav-group">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+            <a href="corporate-gifts.html" class="nav-link"><i class="fas fa-gift"></i><span>هدايا الشركات</span></a>
+            <a href="offset-printing.html" class="nav-link"><i class="fas fa-print"></i><span>الأوفست والديجيتال</span></a>
+            <a href="signage-cladding.html" class="nav-link"><i class="fas fa-city"></i><span>الكلادينج واللافتات</span></a>
+            <a href="gallery.html" class="nav-link"><i class="fas fa-camera"></i><span>أعمالنا</span></a>
+            <a href="about.html" class="nav-link"><i class="fas fa-building"></i><span>من نحن</span></a>
+            <a href="index.html#contact-section" class="nav-link"><i class="fas fa-address-book"></i><span>تواصل معنا</span></a>
+            <div class="nav-dd">
+<a href="index.html#our-products" class="nav-link nav-dd-btn" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-box-open"></i><span>منتجاتنا</span></a>
+<div class="nav-dd-menu">
+<a href="car-sunshade-printing.html"><i class="fas fa-car"></i><span>شماسي السيارات الدعائية</span></a>
+<a href="branded-mugs.html"><i class="fas fa-mug-hot"></i><span>المجات الحرارية</span></a>
+<a href="promotional-caps.html"><i class="fas fa-hat-cowboy"></i><span>الكابات المطرزة</span></a>
+<a href="notebooks-diaries.html"><i class="fas fa-book"></i><span>نتائج المكتب والأجندات</span></a>
+<a href="roll-up-banner.html"><i class="fas fa-flag"></i><span>رول أب وستاندات</span></a>
+<a href="business-cards.html"><i class="fas fa-id-card"></i><span>الكروت الشخصية</span></a>
+<a href="tote-bags.html"><i class="fas fa-bag-shopping"></i><span>الشنط القماش والدعائية</span></a>
+<a href="index.html#productsGrid"><i class="fas fa-store"></i><span>كل المنتجات والطلب المباشر</span></a>
+</div>
+</div>
+        </nav>
+    </header>
+
+<main class="legal-main">
+  <div class="legal-top"><a href="index.html">الرئيسية</a> ← سياسة الخصوصية</div>
+  <div class="legal-wrap">
+    <div class="legal-ar"><h1>سياسة الخصوصية</h1>
+  <p class="tiny">آخر تحديث: ٢١ ديسمبر ٢٠٢٦، الإصدار ٢٫٠</p>
+
+  <p class="lead">الصفحة دي بتشرح بالتفصيل إيه البيانات اللي بتتجمع منك على موقع <b>fekrah-adv.com</b>، وليه بنجمعها، ومين بيشوفها، وقد إيه بنحتفظ بيها، وإيه حقوقك. مكتوبة على الموقع ده تحديدًا، كل بند فيها مربوط بحاجة موجودة فعلًا في الموقع، مش نص عام بيتنقل بين المواقع.</p>
+  <p>إحنا بنلتزم بقانون حماية البيانات الشخصية المصري رقم <b>١٥١ لسنة ٢٠٢٠</b> ولائحته التنفيذية، وبقانون حماية المستهلك رقم ١٨١ لسنة ٢٠١٨ في التعامل مع طلباتك.</p>
+
+
+  <div class="legal-toc">
+    <b>محتويات الصفحة</b>
+    <ol>
+      <li><a href="#p1">مين المسؤول عن بياناتك</a></li>
+      <li><a href="#p2">خريطة سريعة: كل جزء في الموقع وبياناته</a></li>
+      <li><a href="#p3">التفاصيل: البيانات جزء جزء</a></li>
+      <li><a href="#p4">الأساس القانوني لكل معالجة</a></li>
+      <li><a href="#p5">مين بيشوف بياناتك</a></li>
+      <li><a href="#p6">النقل خارج مصر</a></li>
+      <li><a href="#p7">مدة الاحتفاظ</a></li>
+      <li><a href="#p8">حقوقك</a></li>
+      <li><a href="#p9">الأمان</a></li>
+      <li><a href="#p10">الأطفال</a></li>
+      <li><a href="#p11">قرارات آلية وبروفايلينج</a></li>
+      <li><a href="#p12">الكوكيز والتخزين المحلي</a></li>
+      <li><a href="#p13">التعديلات</a></li>
+      <li><a href="#p14">الشكاوى وجهة الاتصال</a></li>
+    </ol>
+  </div>
+
+  <h5 id="p1">١) مين المسؤول عن بياناتك</h5>
+  <p>فكرة للدعاية والإعلان (Fekrah for Advertising &amp; Printing) هي الجهة المسؤولة عن معالجة بياناتك (المتحكم في البيانات). وهي منشأة فردية مسجّلة رسميًا باسم «مكتب فكرة»، صاحبها <b>مصطفى إبراهيم محمد حسين محمد</b>، تأسست سنة <b>٢٠١٥</b> ولها فرع واحد.</p>
+  <ul>
+    <li><b>العنوان:</b> ١٠ شارع مصطفى صفوت، حلوان، القاهرة، مصر.</li>
+    <li><b>واتساب وتليفون:</b> <span class="mono" dir="ltr">01041349663</span>، وللخط المباشر للمدير التنفيذي <span class="mono" dir="ltr">01111049778</span>.</li>
+    <li><b>البريد الإلكتروني لطلبات الخصوصية:</b> <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a></li>
+    <li><b>السجل التجاري:</b> ١١٦٦٠ (منشأة فردية)، <b>البطاقة الضريبية:</b> ٤٧١٣٤٤٠٥٢.</li>
+    <li><b>نقطة الاتصال لموضوعات حماية البيانات:</b> نفس رقم الواتساب أو البريد اللي فوق، وبيتم الرد في مدة أقصاها ٣٠ يوم من استلام طلبك.</li>
+  </ul>
+
+  <h5 id="p2">٢) خريطة سريعة: كل جزء في الموقع وبياناته</h5>
+  <p>الجدول ده ملخص لكل تدفق بيانات موجود فعليًا في الموقع. التفاصيل الكاملة في البند اللي بعده.</p>
+  <table class="t5">
+    <tr><th>الجزء في الموقع</th><th>البيانات</th><th>فين بتروح</th><th>الأساس</th></tr>
+    <tr>
+      <td>تصفح الصفحات والمنتجات</td>
+      <td>مفيش حساب ومفيش تسجيل ومفيش بيانات بتطلب منك</td>
+      <td>مفيش إرسال لأي مكان (بيانات التحليلات بتشتغل بالموافقة بس)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>سلة المشتريات</td>
+      <td>المنتج، المقاس، النوع، الكمية، أي ملاحظات بتكتبها</td>
+      <td>متخزنة في متصفحك إنت بس (تخزين محلي)، مش بتوصلنا غير لما تبعت الطلب</td>
+      <td>ضروري لتشغيل السلة</td>
+    </tr>
+    <tr>
+      <td>فورم تأكيد الطلب (صفحة checkout)</td>
+      <td>الاسم، الموبايل، البريد (اختياري)، رقم إضافي (اختياري) + محتوى السلة</td>
+      <td>Google Sheets عن طريق Google Apps Script، وبعدها بتتحول على واتساب لو اخترت المسار ده</td>
+      <td>تنفيذ طلبك وخطوات ما قبل التعاقد</td>
+    </tr>
+    <tr>
+      <td>رقم الطلب</td>
+      <td>كود مرجعي عشوائي بيتولد عند الإرسال</td>
+      <td>نفس السكربت، لقراءة حالة الطلب وطبع رقم الطلب لك</td>
+      <td>تنفيذ طلبك</td>
+    </tr>
+    <tr>
+      <td>صفحة التقييمات</td>
+      <td>الاسم (اختياري)، عدد النجوم، نص التقييم، رقم الطلب (اختياري)، وسيلة تواصل (اختيارية ومش بتظهر على الصفحة)</td>
+      <td>Google Sheets، وبعد المراجعة بينشر التقييم على الصفحة</td>
+      <td>موافقتك عند الإرسال</td>
+    </tr>
+    <tr>
+      <td>زرار واتساب العائم وروابط الواتساب</td>
+      <td>اسم الصفحة أو المنتج اللي إنت فيه بيتحط في نص الرسالة الجاهزة، ورقمك بيظهرلنا لما تبعت</td>
+      <td>واتساب (شركة Meta)</td>
+      <td>تنفيذ طلبك أو رد على استفسارك</td>
+    </tr>
+    <tr>
+      <td>Google Analytics 4</td>
+      <td>الصفحات والأحداث (زي الضغط على واتساب)، نوع الجهاز والمتصفح، مدينة تقريبية، مدة الزيارة</td>
+      <td>جوجل، <b>ومش بيتحمّل خالص قبل ما توافق</b></td>
+      <td>موافقتك، وبتقدر تسحبها في أي وقت</td>
+    </tr>
+    <tr>
+      <td>تثبيت التطبيق (PWA) وشاشة الترحيب وشريط الإعلان</td>
+      <td>إنك قفلت التنبيه أو شفت شاشة الترحيب</td>
+      <td>متخزنة في متصفحك بس</td>
+      <td>وظيفي (تجربة استخدام)</td>
+    </tr>
+  </table>
+
+  <h5 id="p3">٣) التفاصيل: البيانات جزء جزء</h5>
+
+  <h6>أ) تصفح الموقع</h6>
+  <p>الموقع مش فيه حسابات ولا تسجيل دخول ولا منطقة أعضاء، فمش بنطلب منك أي بيانات عشان تتفرج على المنتجات أو أعمالنا. السيرفر اللي بيستضيف الموقع بيسجل بيانات تقنية اعتيادية (زي عنوان IP ووقت الزيارة) لأغراض الأمان وتشغيل الموقع، ودي مش بتستخدم للتسويق ولا لبناء بروفايل عنك.</p>
+
+  <h6>ب) السلة والتخزين المحلي</h6>
+  <p>لما تضيف منتج للسلة، الموقع بيحفظ (المنتج، المقاس، النوع، الكمية، والملاحظات اللي بتكتبها) في <b>التخزين المحلي في متصفحك</b>، يعني على جهازك إنت، ومش بيوصلنا حاجة منها غير لما تدوس إرسال الطلب. السلة بتتفضل موجودة لو قفلت الصفحة ورجعت، وبتتمسح لما تبعت الطلب على واتساب أو لما تمسح بيانات المتصفح. قائمة كاملة بكل مفاتيح التخزين المحلي في <a href="cookies.html">سياسة الكوكيز</a>.</p>
+
+  <h6>ج) فورم تأكيد الطلب</h6>
+  <p>ده المكان الوحيد في الموقع اللي بنطلب فيه بيانات شخصية عن قصد. الحقول:</p>
+  <ul>
+    <li><b>الاسم بالكامل</b>، مطلوب، عشان نعرف ننادي على مين ونجهز الفاتورة.</li>
+    <li><b>رقم الموبايل (واتساب)</b>، مطلوب، عشان نأكد الطلب ونبعت البروفة.</li>
+    <li><b>البريد الإلكتروني</b>، اختياري، لو حابب نبعتلك عليه الفاتورة أو الملفات.</li>
+    <li><b>رقم إضافي (اختياري)</b>، لو حابب نكلمك على رقم تاني.</li>
+    <li><b>ملاحظات</b>، أي ملاحظة بتكتبها بتتحفظ مع المنتج اللي في السلة.</li>
+  </ul>
+  <p>وبعد كده بيحصل الآتي بالترتيب:</p>
+  <ol>
+    <li>الطلب (الاسم + الموبايل + البريد لو كتبته + الأصناف والمقاسات والكميات والملاحظات + الإجمالي لو الأسعار ظاهرة + التاريخ) بيتبعت لـ <b>Google Sheets</b> عن طريق سكربت Google Apps Script، وده بيحصل حتى لو اخترت تكمل على واتساب، عشان يبقى عندنا سجل للطلب.</li>
+    <li>السكربت بيرجع <b>رقم طلب</b> بيظهرلك على الشاشة، وبيتبعت لنا كمان.</li>
+    <li>لو اخترت إرسال الطلب على <b>واتساب</b>، بيتفتح واتساب برسالة فيها تفاصيل الطلب، والسلة بتتمسح من متصفحك بعدها.</li>
+  </ol>
+  <p><b>حاجات مهمة:</b> الموقع <b>مش بياخد عنوان</b> ولا بيانات دفع ولا أرقام كروت، العنوان وطريقة الدفع بنتفق عليهم معاك على واتساب أو التليفون وقت تأكيد الطلب. و<b>مفيش أي دفع إلكتروني على الموقع</b>، فمفيش أي بيانات بنكية بتتحفظ عندنا من الموقع.</p>
+  <p>لو بعت الطلب من غير ما تكمل على واتساب، بيانات الطلب بتوصلنا في الشيت وبنكلمك على الرقم اللي كتبته.</p>
+
+<h6>د) صفحة التقييمات</h6>
+  <p>لو حبيت تكتب تقييم، الفورم بيطلب منك: <b>الاسم (اختياري)</b>، <b>عدد النجوم</b>، <b>نص التقييم</b>، <b>رقم الطلب أو الفاتورة (اختياري)</b>، بيساعدنا نتأكد إن التجربة حقيقية، و<b>وسيلة تواصل</b> زي رقم واتساب أو إيميل (اختيارية).</p>
+  <ul>
+    <li>وسيلة التواصل <b>مش بتظهر على الصفحة أبدًا</b>؛ بنستخدمها بس لو احتجنا نتواصل معاك بخصوص التقييم.</li>
+    <li>بنراجع التقييمات قبل النشر، وبننشر الاسم لو إنت كتبته.</li>
+    <li>من حقنا نرفض نشر أي تقييم فيه إساءة أو بيانات شخصية لحد تاني أو محتوى مخالف، وبنبلغك لو ده حصل.</li>
+    <li>التقييم المنشور بيفضل على الصفحة لحد ما تطلب مننا حذفه، وبعدها بنحذفه في أقرب وقت.</li>
+    <li>لو بعت تقييم وبعدين غيّرت رأيك قبل النشر، كلمنا وهنحذفه.</li>
+  </ul>
+
+  <h6>هـ) واتساب والتليفون والبريد</h6>
+  <p>الموقع فيه زرار واتساب عائم في كل صفحة، وروابط واتساب في أماكن كتير. الزرار بيجهز رسالة فيها اسم الصفحة أو المنتج اللي إنت واقف عليه عشان نعرف إنت بتسأل عن إيه، وإنت اللي بتقرر تبعت الرسالة أو لأ. لما تكلمنا على واتساب أو تليفون، بنحتفظ بالمحادثة والملفات اللي بتبعتها (زي ملفات التصميم أو اللوجو) عشان ننفذ الطلب ونتابعه، وبنستخدمها كمرجع لو حصل أي خلاف على المواصفات.</p>
+
+  <h6>و) التحليلات (Google Analytics 4)</h6>
+  <p>بنستخدم Google Analytics 4 عشان نفهم أي صفحات بتتقرأ أكتر وأي منتجات الناس بتدور عليها، فنبني الموقع والمنتجات على أساس حقيقي. <b>التحليلات مش بتتحمّل قبل ما توافق</b> من شريط الكوكيز، لا الكود ولا الكوكيز بتتحط قبل الموافقة.</p>
+  <p>لو وافقت، اللي بيتقاس:</p>
+  <ul>
+    <li>الصفحات اللي بتزورها والأحداث (زي الضغط على زرار واتساب أو التليفون).</li>
+    <li>بلد ومدينة تقريبية (مستنتجة من الـIP، مش عنوانك).</li>
+    <li>نوع الجهاز والمتصفح ونظام التشغيل، ومدة الزيارة.</li>
+    <li>معرّفات عشوائية في كوكيز جوجل (تفاصيلها في <a href="cookies.html">سياسة الكوكيز</a>).</li>
+  </ul>
+  <p><b>اللي مش بنعمله:</b> مفعّلناش إعلانات جوجل ولا الريماركتنج ولا بنبني بروفايل تسويقي عنك، ومش بنبعت بياناتك لأي شبكة إعلانات، ومش بنبيع بيانات التحليلات لحد. ولو رفضت التحليلات، الموقع بيفضل شغال بالكامل بنفس الشكل.</p>
+
+  <h6>ز) المراسلات والتواصل</h6>
+  <p>لو راسلتنا على البريد أو واتساب، بنحتفظ بالرسالة عشان نرد ونكمل الشغل. ولو طلبت مننا حذفها بعد ما نخلص، بنحذفها إلا لو فيه التزام قانوني بيخلينا نحتفظ بيها (زي الفواتير).</p>
+
+  <h5 id="p4">٤) الأساس القانوني لكل معالجة</h5>
+  <p>قانون حماية البيانات الشخصية بيطلب إن كل معالجة يكون ليها أساس واضح. دي الأسباب اللي بنعالج بياناتك على أساسها:</p>
+  <table class="t5">
+    <tr><th>المعالجة</th><th>الأساس القانوني</th></tr>
+    <tr><td>استلام الطلب وتنفيذه والتواصل معاك بخصوصه</td><td>تنفيذ العقد وخطوات ما قبل التعاقد (زي إعداد المقايسة والبروفة)</td></tr>
+    <tr><td>إصدار الفواتير والاحتفاظ بالسجلات الضريبية</td><td>التزام قانوني علينا</td></tr>
+    <tr><td>نشر تقييمك على الصفحة</td><td>موافقتك اللي بتديها وقت إرسال التقييم</td></tr>
+    <tr><td>تشغيل Google Analytics</td><td>موافقتك، وبتقدر تسحبها في أي وقت</td></tr>
+    <tr><td>تأمين الموقع ومنع الاستخدام المسيء والدفاع عن أي مطالبة قانونية</td><td>مصلحة مشروعة، بشرط ما تغلبش حقوقك وحرياتك</td></tr>
+  </table>
+  <p>إحنا مش بنبعت رسائل تسويقية على البريد أو الواتساب من غير ما تطلب أو توافق. لو وافقت على استلام عروض، بتقدر توقفها في أي وقت بكلمة واحدة.</p>
+
+  <h5 id="p5">٥) مين بيشوف بياناتك</h5>
+  <ul>
+    <li><b>فريق فكرة</b>، المبيعات والحسابات والتنفيذ، وكل واحد بيشوف اللي محتاجه للشغل بس.</li>
+    <li><b>Google</b>، الطلبات والتقييمات بتتخزن في Google Sheets عن طريق Apps Script، والتحليلات بتشتغل على Google Analytics 4. جوجل بتعالج البيانات دي نيابة عننا كمزود خدمة.</li>
+    <li><b>شركة الشحن أو التوصيل</b>، لو الطلب محتاج توصيل، بنشارك الاسم والرقم والعنوان بالقدر اللي يوصّل الشغل بس.</li>
+    <li><b>مطابع أو موردين منفذين</b>، في حالات نادرة لو جزء من الشغل بيتنفذ عند حد تاني، وبالقدر اللازم للتنفيذ فقط.</li>
+    <li><b>المحاسب أو المراجع</b>، لسجلات الفواتير والضريبة.</li>
+    <li><b>الجهات الرسمية</b>، لو القانون طلب مننا، أو بأمر قضائي.</li>
+  </ul>
+  <p><b>إحنا مش بنبيع ولا بنأجر بياناتك ولا بنشاركها مع أي حد للتسويق.</b> ولو حصل إن المنشأة اتغير شكلها القانوني أو اندمجت، البيانات بتتنقل مع النشاط مع التزام نفس الضمانات، وبنبلغك.</p>
+
+  <h5 id="p6">٦) النقل خارج مصر</h5>
+  <p>خدمات جوجل اللي بنستخدمها (Sheets وAnalytics) بتخزن البيانات على سيرفرات برّه مصر. بنستخدمها لأنها الطريقة العملية لتشغيل الطلبات والتحليلات، وبنجري التقييم المطلوب للضمانات المناسبة قبل الاعتماد عليها، وبنلتزم بضوابط النقل خارج مصر الواردة في قانون حماية البيانات الشخصية ولائحته التنفيذية.</p>
+  <p>لو مش مرتاح للنقل ده، إنت مش مجبر تستخدم فورم الموقع: <b>ابعت طلبك على واتساب</b> <span class="mono" dir="ltr">01041349663</span> ومش هنحتاج منك غير بيانات الطلب الأساسية. وللتحليلات، رفض الكوكيز بيمنع أي بيانات من الوصول لجوجل.</p>
+
+  <h5 id="p7">٧) مدة الاحتفاظ</h5>
+  <p>بنحتفظ بالبيانات للمدة اللي محتاجينها فعلاً، أو للمدة اللي القانون بيفرضها:</p>
+  <table class="t5">
+    <tr><th>نوع البيانات</th><th>مدة الاحتفاظ</th><th>ليه</th></tr>
+    <tr><td>الطلبات والفواتير والسجلات المحاسبية</td><td>٥ سنين</td><td>التزام ضريبي وقانوني</td></tr>
+    <tr><td>محادثات واتساب والبريد والملفات المرفقة</td><td>٢٤ شهر من آخر تواصل</td><td>متابعة الطلب والرجوع للمواصفات المعتمدة</td></tr>
+    <tr><td>التقييمات المنشورة</td><td>لحد ما تطلب الحذف</td><td>موافقتك</td></tr>
+    <tr><td>بيانات Google Analytics</td><td>١٤ شهر</td><td>إعداد الاحتفاظ في جوجل أناليتكس</td></tr>
+    <tr><td>اختيارك في الكوكيز (<span class="mono" dir="ltr">fk_consent_v1</span>)</td><td>لحد ما تمسحه أو تغيّره بنفسك من "إعدادات الكوكيز"</td><td>نحترم اختيارك ومش بنسألك في كل صفحة</td></tr>
+    <tr><td>السلة واللغة والثيم في متصفحك</td><td>لحد ما تمسحها إنت</td><td>حاجة على جهازك إنت، إحنا مش شايفينها</td></tr>
+  </table>
+  <p>بعد ما تخلص المدة، بنحذف البيانات أو بنخليها مجهولة الهوية (من غير ما تربطها بشخص).</p>
+
+<h5 id="p8">٨) حقوقك</h5>
+  <p>قانون حماية البيانات الشخصية بيديك حقوق على بياناتك، وإحنا ملتزمين ننفذها:</p>
+  <ul>
+    <li><b>الاطلاع:</b> تعرف إيه البيانات اللي عندنا عنك بالظبط.</li>
+    <li><b>الحصول على نسخة:</b> تطلب نسخة من بياناتك بشكل مفهوم.</li>
+    <li><b>التصحيح:</b> تصحح أي بيانات غلط أو ناقصة (زي رقم تليفون اتكتب غلط).</li>
+    <li><b>الحذف:</b> تطلب حذف بياناتك، وبنحذف اللي نقدر عليه، مع استثناء اللي القانون بيفرض علينا نحتفظ بيه (زي الفواتير).</li>
+    <li><b>سحب الموافقة:</b> توقف التحليلات في أي وقت من شريط الكوكيز أو من إعدادات المتصفح، ومن غير ما ده يأثر على استخدامك للموقع.</li>
+    <li><b>الاعتراض والتقييد:</b> تعترض على معالجة معينة أو تطلب تقييدها، وبنشرحلك لو فيه سبب قانوني بيمنعنا.</li>
+    <li><b>الشكوى:</b> تشتكي للمركز المصري لحماية البيانات الشخصية.</li>
+  </ul>
+  <p><b>إزاي تمارس حقوقك:</b> كلمنا على واتساب <span class="mono" dir="ltr">01041349663</span> أو على البريد <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a> وقول لنا عايز إيه. الطلبات دي <b>مجانية</b>، وبنرد في مدة أقصاها <b>٣٠ يوم</b> من استلام الطلب. بنطلب منك تأكيد هوية بسيط (زي إنك تبعت من نفس رقم الموبايل اللي عملت بيه الطلب) عشان محدش يقدر ياخد بياناتك بدالك.</p>
+  <p>ولو الطلب معقد ومحتاج وقت أطول، بنبلغك بالتأخير والسبب قبل ما تنتهي المدة.</p>
+
+  <h5 id="p9">٩) الأمان</h5>
+  <p>اللي بنعمله لحماية بياناتك:</p>
+  <ul>
+    <li>الموقع شغال على اتصال مشفر <b>HTTPS</b> بالكامل.</li>
+    <li>الوصول للطلبات والتقييمات مقصور على اللي محتاجينه في الشغل، والحسابات محمية بكلمات سر.</li>
+    <li><b>مفيش بيانات دفع ولا أرقام كروت</b> بتتحفظ عندنا من الموقع، لأن الموقع مفيهوش دفع إلكتروني أصلاً.</li>
+    <li>الملفات والصور اللي بتبعتها بتستخدم في تنفيذ طلبك بس.</li>
+  </ul>
+  <p>مفيش نظام آمن بنسبة ١٠٠٪. لو حصل اختراق بيأثر على بياناتك، بنبلغك وبنبلغ الجهات المختصة في المدة اللي القانون بيحددها، وبنقولك إيه اللي اتأثر وإيه اللي عملناه.</p>
+
+  <h5 id="p10">١٠) الأطفال</h5>
+  <p>الموقع مش موجه للأطفال، وإحنا مش بنجمع بيانات حد تحت <b>١٨ سنة</b> عن قصد. لو إنت تحت ١٨ ومحتاج تطلب حاجة، لازم يكون فيه موافقة من ولي أمرك. ولو وصلتنا بيانات طفل من غير موافقة ولي الأمر، بنحذفها فورًا أول ما نعرف، كلمنا على <span class="mono" dir="ltr">01041349663</span> وبنحذفها.</p>
+
+  <h5 id="p11">١١) قرارات آلية وبروفايلينج</h5>
+  <p>إحنا <b>مش بنستخدم</b> قرارات آلية ولا بروفايلينج ولا تحليل سلوكي بيأثر على حقوقك. مفيش نظام بيقرر بدالك حاجة زي رفض طلب أو تحديد سعر مختلف بشكل آلي. أي قرار في طلبك بيتاخد بواسطة شخص من الفريق.</p>
+
+  <h5 id="p12">١٢) الكوكيز والتخزين المحلي</h5>
+  <p>الموقع بيستخدم تخزين محلي في متصفحك (عشان السلة واللغة والثيم) وكوكيز جوجل للتحليلات بعد موافقتك بس. الجدول الكامل بكل اسم ومدة ونوع، وإزاي ترفضها أو تمسحها، في <a href="cookies.html">سياسة الكوكيز والتخزين المحلي</a>.</p>
+
+  <h5 id="p13">١٣) التعديلات على السياسة</h5>
+  <p>لو غيّرنا طريقة تعاملنا مع البيانات أو غيّرنا حاجة في الصفحة دي، بنحدّث التاريخ والإصدار فوق. التغييرات الجوهرية بنعلن عنها على الموقع قبل ما تتنفذ بمدة معقولة، ولو التغيير محتاج موافقة جديدة بنسألك. السياسة السارية هي النسخة المنشورة على الصفحة دي.</p>
+
+  <h5 id="p14">١٤) الشكاوى وجهة الاتصال</h5>
+  <p>لو عندك أي سؤال أو شكوى بخصوص بياناتك، كلمنا الأول:</p>
+  <ul>
+    <li>واتساب / تليفون: <span class="mono" dir="ltr">01041349663</span></li>
+    <li>البريد: <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a></li>
+    <li>العنوان: ١٠ شارع مصطفى صفوت، حلوان، القاهرة، مصر.</li>
+  </ul>
+  <p>بنحاول نحل أي شكوى في أسرع وقت. ولو ما اتحلتش، من حقك:</p>
+  <ul>
+    <li>تشتكي <b>للمركز المصري لحماية البيانات الشخصية</b> بخصوص موضوعات الخصوصية والبيانات.</li>
+    <li>تشتكي <b>لجهاز حماية المستهلك</b> بخصوص موضوعات الطلبات والأسعار والاسترجاع، الخط الساخن <span class="mono" dir="ltr">19588</span> أو <span class="mono" dir="ltr">info@cpa.gov.eg</span>.</li>
+  </ul>
+  <p>الشروط اللي بتحكم استخدام الموقع موجودة في <a href="terms.html">الشروط والأحكام</a>، وتفاصيل الكوكيز في <a href="cookies.html">سياسة الكوكيز</a>.</p>
+</div>
+    <div class="legal-sep"><span>ENGLISH</span></div>
+    <div class="legal-en"><h2 class="legal-en-h">Privacy Policy</h2>
+  <p class="tiny">Last updated: 21 December 2026, version 2.0</p>
+
+  <p class="lead">This page explains exactly what data is collected on <b>fekrah-adv.com</b>, why, who sees it, how long we keep it, and what your rights are. It is written for this site specifically: every clause is tied to something the site actually does, not generic boilerplate.</p>
+  <p>We comply with Egypt's Personal Data Protection Law No. <b>151 of 2020</b> and its Executive Regulations, and with Consumer Protection Law No. 181 of 2018 when handling your orders.</p>
+
+
+  <h5>1) Who is responsible for your data</h5>
+  <p>Fekrah for Advertising &amp; Printing is the controller of your personal data. It is a sole proprietorship registered under the trade name <b>Maktab Fekrah</b>, owned by <b>Mostafa Ibrahim Mohamed Hussein Mohamed</b>, established in <b>2015</b> with a single branch.</p>
+  <ul>
+    <li><b>Address:</b> 10 Mostafa Safwat St., Helwan, Cairo, Egypt.</li>
+    <li><b>WhatsApp / phone:</b> 01041349663, CEO direct line 01111049778.</li>
+    <li><b>Email for privacy requests:</b> <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a></li>
+    <li><b>Commercial register:</b> 11660 (sole proprietorship), <b>Tax card:</b> 471344052.</li>
+    <li><b>Data protection contact point:</b> the WhatsApp number or email above. We reply within 30 days of receiving your request.</li>
+  </ul>
+
+  <h5>2) Quick map: each part of the site and its data</h5>
+  <table class="t5">
+    <tr><th>Part of the site</th><th>Data</th><th>Where it goes</th><th>Basis</th></tr>
+    <tr>
+      <td>Browsing pages and products</td>
+      <td>No account, no sign-up, nothing requested from you</td>
+      <td>Nothing is sent anywhere (analytics run only with your consent)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Shopping cart</td>
+      <td>Product, size, option, quantity, any notes you type</td>
+      <td>Stored in your own browser (local storage), we never see it until you send an order</td>
+      <td>Necessary to run the cart</td>
+    </tr>
+    <tr>
+      <td>Order form (checkout page)</td>
+      <td>Name, mobile, email (optional), an extra number (optional), plus cart contents</td>
+      <td>Google Sheets via Google Apps Script, then handed to WhatsApp if you choose that route</td>
+      <td>Performing your order and pre-contract steps</td>
+    </tr>
+    <tr>
+      <td>Order number</td>
+      <td>A random reference code generated on submit</td>
+      <td>The same script, to read the order status and show you the number</td>
+      <td>Performing your order</td>
+    </tr>
+    <tr>
+      <td>Reviews page</td>
+      <td>Name (optional), star rating, review text, order or invoice number (optional), contact method (optional, never published)</td>
+      <td>Google Sheets; once approved, the review is published on the page</td>
+      <td>Your consent when you submit it</td>
+    </tr>
+    <tr>
+      <td>Floating WhatsApp button and WhatsApp links</td>
+      <td>The page or product name is pre-filled into the message; your number reaches us when you send it</td>
+      <td>WhatsApp (Meta)</td>
+      <td>Performing your order or answering your question</td>
+    </tr>
+    <tr>
+      <td>Google Analytics 4</td>
+      <td>Pages and events (e.g. WhatsApp clicks), device and browser type, approximate city, visit duration</td>
+      <td>Google, <b>and it does not load at all before you consent</b></td>
+      <td>Your consent, which you can withdraw at any time</td>
+    </tr>
+    <tr>
+      <td>App install prompt (PWA), welcome screen, announcement bar</td>
+      <td>Whether you dismissed the prompt or saw the welcome screen</td>
+      <td>Your browser only</td>
+      <td>Functional (usability)</td>
+    </tr>
+  </table>
+
+  <h5>3) The details, flow by flow</h5>
+
+  <h6>a) Browsing the site</h6>
+  <p>The site has no accounts, no login and no members area, so we ask you for nothing to look at our products or portfolio. Our hosting server keeps ordinary technical logs (such as IP address and time of visit) for security and operation; they are not used for marketing or for building a profile of you.</p>
+
+  <h6>b) Cart and local storage</h6>
+  <p>When you add a product to the cart, the site saves (product, size, option, quantity and any notes you type) in <b>your browser's local storage</b>, on your device, not on our servers. None of it reaches us until you submit an order. The cart survives a page reload, and it is cleared when you send the order to WhatsApp or when you clear your browser data. The full list of storage keys is in our <a href="cookies.html">Cookie Policy</a>.</p>
+
+  <h6>c) The order form</h6>
+  <p>This is the only place on the site where we deliberately ask for personal data. The fields:</p>
+  <ul>
+    <li><b>Full name</b>, required, so we know who the order is for and can issue the invoice.</li>
+    <li><b>Mobile number (WhatsApp)</b>, required, to confirm the order and send you the proof.</li>
+    <li><b>Email</b>, optional, if you want the invoice or files by email.</li>
+    <li><b>Extra number</b>, optional, if you want us to reach you on another line.</li>
+    <li><b>Notes</b>, anything you type is saved with the cart item.</li>
+  </ul>
+  <p>Then, in order:</p>
+  <ol>
+    <li>The order (name, mobile, email if given, items with sizes, quantities and notes, the total where prices are shown, and the date) is sent to <b>Google Sheets</b> through a Google Apps Script, even if you choose to continue on WhatsApp, so that we keep a record of it.</li>
+    <li>The script returns an <b>order number</b> that appears on screen and is recorded for us.</li>
+    <li>If you choose to send on <b>WhatsApp</b>, WhatsApp opens with the order details pre-filled, and the cart is cleared from your browser afterwards.</li>
+  </ol>
+  <p><b>Important:</b> the site <b>does not collect your address</b> and takes no payment data or card numbers, the delivery address and payment method are agreed with you on WhatsApp or by phone when we confirm the order. There is <b>no online payment</b> on the site, so no banking data is ever stored from it.</p>
+  <p>If you submit without continuing to WhatsApp, the order still reaches us in the sheet and we call you on the number you gave.</p>
+
+<h6>d) Reviews page</h6>
+  <p>If you write a review, the form asks for: <b>name (optional)</b>, <b>star rating</b>, <b>review text</b>, <b>order or invoice number (optional)</b>, it helps us confirm the experience was real, and a <b>contact method</b> such as WhatsApp or email (optional).</p>
+  <ul>
+    <li>Your contact method is <b>never shown on the page</b>; we use it only if we need to reach you about the review.</li>
+    <li>Reviews are moderated before publishing, and we publish your name only if you typed it.</li>
+    <li>We may decline to publish a review that contains abuse, another person's personal data, or unlawful content, and we tell you if that happens.</li>
+    <li>A published review stays on the page until you ask us to remove it, and we remove it promptly.</li>
+    <li>If you change your mind before publication, tell us and we delete it.</li>
+  </ul>
+
+  <h6>e) WhatsApp, phone and email</h6>
+  <p>Every page carries a floating WhatsApp button, and there are WhatsApp links throughout the site. The button prepares a message that includes the page or product you are on, so we know what you are asking about, you decide whether to send it. When you contact us on WhatsApp or by phone, we keep the conversation and any files you send (design files, logos) to fulfil the order and follow it up, and as the reference if there is ever a dispute about specifications.</p>
+
+  <h6>f) Analytics (Google Analytics 4)</h6>
+  <p>We use Google Analytics 4 to learn which pages are read most and which products people look for, so we build the site and the range on real evidence. <b>Analytics do not load before you consent</b> from the cookie banner, neither the code nor the cookies are placed beforehand.</p>
+  <p>If you accept, what is measured:</p>
+  <ul>
+    <li>The pages you visit and events (such as clicks on WhatsApp or phone buttons).</li>
+    <li>Approximate country and city (derived from the IP address, not your address).</li>
+    <li>Device, browser and operating system, and visit duration.</li>
+    <li>Random identifiers in Google's cookies (listed in the <a href="cookies.html">Cookie Policy</a>).</li>
+  </ul>
+  <p><b>What we do not do:</b> we have not enabled Google Ads or remarketing, we do not build a marketing profile of you, we do not send your data to any ad network, and we do not sell analytics data. If you decline analytics, the site works fully and looks the same.</p>
+
+  <h6>g) Correspondence</h6>
+  <p>If you email or message us, we keep the message to reply and to do the work. If you ask us to delete it once we are done, we do, unless a legal obligation (such as invoicing) requires us to keep it.</p>
+
+  <h5>4) Legal basis for each processing</h5>
+  <p>Data protection law requires a clear basis for every processing activity. These are ours:</p>
+  <table class="t5">
+    <tr><th>Processing</th><th>Legal basis</th></tr>
+    <tr><td>Receiving your order, fulfilling it, and contacting you about it</td><td>Performance of a contract and pre-contract steps (quotation, proof approval)</td></tr>
+    <tr><td>Issuing invoices and keeping tax records</td><td>A legal obligation on us</td></tr>
+    <tr><td>Publishing your review on the page</td><td>Your consent, given when you submit it</td></tr>
+    <tr><td>Running Google Analytics</td><td>Your consent, which you can withdraw at any time</td></tr>
+    <tr><td>Securing the site, preventing abuse, defending a legal claim</td><td>Legitimate interest, provided it does not override your rights and freedoms</td></tr>
+  </table>
+  <p>We do not send marketing by email or WhatsApp unless you ask for it or agree. If you agree to receive offers, you can stop them at any time with one word.</p>
+
+  <h5>5) Who sees your data</h5>
+  <ul>
+    <li><b>The Fekrah team</b>, sales, accounts and production, each seeing only what their work requires.</li>
+    <li><b>Google</b>, orders and reviews are stored in Google Sheets through Apps Script, and analytics run on Google Analytics 4. Google processes this data on our behalf as a service provider.</li>
+    <li><b>A courier or delivery company</b>, where an order needs delivery, we share the name, number and address only as far as needed to deliver.</li>
+    <li><b>Printers or subcontractors</b>, rarely, if part of the work is produced elsewhere, and only what that part requires.</li>
+    <li><b>Our accountant or auditor</b>, for invoice and tax records.</li>
+    <li><b>Authorities</b>, where the law requires it or under a court order.</li>
+  </ul>
+  <p><b>We do not sell or rent your data, and we do not share it with anyone for marketing.</b> If the establishment's legal form changes or it merges, data transfers with the business under the same safeguards and we tell you.</p>
+
+  <h5>6) Transfer outside Egypt</h5>
+  <p>The Google services we use (Sheets and Analytics) store data on servers outside Egypt. We use them because they are the practical way to run orders and analytics; we carry out the assessment of appropriate safeguards required before relying on them, and we comply with the cross-border transfer rules in the Personal Data Protection Law and its Executive Regulations.</p>
+  <p>If you are not comfortable with that transfer, you are not obliged to use the site form: <b>send your order on WhatsApp</b> at 01041349663 and we will need only the basic order details. For analytics, declining cookies prevents any data reaching Google.</p>
+
+  <h5>7) How long we keep it</h5>
+  <table class="t5">
+    <tr><th>Data</th><th>Retention</th><th>Why</th></tr>
+    <tr><td>Orders, invoices and accounting records</td><td>5 years</td><td>Tax and legal obligation</td></tr>
+    <tr><td>WhatsApp, email conversations and attached files</td><td>24 months from last contact</td><td>Following up the order and referring to approved specifications</td></tr>
+    <tr><td>Published reviews</td><td>Until you ask us to delete them</td><td>Your consent</td></tr>
+    <tr><td>Google Analytics data</td><td>14 months</td><td>Google Analytics retention setting</td></tr>
+    <tr><td>Your cookie choice (<span class="mono" dir="ltr">fk_consent_v1</span>)</td><td>Until you clear it or change it yourself from "Cookie settings"</td><td>To respect your choice without asking on every page</td></tr>
+    <tr><td>Cart, language and theme in your browser</td><td>Until you clear it</td><td>It lives on your device; we never see it</td></tr>
+  </table>
+  <p>After that period we delete the data or make it anonymous so it can no longer be linked to a person.</p>
+
+<h5>8) Your rights</h5>
+  <p>Data protection law gives you rights over your data, and we are committed to honouring them:</p>
+  <ul>
+    <li><b>Access:</b> know exactly what data we hold about you.</li>
+    <li><b>A copy:</b> request a copy of your data in a clear form.</li>
+    <li><b>Correction:</b> fix inaccurate or incomplete data (a mistyped phone number, for example).</li>
+    <li><b>Deletion:</b> ask us to delete your data; we delete what we can, except what the law requires us to keep (such as invoices).</li>
+    <li><b>Withdraw consent:</b> stop analytics at any time from the cookie banner or your browser settings, with no effect on your use of the site.</li>
+    <li><b>Object or restrict:</b> object to a particular processing or ask us to restrict it; we explain if a legal reason prevents us.</li>
+    <li><b>Complain:</b> to the Egyptian Personal Data Protection Center.</li>
+  </ul>
+  <p><b>How to exercise them:</b> message us on WhatsApp at 01041349663 or at <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a> and tell us what you need. These requests are <b>free</b>, and we reply within <b>30 days</b> of receiving the request. We ask for simple proof of identity (such as sending from the same mobile number used for the order) so nobody can obtain your data in your place.</p>
+  <p>If a request is complex and needs longer, we tell you about the delay and the reason before the period ends.</p>
+
+  <h5>9) Security</h5>
+  <ul>
+    <li>The site runs entirely over encrypted <b>HTTPS</b>.</li>
+    <li>Access to orders and reviews is limited to staff who need it, and the accounts are password protected.</li>
+    <li><b>No payment data or card numbers</b> are stored from the site, because the site has no online payment at all.</li>
+    <li>Files and images you send are used only to produce your order.</li>
+  </ul>
+  <p>No system is 100% secure. If a breach affects your data, we notify you and the competent authorities within the period the law sets, and we tell you what was affected and what we did.</p>
+
+  <h5>10) Children</h5>
+  <p>The site is not directed at children, and we do not knowingly collect data from anyone under <b>18</b>. If you are under 18 and need to order, a parent or guardian must agree. If a child's data reaches us without guardian consent, we delete it as soon as we learn of it, call 01041349663 and we will remove it.</p>
+
+  <h5>11) Automated decisions and profiling</h5>
+  <p>We do <b>not</b> use automated decision-making, profiling or behavioural analysis that affects your rights. No system decides for you in a way that refuses an order or sets a different price automatically. Any decision about your order is made by a person on the team.</p>
+
+  <h5>12) Cookies and local storage</h5>
+  <p>The site uses local storage in your browser (for the cart, language and theme) and Google cookies for analytics only after you consent. The full table with every name, duration and type, and how to refuse or clear them, is in our <a href="cookies.html">Cookie and Local Storage Policy</a>.</p>
+
+  <h5>13) Changes to this policy</h5>
+  <p>If we change how we handle data, or change anything on this page, we update the date and version above. Material changes are announced on the site a reasonable time before they take effect, and where a change needs fresh consent we ask for it. The version published on this page is the one in force.</p>
+
+  <h5>14) Complaints and contact</h5>
+  <p>For any question or complaint about your data, contact us first:</p>
+  <ul>
+    <li>WhatsApp / phone: 01041349663</li>
+    <li>Email: <a href="mailto:Fekrah_marketing@outlook.com" class="mono" dir="ltr">Fekrah_marketing@outlook.com</a></li>
+    <li>Address: 10 Mostafa Safwat St., Helwan, Cairo, Egypt.</li>
+  </ul>
+  <p>We try to resolve any complaint quickly. If it is not resolved, you may:</p>
+  <ul>
+    <li>Complain to the <b>Egyptian Personal Data Protection Center</b> on privacy and data matters.</li>
+    <li>Complain to the <b>Consumer Protection Agency</b> on orders, pricing and returns, hotline 19588 or info@cpa.gov.eg.</li>
+  </ul>
+  <p>The terms governing use of the site are in our <a href="terms.html">Terms and Conditions</a>, and cookie details are in the <a href="cookies.html">Cookie Policy</a>.</p>
+</div>
+  </div>
+</main>
+
+<footer class="fk-footer" id="site-footer">
+    <div class="fk-footer-in">
+        <div class="fk-footer-brand">
+            <span class="fk-footer-name">فكرة للدعاية والإعلان</span>
+            <span class="fk-footer-tag">وكالة دعاية وإعلان ومطبعة — حلوان، القاهرة</span>
+        </div>
+        <nav class="fk-footer-links" aria-label="روابط الفوتر">
+            <a href="index.html">الرئيسية</a>
+            <a href="corporate-gifts.html">هدايا الشركات</a>
+            <a href="offset-printing.html">الأوفست والديجيتال</a>
+            <a href="digital-printing.html">الطباعة الديجيتال</a>
+            <a href="signage-cladding.html">الكلادينج واللافتات</a>
+        </nav>
+        <div class="fk-footer-contact">
+            <span class="fk-footer-tel-wrap">هاتف وواتساب: <a class="fk-footer-tel" href="tel:+201041349663" dir="ltr">01041349663</a></span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-addr">١٠ شارع مصطفى صفوت، حلوان، القاهرة</span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <a class="fk-footer-fb" href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener">فيسبوك</a>
+        </div>
+        <div class="fk-footer-note">© ٢٠٢٦ فكرة للدعاية والإعلان — سجل ضريبي 471344052 — الفاتورة الإلكترونية متاحة</div>
+    </div>
+</footer>
+
+    <script src="/js/extras.js" defer></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

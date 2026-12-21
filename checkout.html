@@ -2,24 +2,31 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <!-- Google Analytics 4 -->
+    <!-- Google Analytics 4 — بيتحمّل بعد موافقة الكوكيز بس -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WE9TW1V3DB');
-      /* gtag نفسه بيتحمّل بعد ما الصفحة تخلص أو أول تفاعل، عشان ما يزاحمش تحميل الصفحة */
       (function () {
-        var done = false;
-        function load() {
-          if (done) return; done = true;
+        var ok = false;
+        try { var c = JSON.parse(localStorage.getItem('fk_consent_v1') || 'null'); ok = !!(c && c.analytics === true); } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        var loaded = false;
+        window.fkLoadGA = function () {
+          if (loaded) return; loaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WE9TW1V3DB');
           var s = document.createElement('script');
           s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
           document.head.appendChild(s);
-        }
-        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(load, { timeout: 3000 }); } else { setTimeout(load, 1500); } }
+        };
+        window.fkAnalyticsAllowed = ok;
+        if (!ok) return;
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(window.fkLoadGA, { timeout: 3000 }); } else { setTimeout(window.fkLoadGA, 1500); } }
         if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
-        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, load, { once: true, passive: true }); });
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, window.fkLoadGA, { once: true, passive: true }); });
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -273,6 +280,10 @@ body.white-mode::before{opacity:.07}
             <input type="tel" id="custPhone" placeholder="رقم الموبايل (واتساب)" class="input-field" style="margin-bottom:15px; width:100%; padding:12px; background: var(--bg-primary, #090d14); border: 1px solid var(--border-color, #1e2d42); color:#fff; border-radius:8px;">
             <input type="email" id="custEmail" placeholder="البريد الإلكتروني (اختياري)" class="input-field" dir="ltr" style="margin-bottom:25px; width:100%; padding:12px; background: var(--bg-primary, #090d14); border: 1px solid var(--border-color, #1e2d42); color:#fff; border-radius:8px; text-align:right;">
 
+            <p class="fk-form-consent" style="font-size:.85rem;line-height:1.9;color:var(--text-muted,#94a3b8);margin:0 0 14px">
+                بإرسالك الطلب، انت موافق على <a href="terms.html" style="color:var(--gold-main,#d49b27);text-decoration:underline">الشروط والأحكام</a> و<a href="privacy.html" style="color:var(--gold-main,#d49b27);text-decoration:underline">سياسة الخصوصية</a>، وعلى إننا نتواصل معاك على الرقم اللي كتبته لتنفيذ الطلب. بياناتك بتُستخدم لتنفيذ الطلب والرد عليك بس.
+            </p>
+
             <button onclick="handleOrder('whatsapp')" class="btn-wa">
                 <i class="fab fa-whatsapp"></i> طلب عبر واتساب
             </button>
@@ -317,9 +328,10 @@ body.white-mode::before{opacity:.07}
 
     <div id="phonePopup" class="popup">
       <div class="popup-content">
-        <h3>أدخل رقم هاتف إضافي للتواصل</h3>
+        <h3>رقم هاتف إضافي للتواصل (اختياري)</h3>
+        <p style="font-size:.85rem;color:#94a3b8;margin:0 0 10px">لو حابب تضيف رقم تاني نوصل بيه. مش لازم — اضغط متابعة وهنكمل بالرقم الأساسي.</p>
         <input type="tel" id="extraPhone" placeholder="رقم الهاتف أو واتساب">
-        <button onclick="confirmPhone()">تأكيد</button>
+        <button onclick="confirmPhone()">متابعة</button>
       </div>
     </div>
 
@@ -379,6 +391,7 @@ body.white-mode::before{opacity:.07}
                 API.sendOrderWhatsApp(name, phone, email);
             } else {
                 document.getElementById('phonePopup').style.display = 'flex';
+                setTimeout(function(){ var _i = document.getElementById('extraPhone'); if (_i) _i.focus(); }, 60);
             }
         }
 
@@ -516,7 +529,7 @@ body.white-mode::before{opacity:.07}
             const phone = document.getElementById('custPhone').value;
             const email = (document.getElementById('custEmail').value || '').trim();
 
-            if(!extraPhone || extraPhone.length < 10) {
+            if (extraPhone && extraPhone.length < 10) {
                 alert("من فضلك أدخل رقم صحيح للتواصل");
                 return;
             }
@@ -525,7 +538,7 @@ body.white-mode::before{opacity:.07}
             document.getElementById('formSection').style.display = 'none';
             document.getElementById('loading').style.display = 'block';
 
-            const res = await API.submitOrder(name, phone + " | رقم إضافي: " + extraPhone, email);
+            const res = await API.submitOrder(name, extraPhone ? (phone + " | رقم إضافي: " + extraPhone) : phone, email);
 
             if (res && res.status === 'ok') {
                 fkShowResult('ok', { order: res.order });

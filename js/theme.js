@@ -329,3 +329,116 @@
     [].forEach.call(document.querySelectorAll('a.fk-go.fk-going'), function (a) { a.classList.remove('fk-going'); });
   });
 })();
+
+/* ============================================================
+   فكرة: اللينكات القانونية + موافقة الكوكيز + تحسينات الوصول
+   (مضافة ٢١ ديسمبر ٢٠٢٦)
+   ============================================================ */
+(function () {
+  'use strict';
+  var KEY = 'fk_consent_v1';
+  function isEn() { try { return !!(window.I18N && I18N.lang === 'en'); } catch (e) { return false; } }
+  function t(ar, en) { return isEn() ? en : ar; }
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ analytics: v, at: new Date().toISOString() })); } catch (e) {} }
+
+  function injectCss() {
+    if (document.getElementById('fkLegalCss')) return;
+    var css = ''
+      + 'a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #d49b27 !important;outline-offset:2px !important;border-radius:4px}'
+      + '.fk-legal-links{margin-top:14px;padding-top:10px;border-top:1px solid rgba(148,163,184,.14);font-size:.74rem;line-height:1.9;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;text-align:center}'
+      + '.fk-legal-links a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;opacity:.55;white-space:nowrap}'
+      + '.fk-legal-links a:hover,.fk-legal-links a:focus-visible{opacity:1;color:#d49b27}'
+      + '@media(max-width:600px){.fk-legal-links{gap:2px 14px;font-size:.72rem;line-height:2.1;padding-inline:4px}}'
+      + '.fk-cb{position:fixed;inset-inline:0;bottom:0;z-index:99998;background:#101826;border-top:2px solid #d49b27;color:#e2e8f0;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:inherit;font-size:.92rem;line-height:1.7;box-shadow:0 -8px 30px rgba(0,0,0,.35)}'
+      + 'body.white-mode .fk-cb{background:#fff;color:#0f172a;border-top-color:#a67512;box-shadow:0 -8px 30px rgba(15,23,42,.15)}'
+      + '.fk-cb p{margin:0;max-width:640px}'
+      + '.fk-cb a{color:#d49b27;text-decoration:underline}'
+      + 'body.white-mode .fk-cb a{color:#8a5f0a}'
+      + '.fk-cb-btns{display:flex;gap:8px;flex-shrink:0}'
+      + '.fk-cb button{font-family:inherit;font-size:.9rem;font-weight:700;border-radius:7px;padding:8px 18px;cursor:pointer;border:1px solid #d49b27}'
+      + '.fk-cb .fk-cb-yes{background:#d49b27;color:#0b1220}'
+      + '.fk-cb .fk-cb-no{background:transparent;color:#e2e8f0;border-color:#64748b}'
+      + 'body.white-mode .fk-cb .fk-cb-no{color:#0f172a}'
+      + '@media(max-width:600px){.fk-cb{padding:10px 12px;font-size:.86rem}.fk-cb p{max-width:100%}.fk-cb-btns{width:100%;justify-content:flex-end}}';
+    var st = document.createElement('style');
+    st.id = 'fkLegalCss';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function addLegalLinks() {
+    var footers = document.querySelectorAll('footer');
+    if (!footers.length) return;
+    var f = footers[footers.length - 1];
+    if (f.querySelector('.fk-legal-links')) return;
+    var d = document.createElement('div');
+    d.className = 'fk-legal-links';
+    d.innerHTML = '<a href="/privacy.html">' + t('سياسة الخصوصية', 'Privacy Policy') + '</a>'
+      + '<a href="/terms.html">' + t('الشروط والأحكام', 'Terms') + '</a>'
+      + '<a href="/cookies.html">' + t('سياسة الكوكيز', 'Cookie Policy') + '</a>'
+      + '<a href="#" id="fkCookieSettings">' + t('إعدادات الكوكيز', 'Cookie settings') + '</a>';
+    f.appendChild(d);
+    var s = d.querySelector('#fkCookieSettings');
+    if (s) s.addEventListener('click', function (e) { e.preventDefault(); showBanner(true); });
+  }
+
+  var banner = null;
+  function showBanner(force) {
+    if (banner) { banner.style.display = 'flex'; return; }
+    banner = document.createElement('div');
+    banner.className = 'fk-cb';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', t('موافقة الكوكيز', 'Cookie consent'));
+    banner.innerHTML = '<p>' + t('بنستخدم كوكيز للتحليلات عشان نعرف إيه اللي بيفيد زوارنا. مفيش كوكيز إعلانية ولا تتبع ليك بره الموقع.',
+      'We use analytics cookies to understand what helps our visitors. No advertising cookies, no tracking outside this site.')
+      + ' <a href="/cookies.html">' + t('التفاصيل', 'Details') + '</a></p>'
+      + '<div class="fk-cb-btns">'
+      + '<button type="button" class="fk-cb-no">' + t('رفض', 'Decline') + '</button>'
+      + '<button type="button" class="fk-cb-yes">' + t('موافق', 'Accept') + '</button>'
+      + '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('.fk-cb-yes').addEventListener('click', function () {
+      save(true);
+      banner.style.display = 'none';
+      if (typeof window.fkLoadGA === 'function') window.fkLoadGA();
+    });
+    banner.querySelector('.fk-cb-no').addEventListener('click', function () {
+      save(false);
+      banner.style.display = 'none';
+    });
+  }
+  function initBanner() {
+    var c = read();
+    if (c && typeof c.analytics === 'boolean') return;
+    showBanner(false);
+  }
+
+  function fixWelcome() {
+    var ov = document.getElementById('fekrahWelcomeOverlay');
+    if (!ov) return;
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', t('ترحيب', 'Welcome'));
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && typeof window.closeWelcomeScreen === 'function') window.closeWelcomeScreen();
+    });
+  }
+
+  function boot() {
+    injectCss();
+    addLegalLinks();
+    initBanner();
+    fixWelcome();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  document.addEventListener('fekrah:lang', function () {
+    var d = document.querySelector('.fk-legal-links');
+    if (d && d.parentNode) d.parentNode.removeChild(d);
+    if (banner && banner.parentNode) { banner.parentNode.removeChild(banner); banner = null; }
+    addLegalLinks();
+    var c = read();
+    if (!(c && typeof c.analytics === 'boolean')) showBanner(false);
+  });
+})();
