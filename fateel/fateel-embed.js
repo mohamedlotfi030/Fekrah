@@ -580,7 +580,8 @@ window.FateelResponder = {
         a.onplay = on;
         a.onended = off;
         a.onpause = off;
-        a.src = BASE + "audio/" + id + ".opus";
+        /* BASE هنا هو فولدر الشخصية، والصوت في fateel/audio جنبه */
+        a.src = BASE.replace(/character\/$/, "") + "audio/" + id + ".opus";
         const pr = a.play();
         if (pr && pr.catch) pr.catch(function () { self.speak(text); });
       } catch (e) {
