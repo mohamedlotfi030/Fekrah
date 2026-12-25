@@ -568,7 +568,7 @@ window.FateelResponder = {
 
     /* بيشغّل ملف الصوت بتاع السطر لو موجود (audio/<id>.opus)، ولو مش موجود
        أو المتصفح رفض التشغيل بيرجع لصوت المتصفح. */
-    playClip(id, text) {
+    playClip(id, text, nextId) {
       if (!this.voiceOn) return;
       const self = this;
       const on = function () { self.imgs.forEach(function (i) { i.classList.add("talking"); }); };
@@ -578,7 +578,7 @@ window.FateelResponder = {
         if (!this._clip) { this._clip = new Audio(); this._clip.preload = "none"; }
         const a = this._clip;
         a.onplay = on;
-        a.onended = off;
+        a.onended = function () { off(); if (nextId) self.playClip(nextId, text); };
         a.onpause = off;
         /* BASE هنا هو فولدر الشخصية، والصوت في fateel/audio جنبه */
         a.src = BASE.replace(/character\/$/, "") + "audio/" + id + ".opus";
@@ -843,8 +843,9 @@ window.FateelResponder = {
     addMessage("f", res.text, links);
     state.history.push({ role: "fateel", text: res.text });
     window.Fateel.setExpression(res.expression);
-    const id = clipId || (res.intent && res.intent !== "fallback" ? "ans-" + res.intent : "fallback");
-    window.Fateel.playClip(id, res.text);
+    /* السؤال المقترح بيتقال الأول، وبعده الرد — واللي بيكتب سؤاله بيسمع الرد بس */
+    const ansId = (res.intent && res.intent !== "fallback") ? "ans-" + res.intent : "fallback";
+    window.Fateel.playClip(clipId || ansId, res.text, clipId ? ansId : null);
     syncFace(res.expression);
     el.status.textContent = "مساعد فكرة · بيجاوب على أسئلتك";
   }
