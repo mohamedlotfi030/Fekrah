@@ -566,6 +566,28 @@ window.FateelResponder = {
       window.speechSynthesis.onvoiceschanged = paint;
     },
 
+    /* بيشغّل ملف الصوت بتاع السطر لو موجود (audio/<id>.opus)، ولو مش موجود
+       أو المتصفح رفض التشغيل بيرجع لصوت المتصفح. */
+    playClip(id, text) {
+      if (!this.voiceOn) return;
+      const self = this;
+      const on = function () { self.imgs.forEach(function (i) { i.classList.add("talking"); }); };
+      const off = function () { self.imgs.forEach(function (i) { i.classList.remove("talking"); }); };
+      if (!id) { this.speak(text); return; }
+      try {
+        if (!this._clip) { this._clip = new Audio(); this._clip.preload = "none"; }
+        const a = this._clip;
+        a.onplay = on;
+        a.onended = off;
+        a.onpause = off;
+        a.src = BASE + "audio/" + id + ".opus";
+        const pr = a.play();
+        if (pr && pr.catch) pr.catch(function () { self.speak(text); });
+      } catch (e) {
+        this.speak(text);
+      }
+    },
+
     speak(text) {
       if (!this.voiceOn || !("speechSynthesis" in window)) return;
       const self = this;
@@ -590,6 +612,7 @@ window.FateelResponder = {
     },
 
     stop() {
+      try { if (this._clip) { this._clip.pause(); this._clip.currentTime = 0; } } catch (e) {}
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       this.imgs.forEach(function (i) { i.classList.remove("talking"); });
     }
@@ -755,17 +778,17 @@ window.FateelResponder = {
     state.greeted[key] = true;
     addMessage("f", line, first ? [{ label: first.label, url: first.url }] : []);
     window.Fateel.setExpression("happy");
-    window.Fateel.speak(line);
+    window.Fateel.playClip("pg-" + key, line);
   }
 
   function renderChips(key) {
     const chips = (LINES.pages[key] && LINES.pages[key].chips) || [];
     el.chips.innerHTML = "";
-    chips.forEach(c => {
+    chips.forEach((c, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = c;
-      b.addEventListener("click", () => ask(c));
+      b.addEventListener("click", () => ask(c, "chip-" + key + "-" + (i + 1)));
       el.chips.appendChild(b);
     });
   }
@@ -801,7 +824,7 @@ window.FateelResponder = {
     setTimeout(toBottom, 80);
   }
 
-  async function ask(text) {
+  async function ask(text, clipId) {
     if (!text) return;
     if (!state.open) openPanel();
     addMessage("u", text);
@@ -819,7 +842,8 @@ window.FateelResponder = {
     addMessage("f", res.text, links);
     state.history.push({ role: "fateel", text: res.text });
     window.Fateel.setExpression(res.expression);
-    window.Fateel.speak(res.text);
+    const id = clipId || (res.intent && res.intent !== "fallback" ? "ans-" + res.intent : "fallback");
+    window.Fateel.playClip(id, res.text);
     syncFace(res.expression);
     el.status.textContent = "مساعد فكرة · بيجاوب على أسئلتك";
   }
