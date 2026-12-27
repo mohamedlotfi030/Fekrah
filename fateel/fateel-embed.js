@@ -526,19 +526,24 @@ window.FateelResponder = {
       this.voiceNote = noteEl || null;
 
       /* لو الصورة مش متحددة في الـHTML، نحطها إحنا */
-      const src = BASE + this.current + ".png";
+      const src = BASE + this.current + ".webp";
       this.imgs.forEach(function (im) { if (!im.getAttribute("src")) im.src = src; });
 
-      /* حمّل كل التعبيرات من الأول عشان التبديل يبقى فوري */
-      FACES.forEach(function (n) { const i = new Image(); i.src = BASE + n + ".png"; });
+      /* باقي التعبيرات بتتحمّل أول ما الزائر يفتح فتيل (preloadFaces)، مش مع الصفحة */
 
       this.checkVoices();
+    },
+
+    preloadFaces() {
+      if (this._facesLoaded) return;
+      this._facesLoaded = true;
+      FACES.forEach(function (n) { const i = new Image(); i.src = BASE + n + ".webp"; });
     },
 
     setExpression(name) {
       if (FACES.indexOf(name) === -1 || name === this.current) return;
       this.current = name;
-      const src = BASE + name + ".png";
+      const src = BASE + name + ".webp";
       this.imgs.forEach(function (im) { im.src = src; });
     },
 
@@ -746,6 +751,7 @@ window.FateelResponder = {
   function openPanel() {
     if (state.open) return;
     state.open = true;
+    window.Fateel.preloadFaces();
     el.panel.classList.add("is-open");
     el.panel.setAttribute("aria-hidden", "false");
     el.fab.setAttribute("aria-expanded", "true");
