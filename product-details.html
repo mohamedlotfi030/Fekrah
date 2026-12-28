@@ -135,6 +135,7 @@ body.white-mode::before{opacity:.07}
 <link rel="stylesheet" href="/assets/styles/fk-nav.css">
 </head>
 <body style="background: var(--bg-primary, #090d14); color:white; padding-bottom: 50px;">
+    <script>/* fk-light-default: الوضع الفاتح هو الافتراضي، والاختيار المحفوظ بيغلب */try{if(localStorage.getItem("siteColor")!=="dark"){document.body.classList.add("white-mode");}}catch(e){document.body.classList.add("white-mode");}</script>
 
     <div id="cartOverlay" class="cart-overlay" onclick="UI.toggleCart(false)"></div>
 

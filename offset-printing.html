@@ -225,8 +225,12 @@
         .service-hero {
             padding: 65px 5% 50px;
             text-align: center;
-            background: radial-gradient(circle at top, #131d2e 0%, var(--bg-primary) 75%);
+            background: radial-gradient(circle at top, #24334c 0%, #16202f 75%);
             border-bottom: 1px solid var(--border-color);
+        }
+        /* الوضع الفاتح (الافتراضي): سطح فاتح بدل الكحلي الغامق */
+        body.white-mode .service-hero {
+            background: radial-gradient(circle at top, #eef2f7 0%, #f8fafc 75%);
         }
         .service-hero h1 {
             color: var(--gold-main);
@@ -577,6 +581,7 @@ body.white-mode::before{opacity:.07}
     <link rel="stylesheet" href="assets/styles/fk-hero-video.css">
 </head>
 <body>
+    <script>/* fk-light-default: الوضع الفاتح هو الافتراضي، والاختيار المحفوظ بيغلب */try{if(localStorage.getItem("siteColor")!=="dark"){document.body.classList.add("white-mode");}}catch(e){document.body.classList.add("white-mode");}</script>
 
     <!-- الهيدر -->
     <header class="header">

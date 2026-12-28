@@ -130,6 +130,34 @@
 .rv-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 10px; }
 .rv-tab { border: 1px solid var(--rv-line); background: #0d1522; color: var(--rv-muted); border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 0.85rem; cursor: pointer; }
 .rv-tab.is-on { color: var(--rv-ink); border-color: var(--rv-gold); }
+
+/* ===== الوضع الفاتح (الافتراضي) ===== */
+.rv-page {
+    --rv-bg: #f8fafc;
+    --rv-card: #ffffff;
+    --rv-line: #dbe3ec;
+    --rv-ink: #0f172a;
+    --rv-muted: #475569;
+    --rv-gold: #a67512;
+}
+.rv-note, .rv-reply { background: #f4f7fb; }
+.rv-reply b { color: #a67512; }
+.rv-skel .sk { background: linear-gradient(90deg, #eef2f7 25%, #e2e8f0 37%, #eef2f7 63%); }
+.rv-input, .rv-textarea { background: #ffffff; }
+.rv-star { color: #94a3b8; }
+.rv-btn { background: #eef2f7; }
+.rv-btn:hover { border-color: #a67512; }
+.rv-btn-gold { background: #d49b27; border-color: #d49b27; color: #171205; }
+.rv-ok { border-color: #15803d; background: #ecfdf3; color: #14532d; }
+.rv-err { border-color: #b91c1c; background: #fef2f2; color: #7f1d1d; }
+.rv-badge.pending { color: #7a4a00; border-color: #e0b872; background: #fdf5e3; }
+.rv-badge.published { color: #14532d; border-color: #86c79a; background: #ecfdf3; }
+.rv-badge.rejected { color: #7f1d1d; border-color: #e5a3a3; background: #fef2f2; }
+.rv-dd-menu { box-shadow: 0 12px 30px rgba(15,23,42,.14); }
+.rv-dd-menu a:hover { background: #f1f5f9; color: #a67512; }
+.rv-tab { background: #eef2f7; }
+.rv-tab.is-on { color: #0f172a; border-color: #a67512; }
+.rv-contact a { color: #a67512; }
 </style>
 </head>
 <body class="rv-page">

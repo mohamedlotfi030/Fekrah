@@ -474,6 +474,7 @@ body.white-mode{--fk-spot:166,117,18}
     <link rel="stylesheet" href="assets/styles/fk-hero-video.css">
 </head>
 <body>
+    <script>/* fk-light-default: الوضع الفاتح هو الافتراضي، والاختيار المحفوظ بيغلب */try{if(localStorage.getItem("siteColor")!=="dark"){document.body.classList.add("white-mode");}}catch(e){document.body.classList.add("white-mode");}</script>
 
     <!-- بداية شاشة الترحيب الملكية - فكرة للدعاية والإعلان -->
     <div id="fekrahWelcomeOverlay" class="welcome-overlay">
@@ -628,6 +629,19 @@ body.white-mode{--fk-spot:166,117,18}
             .welcome-en { font-size: 1rem; }
             .welcome-sub-en { font-size: 0.82rem; }
         }
+        /* الوضع الفاتح (الافتراضي) لشاشة الترحيب */
+        body.white-mode .welcome-overlay { background: radial-gradient(circle at center, #ffffff 0%, #eef2f7 100%); }
+        body.white-mode .welcome-box {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: rgba(166, 117, 18, 0.35);
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16), 0 0 30px rgba(212, 155, 39, 0.10);
+        }
+        body.white-mode .welcome-logo { mix-blend-mode: multiply; }
+        body.white-mode .welcome-ar { color: #a67512 !important; }
+        body.white-mode .welcome-sub-ar span { color: #a67512 !important; }
+        body.white-mode .welcome-sub-ar,
+        body.white-mode .welcome-en { color: #0f172a !important; }
+        body.white-mode .welcome-sub-en { color: #475569 !important; }
     </style>
 
     <script>
