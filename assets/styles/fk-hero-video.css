@@ -53,7 +53,7 @@
     rgba(9,13,20,.46) 70%,
     rgba(9,13,20,0) 100%);
 }
-/* ===== الوضع الفاتح (الافتراضي): حجاب فاتح بدل التعتيم، والنص كحلي ===== */
+/* ===== الوضع الفاتح (الافتراضي) ===== */
 body.white-mode .fk-hero-media { background: #eef2f7; }
 body.white-mode .fk-hero-media .fk-hero-still {
   background-color: #eef2f7;
@@ -129,3 +129,48 @@ body:not(.white-mode) .fk-hero-band p,
 body:not(.white-mode) .fk-hero-band p a,
 body:not(.white-mode) .fk-hero-band p span,
 body:not(.white-mode) .service-hero p { color: #e2e8f0 !important; }
+
+/* =====================================================================
+   الهيرو المنقسم (سطح المكتب): نص على اليمين على سطح فاتح نضيف،
+   ومكنة الطباعة على الشمال بقوتها الكاملة، وفاصل ناعم بينهم.
+   الموبايل زي ما هو: صورة ثابتة خلف النص.
+   ===================================================================== */
+@media (min-width: 769px) {
+  /* الفيديو/الصورة في العمود الشمال بعرض 44% وبارتفاع الباند كامل */
+  .fk-hero-band .fk-hero-media,
+  .service-hero .fk-hero-media {
+    right: auto;
+    left: 0;
+    width: 44%;
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 110px), rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 110px), rgba(0,0,0,0) 100%);
+  }
+  /* مفيش أي حجاب فوق الفوتاج: المكنة تبان بكل تفاصيلها */
+  .fk-hero-media::after,
+  .fk-hero-band::after,
+  .service-hero::after { display: none; }
+  /* النص كله في العمود اليمين، محاذاة يمين */
+  .fk-hero-band > :not(.fk-hero-media),
+  .service-hero > :not(.fk-hero-media) {
+    max-width: 52% !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    text-align: right !important;
+  }
+  .service-hero .trust-pills,
+  .service-hero .hero-btns { justify-content: flex-start; }
+  /* مساحة النص فوق وتحت (من غير ما الباند تطول أكتر من اللازم) */
+  .fk-hero-band { padding-top: 40px; padding-bottom: 40px; }
+  .service-hero { padding-top: 40px; padding-bottom: 40px; }
+  .fk-hero-band p { margin-bottom: 0 !important; }
+  .service-hero p { margin-bottom: 20px; }
+  .service-hero .trust-pills { margin-bottom: 20px; }
+  /* على السطح الفاتح مفيش داعي لهالة بيضاء حوالين النص */
+  body.white-mode .fk-hero-band p,
+  body.white-mode .fk-hero-band p a,
+  body.white-mode .fk-hero-band p span,
+  body.white-mode .service-hero p,
+  body.white-mode .service-hero p strong { text-shadow: none; }
+  body.white-mode .fk-hero-band h1,
+  body.white-mode .service-hero h1 { filter: none; }
+}
