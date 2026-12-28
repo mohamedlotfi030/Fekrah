@@ -109,7 +109,8 @@
   }
 
   // ---------- الوضع الفاتح / الداكن ----------
-  function savedLight() { try { return localStorage.getItem(KEY) === 'white'; } catch (e) { return false; } }
+  // الوضع الفاتح هو الافتراضي للزائر الجديد؛ الاختيار المحفوظ (فاتح/داكن) بيغلب
+  function savedLight() { try { var v = localStorage.getItem(KEY); return v === null ? true : v === 'white'; } catch (e) { return true; } }
   var seg = null;
   function paintTheme() {
     var light = body.classList.contains('white-mode');

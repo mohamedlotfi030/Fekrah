@@ -30,8 +30,8 @@
     /* ٢) النص اللي بيضيء: نفس النص، الشفافية بس بتتحرك مع السكرول */
     '.fk-hl{background-image:linear-gradient(to left,#ffe4a8 0%,#ffe4a8 var(--fk-p,0%),rgba(212,155,39,.55) calc(var(--fk-p,0%) + 7%),rgba(212,155,39,.55) 100%);background-repeat:no-repeat;background-size:100% 100%;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}',
     '.fk-hl.fk-hl-ltr{background-image:linear-gradient(to right,#ffe4a8 0%,#ffe4a8 var(--fk-p,0%),rgba(212,155,39,.55) calc(var(--fk-p,0%) + 7%),rgba(212,155,39,.55) 100%)}',
-    'body.white-mode .fk-hl{background-image:linear-gradient(to left,#a67512 0%,#a67512 var(--fk-p,0%),rgba(166,117,18,.42) calc(var(--fk-p,0%) + 7%),rgba(166,117,18,.42) 100%)}',
-    'body.white-mode .fk-hl.fk-hl-ltr{background-image:linear-gradient(to right,#a67512 0%,#a67512 var(--fk-p,0%),rgba(166,117,18,.42) calc(var(--fk-p,0%) + 7%),rgba(166,117,18,.42) 100%)}',
+    'body.white-mode .fk-hl{background-image:linear-gradient(to left,#5c3f07 0%,#5c3f07 var(--fk-p,0%),#8a5f0a calc(var(--fk-p,0%) + 7%),#8a5f0a 100%)}',
+    'body.white-mode .fk-hl.fk-hl-ltr{background-image:linear-gradient(to right,#5c3f07 0%,#5c3f07 var(--fk-p,0%),#8a5f0a calc(var(--fk-p,0%) + 7%),#8a5f0a 100%)}',
     /* ٣) كارت الأعمال اللي بيتبدل: صورة أساسية بتحدد المقاس، وصور فوقها بتبان بالتدريج */
     '.fk-swap{position:relative;display:block}',
     '.fk-swap .fk-sw{position:absolute;top:0;left:0;width:100%;height:100%!important;object-fit:cover;opacity:0;z-index:1}',
