@@ -1,0 +1,70 @@
+/* ===== فيديو مكنة الأوفست في الهيرو (الرئيسية + صفحة الأوفست) ===== */
+.fk-hero-band,
+.service-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.fk-hero-band { padding: 70px 5% 0; }
+.fk-hero-body { padding: 0 5% 70px; }
+
+.fk-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #090d14;
+}
+.fk-hero-media .fk-hero-video,
+.fk-hero-media .fk-hero-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.fk-hero-media .fk-hero-video { object-fit: cover; }
+.fk-hero-media .fk-hero-still {
+  display: none;
+  background: #090d14 url("../media/hero-press-mobile.jpg") center center / cover no-repeat;
+}
+/* طبقة تعتيم تحافظ على تباين العنوان */
+.fk-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 120% at 50% 45%, rgba(9,13,20,.30) 0%, rgba(9,13,20,.55) 60%, rgba(9,13,20,.85) 100%),
+    linear-gradient(180deg, rgba(9,13,20,.75) 0%, rgba(9,13,20,.35) 45%, rgba(9,13,20,.8) 100%);
+}
+/* المحتوى الحالي يفضل فوق الفيديو زي ما هو */
+.fk-hero-band > :not(.fk-hero-media),
+.service-hero > :not(.fk-hero-media) {
+  position: relative;
+  z-index: 1;
+}
+/* الموبايل: صورة ثابتة بدل الفيديو */
+@media (max-width: 768px) {
+  .fk-hero-media .fk-hero-video { display: none; }
+  .fk-hero-media .fk-hero-still { display: block; }
+}
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .fk-hero-media .fk-hero-video { display: none; }
+  .fk-hero-media .fk-hero-still {
+    display: block;
+    background-image: url("../media/hero-press-poster.jpg");
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .fk-hero-media .fk-hero-still {
+    background-image: url("../media/hero-press-mobile.jpg");
+  }
+}
+/* الوضع النهاري: النص يفضل فاتح فوق الفيديو */
+body.white-mode .fk-hero-band h1,
+body.white-mode .service-hero h1 { color: #e8b64a !important; }
+body.white-mode .fk-hero-band p,
+body.white-mode .fk-hero-band p a,
+body.white-mode .service-hero p { color: #e2e8f0 !important; }
