@@ -1172,5 +1172,8 @@ body.white-mode{--fk-spot:166,117,18}
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
 <script src="/fateel/fateel-embed.js" defer></script>
+<script>/* فتيل: متظهرش وهي فوق الهيرو، تظهر بس بعد ما الهيرو يخلص */
+(function(){function u(){var h=document.querySelector('.fk-hero-band, .service-hero');if(!h)return;var r=h.getBoundingClientRect();document.body.classList.toggle('fk-hero-inview', r.bottom>8);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();setTimeout(u,700);setTimeout(u,2000);})();
+</script>
 </body>
 </html>
