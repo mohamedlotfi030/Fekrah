@@ -471,6 +471,7 @@ body.white-mode{--fk-spot:166,117,18}
   ]
 }
     </script>
+    <link rel="stylesheet" href="assets/styles/fk-hero-video.css">
 </head>
 <body>
 
@@ -714,13 +715,24 @@ body.white-mode{--fk-spot:166,117,18}
 
 
     <!-- قسم خدماتنا المتكاملة -->
-    <section id="our-services" class="core-services" style="padding: 70px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
+    <section id="our-services" class="core-services" style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color);">
+      <div class="fk-hero-band">
+        <div class="fk-hero-media" aria-hidden="true">
+          <video class="fk-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/media/hero-press-poster.jpg" tabindex="-1">
+            <source src="assets/media/hero-press.webm" type="video/webm">
+            <source src="assets/media/hero-press.mp4" type="video/mp4">
+          </video>
+          <span class="fk-hero-still"></span>
+        </div>
+
         <h1 style="color: var(--gold-main); font-size: 2.1rem; margin-bottom: 12px; text-align: center;">فكرة للدعاية والإعلان في القاهرة: طباعة أوفست وديجيتال وهدايا شركات مخصصة</h1>
         <p style="color: var(--text-muted); max-width: 780px; margin: 0 auto 45px auto; font-size: 1.05rem; line-height: 1.75; text-align: center;">
             من الفكرة والتصميم وحتى الطباعة والتنفيذ النهائي في القاهرة وجميع محافظات مصر.. نوفر للشركات والمؤسسات كل ما تحتاجه تحت سقف واحد بأعلى جودة وأفضل سعر، مع اعتماد رسمي وفواتير إلكترونية.<br>نقدّم أيضاً الحفر بالليزر وكل ما يخص الطباعة من الألف إلى الياء، وكل ذلك يتم داخل الشركة.
             <br><a href="about.html" style="color: var(--gold-main); text-decoration: none; border-bottom: 1px dashed var(--gold-main); font-weight: bold;">تعرّف على قصة فكرة منذ 2015</a>
         </p>
+      </div>
 
+      <div class="fk-hero-body">
         <div class="services-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1250px; margin: 0 auto;">
             
             <div class="service-box card" style="text-align: right; padding: 30px 25px;">
@@ -867,6 +879,7 @@ body.white-mode{--fk-spot:166,117,18}
                 وسنقوم بتنفيذها لك بأعلى جودة!
             </p>
         </div>
+      </div>
     </section>
 
     <!-- منتجاتنا: روابط لصفحات المنتجات -->
