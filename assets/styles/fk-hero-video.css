@@ -104,10 +104,40 @@ body.white-mode .service-hero h1 {
   position: relative;
   z-index: 2;
 }
-/* الموبايل: صورة ثابتة بدل الفيديو */
+/* =====================================================================
+   الموبايل: بانر المكنة لوحده فوق بعرض الشاشة، والنص كله تحته على أبيض.
+   مفيش أي نص فوق المكنة على الموبايل.
+   ===================================================================== */
 @media (max-width: 768px) {
   .fk-hero-media .fk-hero-video { display: none; }
   .fk-hero-media .fk-hero-still { display: block; }
+
+  .fk-hero-band { padding: 0 5% 0; }
+  .service-hero { padding: 0 5% 40px; }
+
+  .fk-hero-band .fk-hero-media,
+  .service-hero .fk-hero-media {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 228px;
+    margin: 0 -5% 26px;
+  }
+  .fk-hero-media .fk-hero-still { background-position: center center; }
+
+  /* مفيش أي حجاب فوق المكنة على الموبايل */
+  .fk-hero-media::after,
+  .fk-hero-band::after,
+  .service-hero::after { display: none; }
+}
+
+/* ===== شخصية فتيل: متظهرش فوق الهيرو خالص ===== */
+#ft-root .ft-fab { transition: opacity .25s ease, transform .25s ease; }
+body.fk-hero-inview #ft-root .ft-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(.9);
 }
 /* احترام تقليل الحركة */
 @media (prefers-reduced-motion: reduce) {
