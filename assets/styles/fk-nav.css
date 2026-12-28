@@ -228,3 +228,10 @@ body.white-mode .logo{background-image:url("../images/opt/logo-official-horiz-bl
 /* الوضع الفاتح: ذهبي أغمق شوية في الفوتر لتباين أوضح */
 body.white-mode .fk-footer-name{color:#8a5f0a}
 body.white-mode .fk-footer-contact a{color:#8a5f0a}
+
+/* ===== تبديل الوضع: الوضع الجديد بيظهر جوه دايرة بتطلع من زرار التبديل (View Transitions) ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

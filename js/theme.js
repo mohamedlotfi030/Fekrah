@@ -120,17 +120,43 @@
   }
   function reduceMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   var themeTimer = null;
-  function setTheme(light) {
-    // حركة ناعمة وقت التبديل بدل ما الألوان تتقلب مرة واحدة
+  /* الوضع الجديد بيظهر جوه دايرة بتطلع من زرار التبديل نفسه وتكبر لحد ما تغطي الشاشة (View Transitions) */
+  function themeWipe(origin, apply) {
+    if (reduceMotion()) return false;
+    if (typeof document.startViewTransition !== 'function') return false;
+    if (!origin || typeof origin.getBoundingClientRect !== 'function') return false;
+    var rect = origin.getBoundingClientRect();
+    if (!rect.width && !rect.height) return false;
+    var cx = rect.left + rect.width / 2;
+    var cy = rect.top + rect.height / 2;
+    var w = window.innerWidth, h = window.innerHeight;
+    // أطول مسافة من مركز الزرار لأي ركن في الشاشة، عشان الدايرة تغطي كل حاجة
+    var radius = Math.ceil(Math.sqrt(Math.pow(Math.max(cx, w - cx), 2) + Math.pow(Math.max(cy, h - cy), 2)));
+    var transition;
+    try { transition = document.startViewTransition(apply); } catch (e) { return false; }
+    transition.ready.then(function () {
+      document.documentElement.animate(
+        { clipPath: ['circle(0px at ' + cx + 'px ' + cy + 'px)', 'circle(' + radius + 'px at ' + cx + 'px ' + cy + 'px)'] },
+        { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+    return true;
+  }
+  function setTheme(light, origin) {
+    function apply() {
+      body.classList.toggle('white-mode', light);
+      try { localStorage.setItem(KEY, light ? 'white' : 'dark'); } catch (e) {}
+      paintTheme();
+    }
+    if (themeWipe(origin, apply)) return;
+    // المتصفحات القديمة أو تقليل الحركة: نفس التبديل الناعم القديم
     if (!reduceMotion()) {
       var h = document.documentElement;
       h.classList.add('fk-theme-anim');
       clearTimeout(themeTimer);
       themeTimer = setTimeout(function () { h.classList.remove('fk-theme-anim'); }, 500);
     }
-    body.classList.toggle('white-mode', light);
-    try { localStorage.setItem(KEY, light ? 'white' : 'dark'); } catch (e) {}
-    paintTheme();
+    apply();
   }
   /* تبديل اللغة بحركة ناعمة (خروج بسيط ثم دخول) بدل ما الصفحة تتقلب فجأة */
   (function () {
@@ -222,7 +248,7 @@
   });
   seg.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    setTheme(b.dataset.t === 'light');
+    setTheme(b.dataset.t === 'light', b);
   });
   paintLang(); paintTheme();
   document.addEventListener('fekrah:lang', paintLang);
