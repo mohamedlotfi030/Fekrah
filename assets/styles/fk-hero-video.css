@@ -13,7 +13,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: #090d14;
+  background: #1b2536;
 }
 .fk-hero-media .fk-hero-video,
 .fk-hero-media .fk-hero-still {
@@ -27,22 +27,62 @@
 .fk-hero-media .fk-hero-video { object-fit: cover; }
 .fk-hero-media .fk-hero-still {
   display: none;
-  background: #090d14 url("../media/hero-press-mobile.jpg") center center / cover no-repeat;
+  background: #1b2536 url("../media/hero-press-mobile.jpg") center center / cover no-repeat;
 }
-/* طبقة تعتيم تحافظ على تباين العنوان */
+/* ===== الوضع الداكن: تعتيم خفيف، المكنة تفضل واضحة ===== */
 .fk-hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(120% 120% at 50% 45%, rgba(9,13,20,.30) 0%, rgba(9,13,20,.55) 60%, rgba(9,13,20,.85) 100%),
-    linear-gradient(180deg, rgba(9,13,20,.75) 0%, rgba(9,13,20,.35) 45%, rgba(9,13,20,.8) 100%);
+  background: linear-gradient(180deg, rgba(9,13,20,.26) 0%, rgba(9,13,20,.10) 45%, rgba(9,13,20,.30) 100%);
 }
+.fk-hero-band::after,
+.service-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, 96%);
+  top: 6%;
+  bottom: 4%;
+  background: radial-gradient(72% 88% at 50% 45%,
+    rgba(9,13,20,.90) 0%,
+    rgba(9,13,20,.80) 40%,
+    rgba(9,13,20,.46) 70%,
+    rgba(9,13,20,0) 100%);
+}
+/* ===== الوضع الفاتح (الافتراضي): حجاب فاتح بدل التعتيم، والنص كحلي ===== */
+body.white-mode .fk-hero-media { background: #eef2f7; }
+body.white-mode .fk-hero-media .fk-hero-still {
+  background-color: #eef2f7;
+}
+body.white-mode .fk-hero-media::after {
+  background: linear-gradient(180deg,
+    rgba(248,250,252,.52) 0%,
+    rgba(248,250,252,.30) 45%,
+    rgba(248,250,252,.56) 100%);
+}
+body.white-mode .fk-hero-band::after,
+body.white-mode .service-hero::after {
+  background: radial-gradient(64% 84% at 50% 45%,
+    rgba(255,255,255,.94) 0%,
+    rgba(255,255,255,.88) 52%,
+    rgba(255,255,255,.46) 78%,
+    rgba(255,255,255,0) 100%);
+}
+body.white-mode .fk-hero-band p,
+body.white-mode .fk-hero-band p a,
+body.white-mode .fk-hero-band p span,
+body.white-mode .service-hero p,
+body.white-mode .service-hero p strong { color: #1e293b !important; }
+
 /* المحتوى الحالي يفضل فوق الفيديو زي ما هو */
 .fk-hero-band > :not(.fk-hero-media),
 .service-hero > :not(.fk-hero-media) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 /* الموبايل: صورة ثابتة بدل الفيديو */
 @media (max-width: 768px) {
@@ -62,9 +102,10 @@
     background-image: url("../media/hero-press-mobile.jpg");
   }
 }
-/* الوضع النهاري: النص يفضل فاتح فوق الفيديو */
-body.white-mode .fk-hero-band h1,
-body.white-mode .service-hero h1 { color: #e8b64a !important; }
-body.white-mode .fk-hero-band p,
-body.white-mode .fk-hero-band p a,
-body.white-mode .service-hero p { color: #e2e8f0 !important; }
+/* الوضع الداكن: النص يفضل فاتح فوق الفيديو */
+body:not(.white-mode) .fk-hero-band h1,
+body:not(.white-mode) .service-hero h1 { color: #e8b64a !important; }
+body:not(.white-mode) .fk-hero-band p,
+body:not(.white-mode) .fk-hero-band p a,
+body:not(.white-mode) .fk-hero-band p span,
+body:not(.white-mode) .service-hero p { color: #e2e8f0 !important; }
