@@ -254,3 +254,90 @@ body {
         flex: 0 0 50%; /* في الموبايل يظهر شعارين فقط */
     }
 }
+
+
+/* ============================================================
+   Fekrah · 60 / 30 / 10 colour system
+   60%  --fk-canvas    the page and the big empty space
+   30%  --fk-surface   cards, bands, drawer, footer
+   10%  --fk-accent    one gold, only where the visitor acts
+   Loaded through style.css, so every page picks it up. The rules
+   carry `html` in the selector so they win over the per-page
+   palette blocks without touching 30+ files.
+   ============================================================ */
+:root{
+  --fk-canvas:#0c1119; --fk-surface:#141c27; --fk-surface-2:#171f2b;
+  --fk-line:#24303f; --fk-ink:#e9edf3; --fk-muted:#a0aabb;
+  --fk-accent:#c89020; --fk-accent-2:#a8760f; --fk-on-accent:#1a1200;
+  --bg-primary:#0c1119 !important;
+  --bg-card:#141c27 !important;
+  --border-color:#24303f !important;
+  --gold-main:#c89020 !important;
+  --gold-dark:#a8760f !important;
+  --text-primary:#e9edf3 !important;
+  --text-muted:#a0aabb !important;
+  --royal-blue:#184878 !important;
+  --royal-hover:#2a63a0 !important;
+  --shadow-gold:rgba(200,144,32,.18) !important;
+}
+html body.white-mode{
+  --fk-canvas:#f7f4ed; --fk-surface:#ffffff; --fk-surface-2:#fbf8f1;
+  --fk-line:#e2d9c8; --fk-ink:#101827; --fk-muted:#5d6775;
+  --bg-primary:#f7f4ed !important;
+  --bg-card:#ffffff !important;
+  --border-color:#e2d9c8 !important;
+  --gold-main:#7a5a0c !important;
+  --gold-dark:#6b4e0a !important;
+  --text-primary:#101827 !important;
+  --text-muted:#5d6775 !important;
+}
+/* 60% canvas */
+html body{ background-color:#0c1119 !important; color:#e9edf3 !important; }
+html body.white-mode,
+html body.white-mode section,
+html body.white-mode header,
+html body.white-mode footer,
+html body.white-mode .core-services,
+html body.white-mode .cart-drawer,
+html body.white-mode .page-wrap{
+  background-color:#f7f4ed !important;
+  color:#101827 !important;
+  border-color:#e2d9c8 !important;
+}
+html body.white-mode .card,
+html body.white-mode .service-box,
+html body.white-mode .service-card{
+  background-color:#ffffff !important;
+  border-color:#e2d9c8 !important;
+}
+/* headings read in ink: the gold is an action colour, not a headline colour */
+html h1, html h2, html h3, html h4, html h5,
+html .section-title, html .card h3, html .service-box h3{ color:#e9edf3 !important; }
+html body.white-mode h1, html body.white-mode h2, html body.white-mode h3,
+html body.white-mode h4, html body.white-mode h5,
+html body.white-mode .section-title{ color:#101827 !important; }
+/* product pages paint their title from a variable inline; keep it in ink */
+html body #pName{ color:#e9edf3 !important; }
+html body.white-mode #pName{ color:#101827 !important; }
+/* 10% — one flat accent, only on the primary actions */
+html .btn-main, html .btn-primary, html .add-to-cart,
+html .checkout-btn, html .send-btn, html .btn-sheet, html .btn-gold,
+html .btn-outline, html .btn-order{
+  background:#c89020 !important;
+  background-image:none !important;
+  color:#1a1200 !important;
+  border-color:#c89020 !important;
+  box-shadow:none !important;
+}
+html .btn-main:hover, html .btn-primary:hover, html .add-to-cart:hover,
+html .checkout-btn:hover, html .send-btn:hover, html .btn-sheet:hover,
+html .btn-gold:hover, html .btn-outline:hover, html .btn-order:hover{
+  background:#a8760f !important;
+  background-image:none !important;
+  color:#ffffff !important;
+}
+html a:focus-visible, html button:focus-visible, html input:focus-visible,
+html select:focus-visible, html textarea:focus-visible{
+  outline:2px solid #c89020 !important;
+  outline-offset:2px !important;
+}
