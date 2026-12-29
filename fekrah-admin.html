@@ -395,8 +395,8 @@ textarea{min-height:84px;resize:vertical}
 }
 @media(max-width:1000px){
   :root{--sidebar:0px}
-  .sidebar{transform:translateX(115%);transition:transform .28s cubic-bezier(.2,.9,.25,1);width:280px;inset-inline-start:10px;inset-inline-end:auto}
-  .sidebar.open{transform:none}
+  .sidebar{transform:translateX(105%);visibility:hidden;pointer-events:none;transition:transform .28s cubic-bezier(.2,.9,.25,1),visibility .28s;width:280px;inset-inline-start:10px;inset-inline-end:auto}
+  .sidebar.open{transform:none;visibility:visible;pointer-events:auto}
   .main{margin-inline-start:0}
   .hamburger{display:grid}
   .panel{padding:16px 13px 26px;border-radius:22px 22px 0 0;min-height:auto}
@@ -428,6 +428,16 @@ textarea{min-height:84px;resize:vertical}
   .login{padding:24px 20px 22px}
   .search .kbd{display:none}
   .search input[type=text]{padding-inline-end:16px}
+}
+@media(max-width:700px){
+  html,body{overflow-x:clip}
+  .panel{overflow-x:clip}
+  .ann-layout>*,.row2>*,.form-card>*{min-width:0}
+  .form-card{padding:14px}
+  input,select,textarea{min-width:0;max-width:100%}
+  .chk,.hint,.fl{min-width:0;overflow-wrap:anywhere}
+  .ann-strip .txt{white-space:normal}
+  .foot{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
