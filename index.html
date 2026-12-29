@@ -472,6 +472,21 @@ body.white-mode{--fk-spot:166,117,18}
 }
     </script>
     <link rel="stylesheet" href="assets/styles/fk-hero-video.css">
+
+    <style>
+    /* ===== فيديو الأوفست في هيرو الرئيسية على الموبايل =====
+       الأساس: الصورة الثابتة زي ما هي. الفيديو الخفيف يظهر بس لما السكربت اللي تحت
+       يتأكد إن النت والمتصفح يتحملوه، ويرجع للصورة الثابتة لو الفيديو ماشتغلش.
+       الديسكتوب مابيتأثرش خالص (القواعد دي جوه ميديا كويري الموبايل بس). */
+    @media (max-width: 768px) {
+      .fk-hero-band .fk-hero-media.fk-hero-mobile-video .fk-hero-video { display: block; }
+      .fk-hero-band .fk-hero-media.fk-hero-mobile-video.is-playing .fk-hero-still { display: none; }
+    }
+    @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+      .fk-hero-band .fk-hero-media.fk-hero-mobile-video .fk-hero-video { display: none; }
+      .fk-hero-band .fk-hero-media.fk-hero-mobile-video.is-playing .fk-hero-still { display: block; }
+    }
+    </style>
 </head>
 <body>
     <script>/* fk-light-default: الوضع الفاتح هو الافتراضي، والاختيار المحفوظ بيغلب */try{if(localStorage.getItem("siteColor")!=="dark"){document.body.classList.add("white-mode");}}catch(e){document.body.classList.add("white-mode");}</script>
@@ -738,6 +753,39 @@ body.white-mode{--fk-spot:166,117,18}
           </video>
           <span class="fk-hero-still"></span>
         </div>
+        <script>
+        /* فيديو الهيرو على الموبايل: نسخة خفيفة (hero-press-mobile.mp4) بدل الفيديو الكبير.
+           بيشتغل بس على شاشة 768px أو أقل، ولما مفيش تقليل حركة ولا Save-Data ولا نت بطيء.
+           لو الفيديو ماشتغلش لأي سبب، الصورة الثابتة تفضل زي ما هي. */
+        (function () {
+          try {
+            if (!window.matchMedia) return;
+            if (!window.matchMedia('(max-width: 768px)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var c = navigator.connection || {};
+            if (c.saveData === true) return;
+            if (/(^|-)2g$/.test(c.effectiveType || '')) return;
+            var box = document.querySelector('.fk-hero-band .fk-hero-media');
+            var v = box && box.querySelector('.fk-hero-video');
+            if (!v) return;
+            while (v.firstChild) v.removeChild(v.firstChild);
+            var s = document.createElement('source');
+            s.src = 'assets/media/hero-press-mobile.mp4';
+            s.type = 'video/mp4';
+            v.appendChild(s);
+            v.setAttribute('poster', 'assets/media/hero-press-mobile.jpg');
+            v.addEventListener('playing', function () { box.classList.add('is-playing'); }, { once: true });
+            v.addEventListener('error', function () {
+              box.classList.remove('fk-hero-mobile-video');
+              box.classList.remove('is-playing');
+            });
+            box.classList.add('fk-hero-mobile-video');
+            v.load();
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        })();
+        </script>
 
         <h1 style="color: var(--gold-main); font-size: 2.1rem; margin-bottom: 12px; text-align: center;">فكرة للدعاية والإعلان في القاهرة: طباعة أوفست وديجيتال وهدايا شركات مخصصة</h1>
         <p style="color: var(--text-muted); max-width: 780px; margin: 0 auto 45px auto; font-size: 1.05rem; line-height: 1.75; text-align: center;">
