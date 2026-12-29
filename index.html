@@ -934,6 +934,65 @@ body.white-mode{--fk-spot:166,117,18}
     (function(){var g=document.getElementById('productsGrid');if(!g)return;var s='',i;for(i=0;i<8;i++)s+='<div class="card fk-sk" aria-hidden="true"><div class="fk-sk-img"></div><div class="fk-sk-line"></div><div class="fk-sk-line fk-sk-short"></div><div class="fk-sk-btn"></div></div>';g.innerHTML=s;})();
     </script>
 
+
+    <!-- جهّز طلبك: بانل الطلب الكامل -->
+    <section id="fk-builder-cta" aria-labelledby="fkbCtaTitle">
+      <style>
+        #fk-builder-cta{padding:64px 5%;background:var(--bg-primary);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+        .fkb-cta-wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+        .fkb-cta-kicker{display:inline-block;font-size:.74rem;letter-spacing:.14em;color:var(--gold-main);border:1px solid rgba(212,155,39,.45);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+        #fk-builder-cta h2{color:var(--gold-main);font-size:2.1rem;line-height:1.25;margin:0 0 14px}
+        #fk-builder-cta p.fkb-cta-lead{color:var(--text-muted);line-height:1.85;margin:0 0 22px;max-width:52ch}
+        .fkb-cta-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+        .fkb-cta-steps li{display:flex;gap:12px;align-items:flex-start;color:var(--text-primary);font-size:.95rem;line-height:1.6}
+        .fkb-cta-steps b{color:var(--gold-main);font-variant-numeric:tabular-nums;min-width:1.4em}
+        .fkb-cta-steps span{color:var(--text-muted)}
+        .fkb-cta-btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font-family:inherit;font-size:1.05rem;font-weight:800;padding:16px 34px;border-radius:11px;background:linear-gradient(135deg,var(--gold-main),var(--gold-dark));color:#090d14;transition:transform .2s,box-shadow .2s}
+        .fkb-cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,155,39,.28)}
+        .fkb-cta-note{color:var(--text-muted);font-size:.8rem;margin:14px 0 0}
+        .fkb-cta-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28);position:relative;overflow:hidden}
+        .fkb-cta-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(212,155,39,.10),transparent 55%);pointer-events:none}
+        .fkb-cta-card h3{margin:0 0 4px;color:var(--gold-main);font-size:1.05rem}
+        .fkb-cta-card .fkb-cta-sub{margin:0 0 16px;color:var(--text-muted);font-size:.76rem}
+        .fkb-cta-row{margin-bottom:14px}
+        .fkb-cta-row i{display:block;font-style:normal;font-size:.72rem;color:var(--text-muted);margin-bottom:7px}
+        .fkb-cta-chips{display:flex;flex-wrap:wrap;gap:6px}
+        .fkb-cta-chips b{font-weight:600;font-size:.74rem;padding:6px 11px;border-radius:999px;border:1px solid var(--border-color);color:var(--text-primary);background:rgba(255,255,255,.02)}
+        .fkb-cta-chips b.on{background:linear-gradient(135deg,var(--gold-main),var(--gold-dark));color:#090d14;border-color:transparent}
+        .fkb-cta-fake{margin-top:16px;border-radius:10px;background:linear-gradient(135deg,var(--gold-main),var(--gold-dark));color:#090d14;font-weight:800;font-size:.86rem;text-align:center;padding:12px}
+        body.white-mode #fk-builder-cta{background:#fff;border-color:#e2e8f0}
+        body.white-mode .fkb-cta-card{background:#f8fafc;border-color:#dbe2ea;box-shadow:0 14px 40px rgba(15,23,42,.10)}
+        body.white-mode .fkb-cta-chips b{color:#0f172a;background:#fff;border-color:#dbe2ea}
+        body.white-mode #fk-builder-cta p.fkb-cta-lead,body.white-mode .fkb-cta-steps span,body.white-mode .fkb-cta-note,body.white-mode .fkb-cta-card .fkb-cta-sub,body.white-mode .fkb-cta-row i{color:#55617a}
+        body.white-mode .fkb-cta-steps li{color:#0f172a}
+        @media (max-width:900px){.fkb-cta-wrap{grid-template-columns:1fr;gap:30px}#fk-builder-cta h2{font-size:1.6rem}.fkb-cta-card{order:2}}
+        @media (max-width:600px){#fk-builder-cta{padding:44px 6%}.fkb-cta-btn{width:100%;justify-content:center;padding:15px 20px}}
+      </style>
+      <div class="fkb-cta-wrap">
+        <div class="fkb-cta-copy">
+          <span class="fkb-cta-kicker">طلب أسرع</span>
+          <h2 id="fkbCtaTitle">جهّز طلبك في دقيقة</h2>
+          <p class="fkb-cta-lead">بدل ما تبعت ست رسايل وتستنى رد، اختار النوع والكمية والخامة والتشطيب في مكان واحد، والطلب كله يوصلنا رسالة واحدة منظمة — والفريق يرد عليك بعرض السعر.</p>
+          <ol class="fkb-cta-steps">
+            <li><b>١</b><span>نوع الشغل: أوفست، ديجيتال، مجات، شنط، كروت، لافتات…</span></li>
+            <li><b>٢</b><span>الكمية اللي محتاجها بالظبط.</span></li>
+            <li><b>٣</b><span>الخامة أو المقاس، والتشطيب (سلوفان، UV، تطريز…).</span></li>
+            <li><b>٤</b><span>أي تفاصيل تحب تضيفها، وبياناتك للرد.</span></li>
+          </ol>
+          <button type="button" class="fkb-cta-btn" data-fk-builder><i class="fas fa-scroll" aria-hidden="true"></i> ابدأ طلبك</button>
+          <p class="fkb-cta-note">من غير أي سعر معروض: السعر بيتحدد على حسب الكمية والخامة والتشطيب.</p>
+        </div>
+        <div class="fkb-cta-card" aria-hidden="true">
+          <h3>جهّز طلبك</h3>
+          <p class="fkb-cta-sub">كل حاجة في مكان واحد</p>
+          <div class="fkb-cta-row"><i>نوع الشغل</i><div class="fkb-cta-chips"><b class="on">طباعة أوفست</b><b>ديجيتال</b><b>مجات</b><b>كروت</b></div></div>
+          <div class="fkb-cta-row"><i>الكمية</i><div class="fkb-cta-chips"><b>100</b><b class="on">500</b><b>1000</b></div></div>
+          <div class="fkb-cta-row"><i>الخامة والتشطيب</i><div class="fkb-cta-chips"><b class="on">كوشيه 300</b><b class="on">سلوفان مط</b><b>UV بارز</b></div></div>
+          <div class="fkb-cta-fake">ابعت الطلب على واتساب</div>
+        </div>
+      </div>
+    </section>
+
     <!-- قسم شركاء النجاح -->
     <section id="clients" style="padding:60px 5%; background-color: var(--bg-card); color: var(--text-primary); border-top: 1px solid var(--border-color); direction: ltr;">
       <h2 style="text-align:center; color: var(--gold-main); margin-bottom:10px; direction: rtl;">شركاء النجاح</h2>
@@ -1171,6 +1230,7 @@ body.white-mode{--fk-spot:166,117,18}
 </script>
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
+<script src="/js/fk-builder.js" defer></script>
 <script src="/fateel/fateel-embed.js" defer></script>
 <script>/* فتيل: متظهرش وهي فوق الهيرو، تظهر بس بعد ما الهيرو يخلص */
 (function(){function u(){var h=document.querySelector('.fk-hero-band, .service-hero');if(!h)return;var r=h.getBoundingClientRect();document.body.classList.toggle('fk-hero-inview', r.bottom>8);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();setTimeout(u,700);setTimeout(u,2000);})();
