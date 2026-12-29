@@ -1,10 +1,11 @@
 /* ==========================================================================
-   إنترو فكرة — لوجو ريفيل عند أول فتحة في الجلسة
+   إنترو فكرة — اللوجو بينمو ويتفتّح عند أول فتحة في الجلسة
    --------------------------------------------------------------------------
    • بيشتغل مرة واحدة في الجلسة (sessionStorage: fkIntroSeen).
    • بيتخطى خالص لو المستخدم مفعّل prefers-reduced-motion.
    • مفيش مكتبات ولا فيديو: صورة اللوجو الموجودة + SVG + Web Animations.
-   • محتوى الصفحة بيحمّل عادي تحته، والإنترو مجرد طبقة فوقه (~2.5 ثانية).
+   • محتوى الصفحة بيحمّل عادي تحته، والإنترو مجرد طبقة فوقه (~3.1 ثانية).
+   • الحركة مش بتبدأ غير لما صورة اللوجو تكون جاهزة (مفيش لحظة فاضية).
    • أي ضغطة / سكرول / Esc بيتخطى الحركة فورًا.
    • ?fkintro=<ms> بيوقف الحركة عند لحظة معيّنة (لتصوير فريمات المعاينة بس).
    ========================================================================== */
@@ -15,6 +16,21 @@
   var D = document;
   var root = D.documentElement;
 
+  /* لوجو الهيدر بيبدأ يتحمّل من أول لحظة (preload) بدل ما يستنى الـCSS.
+     بنختار نفس النسخة اللي الثيم هيعرضها: الافتراضي فاتح، ولو محفوظ غامق نجيب الغامق. */
+  (function preloadHeaderLogo() {
+    var light = true;
+    try { light = localStorage.getItem('siteColor') !== 'dark'; } catch (e) {}
+    var pre = D.createElement('link');
+    pre.rel = 'preload';
+    pre.as = 'image';
+    pre.setAttribute('fetchpriority', 'high');
+    pre.href = light
+      ? '/assets/images/opt/logo-official-horiz-color-light.webp'
+      : '/assets/images/opt/logo-official-horiz-color.webp';
+    (D.head || root).appendChild(pre);
+  })();
+
   var hit = /[?&]fkintro=(\d+)/.exec(location.search);
   var previewAt = hit ? parseInt(hit[1], 10) : null;
 
@@ -23,6 +39,16 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   }
 
+  /* اللوجو اللي الريفيل بيرسمه: يبدأ تحميله بدري عشان الحركة متستناهوش */
+  (function preloadIntroLogo() {
+    var pre = D.createElement('link');
+    pre.rel = 'preload';
+    pre.as = 'image';
+    pre.setAttribute('fetchpriority', 'high');
+    pre.href = '/assets/images/opt/logo-intro.webp';
+    (D.head || root).appendChild(pre);
+  })();
+
   var mounted = false;
   var finished = false;
   var anims = [];
@@ -30,8 +56,7 @@
 
   root.classList.add('fk-intro-pending');
 
-  /* CSS حرج: يمنع ظهور الموقع للحظة قبل ما يتركب الإنترو.
-     لو الملف الخارجي اتأخر، القاعدة دي لوحدها كفاية إن الشاشة تفضل غامقة. */
+  /* CSS حرج: يمنع ظهور الموقع للحظة قبل ما يتركب الإنترو. */
   var crit = D.createElement('style');
   crit.textContent =
     'html.fk-intro-pending body{visibility:hidden!important}' +
@@ -51,32 +76,35 @@
     }
   }, 1800);
 
+  var STEM_D = 'M50 104 C52.4 95 43.8 91 46.6 84 C49.4 77.4 50 77 50 73.2';
+
   function build() {
     wrap = D.createElement('div');
     wrap.className = 'fk-intro';
     wrap.id = 'fkIntro';
     wrap.innerHTML =
-      '<div class="fk-intro-glow"></div>' +
-      '<div class="fk-intro-flash"></div>' +
-      '<svg class="fk-intro-arc" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">' +
-        '<defs><linearGradient id="fkIntroGold" x1="0" y1="1" x2="1" y2="0">' +
-          '<stop offset="0" stop-color="#8a5c17"></stop>' +
-          '<stop offset="0.35" stop-color="#d49b27"></stop>' +
-          '<stop offset="0.55" stop-color="#f7e3ae"></stop>' +
-          '<stop offset="0.78" stop-color="#d49b27"></stop>' +
-          '<stop offset="1" stop-color="#7a4f14"></stop>' +
-        '</linearGradient></defs>' +
-        '<path d="M-70 512 C 250 516 330 344 620 330 C 900 316 980 132 1270 96"></path>' +
-      '</svg>' +
-      '<div class="fk-intro-stage">' +
+      '<div class="fk-intro-glowbg"></div>' +
+      '<div class="fk-intro-stemwrap">' +
+        '<svg class="fk-intro-stem" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+          '<defs><linearGradient id="fkStemGrad" x1="0" y1="1" x2="0" y2="0">' +
+            '<stop offset="0" stop-color="#7a4f14"></stop>' +
+            '<stop offset="0.45" stop-color="#d49b27"></stop>' +
+            '<stop offset="0.8" stop-color="#f3d79a"></stop>' +
+            '<stop offset="1" stop-color="#fff6da"></stop>' +
+          '</linearGradient></defs>' +
+          '<path class="s-glow" d="' + STEM_D + '"></path>' +
+          '<path class="s-main" d="' + STEM_D + '"></path>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="fk-intro-tip"></div>' +
+      '<div class="fk-intro-lock">' +
         '<div class="fk-intro-mark">' +
+          '<div class="fk-intro-ring"></div>' +
           '<span class="fk-intro-foil"></span>' +
           '<img class="fk-intro-color" src="/assets/images/opt/logo-intro.webp" width="298" height="374" ' +
                'alt="فكرة للدعاية والإعلان" decoding="async">' +
           '<span class="fk-intro-sheen"></span>' +
         '</div>' +
-        '<div class="fk-intro-rule"></div>' +
-        '<div class="fk-intro-name">فكرة للدعاية والإعلان</div>' +
       '</div>' +
       '<button class="fk-intro-skip" type="button" tabindex="0">تخطي</button>';
 
@@ -84,23 +112,40 @@
     mounted = true;
     root.classList.remove('fk-intro-pending');
     root.style.overflow = 'hidden';
-    run();
+    startWhenReady();
+  }
+
+  /* الحركة مش بتبدأ غير لما اللوجو يكون متحمّل ومفكوك، عشان الكشف
+     ميعرضش لحظة فاضية على الشبكات البطيئة. */
+  function startWhenReady() {
+    var started = false;
+    function go() {
+      if (started || finished) return;
+      started = true;
+      run();
+    }
+    var img = wrap.querySelector('.fk-intro-color');
+    if (img && img.decode) {
+      img.decode().then(go, go);
+    } else if (img) {
+      if (img.complete) go();
+      else { img.addEventListener('load', go); img.addEventListener('error', go); }
+    }
+    setTimeout(go, 700);
   }
 
   function run() {
     var q = function (s) { return wrap.querySelector(s); };
+    var lock = q('.fk-intro-lock');
     var mark = q('.fk-intro-mark');
-    var glow = q('.fk-intro-glow');
-    var flash = q('.fk-intro-flash');
-    var arc = q('.fk-intro-arc');
-    var path = q('.fk-intro-arc path');
+    var ring = q('.fk-intro-ring');
     var foil = q('.fk-intro-foil');
     var color = q('.fk-intro-color');
     var sheen = q('.fk-intro-sheen');
-    var rule = q('.fk-intro-rule');
-    var name = q('.fk-intro-name');
+    var stemwrap = q('.fk-intro-stemwrap');
+    var tip = q('.fk-intro-tip');
+    var glowbg = q('.fk-intro-glowbg');
     var skip = q('.fk-intro-skip');
-    var stage = q('.fk-intro-stage');
 
     var A = function (el, frames, opts) {
       var o = { fill: 'both', easing: 'linear' };
@@ -110,53 +155,50 @@
       return a;
     };
 
-    var OUT = 'cubic-bezier(.76,0,.24,1)';
     var SMOOTH = 'cubic-bezier(.62,0,.24,1)';
+    var GROW = 'cubic-bezier(.22,.72,.2,1)';
+    var EXPO = 'cubic-bezier(.16,.84,.24,1)';
 
-    /* ١) القوس الذهبي بيترسم ويعبر الشاشة */
-    path.setAttribute('pathLength', '1');
-    path.style.strokeDasharray = '1';
-    path.style.strokeDashoffset = '1';
+    /* ١) النقطة + الساق بتنمو من تحت لفوق */
+    A(tip, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: 260, delay: 0, easing: 'ease-out' });
+    A(stemwrap, [{ clipPath: 'inset(0% 0 100% 0)' }, { clipPath: 'inset(0% 0 0% 0)' }],
+      { duration: 860, delay: 80, easing: GROW });
+    A(tip, [{ top: '104%' }, { top: '73.2%' }], { duration: 860, delay: 80, easing: GROW });
+    A(tip, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 860, easing: 'ease-in' });
 
-    A(arc, [{ opacity: 0 }, { opacity: 0.9, offset: 0.1 }, { opacity: 0.9, offset: 0.42 }, { opacity: 0 }],
-      { duration: 1000, delay: 40, easing: 'ease-out' });
-    A(path, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-      { duration: 640, delay: 60, easing: SMOOTH });
+    /* ٢) التفتّح من قلب اللمبة */
+    A(mark, [{ clipPath: 'circle(0% at 50% 30%)' }, { clipPath: 'circle(155% at 50% 30%)' }],
+      { duration: 760, delay: 700, easing: SMOOTH });
+    A(lock, [{ transform: 'translateY(-100%) scale(.86)' }, { transform: 'translateY(-100%) scale(1)' }],
+      { duration: 1250, delay: 600, easing: EXPO });
+    A(ring, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.15)' },
+             { opacity: 0.75, transform: 'translate(-50%,-50%) scale(.9)', offset: 0.35 },
+             { opacity: 0, transform: 'translate(-50%,-50%) scale(1.6)' }],
+      { duration: 1150, delay: 700, easing: 'ease-out' });
+    A(glowbg, [{ opacity: 0 }, { opacity: 1, offset: 0.55 }, { opacity: 0.75 }],
+      { duration: 1400, delay: 620, easing: 'ease-out' });
 
-    /* ٢) الهالة */
-    A(glow, [{ opacity: 0, transform: 'scale(.78)' }, { opacity: 1, transform: 'scale(1.06)', offset: 0.55 }, { opacity: 0.72, transform: 'scale(1)' }],
-      { duration: 1500, delay: 120, easing: 'ease-out' });
-
-    /* ٣) اللوجو بيترسم: كشف من الشمال لليمين مع القوس + سكيل ناعم */
-    A(mark, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-      { duration: 720, delay: 320, easing: SMOOTH });
-    A(mark, [{ transform: 'scale(.86)' }, { transform: 'scale(1)' }],
-      { duration: 1080, delay: 260, easing: 'cubic-bezier(.16,.84,.24,1)' });
-
-    /* ٤) لمعة الفويل بتجري جوه شكل اللوجو */
-    A(foil, [{ backgroundPosition: '130% 0' }, { backgroundPosition: '-30% 0' }],
-      { duration: 1500, delay: 360, easing: SMOOTH });
-
-    /* ٥) الاستقرار: الفويل يسلم اللوجو الحقيقي بلونه */
-    A(color, [{ opacity: 0 }, { opacity: 1 }], { duration: 230, delay: 1150, easing: 'ease-out' });
-    A(flash, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 0.9, transform: 'scale(1)', offset: 0.42 }, { opacity: 0, transform: 'scale(1.12)' }],
-      { duration: 620, delay: 1090, easing: 'ease-out' });
+    /* ٣) فويل دهبي بيجري جوه شكل اللوجو، وبعدها اللون الحقيقي */
+    A(foil, [{ backgroundPosition: '120% 0' }, { backgroundPosition: '-30% 0' }],
+      { duration: 1500, delay: 760, easing: SMOOTH });
+    A(color, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1280, easing: 'ease-out' });
     A(sheen, [{ backgroundPosition: '180% 0' }, { backgroundPosition: '-60% 0' }],
-      { duration: 760, delay: 1140, easing: SMOOTH });
+      { duration: 900, delay: 1320, easing: SMOOTH });
 
-    /* ٦) الخط + الاسم */
-    A(rule, [{ width: '0px', opacity: 0 }, { width: '76px', opacity: 1 }],
-      { duration: 480, delay: 1180, easing: SMOOTH });
-    A(name, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 520, delay: 1280, easing: 'cubic-bezier(.22,.9,.3,1)' });
+    /* ٤) تمايل خفيف زي الزهرة */
+    A(lock, [{ transform: 'translateY(-100%) scale(1) rotate(0deg)' },
+             { transform: 'translateY(-100%) scale(1.006) rotate(-.45deg)', offset: 0.45 },
+             { transform: 'translateY(-100%) scale(1.004) rotate(.35deg)', offset: 0.75 },
+             { transform: 'translateY(-100%) scale(1) rotate(0deg)' }],
+      { duration: 2200, delay: 1500, easing: 'ease-in-out' });
+    A(sheen, [{ backgroundPosition: '180% 0' }, { backgroundPosition: '-60% 0' }],
+      { duration: 1000, delay: 2500, easing: SMOOTH });
 
-    A(skip, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1500 });
+    A(skip, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 900 });
 
-    /* ٧) الخروج: الستارة تطلع لفوق والموقع يبان تحتها */
-    A(wrap, [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }],
-      { duration: 560, delay: 1960, easing: OUT });
-    A(stage, [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-26px) scale(1.04)' }],
-      { duration: 620, delay: 1900, easing: OUT });
+    /* ٥) الخروج */
+    A(wrap, [{ opacity: 1 }, { opacity: 0 }], { duration: 280, delay: 2920, easing: 'ease-in' });
 
     if (previewAt !== null) {
       anims.forEach(function (a) { a.pause(); a.currentTime = previewAt; });
@@ -164,7 +206,7 @@
       return;
     }
 
-    var timer = setTimeout(end, 2520);
+    var timer = setTimeout(end, 3260);
 
     function end() {
       if (finished) return;
