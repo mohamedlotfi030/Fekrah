@@ -774,11 +774,17 @@ body.white-mode{--fk-spot:166,117,18}
             s.type = 'video/mp4';
             v.appendChild(s);
             v.setAttribute('poster', 'assets/media/hero-press-mobile.jpg');
-            v.addEventListener('playing', function () { box.classList.add('is-playing'); }, { once: true });
-            v.addEventListener('error', function () {
+            var started = false;
+            function revert() {
+              if (started) return;
               box.classList.remove('fk-hero-mobile-video');
               box.classList.remove('is-playing');
-            });
+              try { v.pause(); } catch (e) {}
+            }
+            v.addEventListener('playing', function () { started = true; box.classList.add('is-playing'); }, { once: true });
+            v.addEventListener('error', revert);
+            s.addEventListener('error', revert);
+            setTimeout(revert, 8000);
             box.classList.add('fk-hero-mobile-video');
             v.load();
             var p = v.play();
