@@ -1,0 +1,178 @@
+/* ==========================================================================
+   إنترو فكرة — لوجو ريفيل عند أول فتحة في الجلسة
+   خفيف: صورة اللوجو الموجودة + SVG + CSS/JS. مفيش فيديو ولا مكتبات.
+   الألوان من هوية الموقع: #060d18 / #101826 للخلفية، والذهبي #d49b27.
+   الحركة كلها بتتبني من js/fk-intro.js (Web Animations) عشان نقدر نتخطاها.
+   ========================================================================== */
+
+.fk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 42%, #101826 0%, #0a111c 45%, #060d18 100%);
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: strict;
+}
+
+/* هالة ذهبية ورا اللوجو */
+.fk-intro-glow {
+  position: absolute;
+  width: 78vmin;
+  height: 78vmin;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 205, 120, 0.26), rgba(212, 155, 39, 0.11) 48%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.78);
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* القوس الذهبي اللي بيترسم ويعبر الشاشة */
+.fk-intro-arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132vw;
+  height: 54vh;
+  transform: translate(-50%, -56%);
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.fk-intro-arc path {
+  fill: none;
+  stroke: url(#fkIntroGold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgba(212, 155, 39, 0.55));
+}
+
+/* المسرح: اللوجو + الخط + الاسم */
+.fk-intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  padding: 0 18px;
+}
+
+.fk-intro-mark {
+  position: relative;
+  width: clamp(190px, 52vw, 340px);
+  aspect-ratio: 298 / 374;
+  transform-origin: 50% 60%;
+  clip-path: inset(0 100% 0 0);
+}
+.fk-intro-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* نسخة الفويل الذهبي: نفس شكل اللوجو بالظبط، بس بماسك على الصورة نفسها */
+.fk-intro-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(104deg, #7a4f14 0%, #b88218 20%, #e8c169 38%, #fff6da 50%, #d49b27 64%, #a3701a 82%, #6f4712 100%);
+  background-size: 240% 100%;
+  background-position: 130% 0;
+  -webkit-mask: url("/assets/images/opt/logo-intro.webp") center/contain no-repeat;
+  mask: url("/assets/images/opt/logo-intro.webp") center/contain no-repeat;
+  pointer-events: none;
+}
+
+/* اللوجو الحقيقي بلونه — بيظهر مع لحظة الاستقرار */
+.fk-intro-color {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: brightness(1.18) saturate(1.06) contrast(1.04);
+}
+
+/* وميض لحظة الاستقرار: بيغطي لحظة تحول الفويل للون */
+.fk-intro-flash {
+  position: absolute;
+  width: 62vmin;
+  height: 62vmin;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 243, 214, 0.55), rgba(240, 205, 120, 0.18) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* لمعة بتعدي جوه شكل اللوجو نفسه */
+.fk-intro-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 38%, rgba(255, 246, 218, 0.85) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 180% 0;
+  -webkit-mask: url("/assets/images/opt/logo-intro.webp") center/contain no-repeat;
+  mask: url("/assets/images/opt/logo-intro.webp") center/contain no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fk-intro-rule {
+  display: block;
+  width: 0;
+  height: 1px;
+  margin-top: 22px;
+  background: linear-gradient(90deg, transparent, #d49b27 22%, #f0cf8a 50%, #d49b27 78%, transparent);
+  opacity: 0;
+}
+
+.fk-intro-name {
+  display: block;
+  margin-top: 12px;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+  font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f6ecd8 !important;
+  text-shadow: 0 1px 12px rgba(0,0,0,.45);
+  opacity: 0;
+  transform: translateY(10px);
+  white-space: nowrap;
+}
+
+.fk-intro-skip {
+  position: absolute;
+  inset-inline-end: 18px;
+  bottom: 22px;
+  z-index: 3;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: rgba(231, 217, 189, 0.62);
+  background: transparent;
+  border: 1px solid rgba(212, 155, 39, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.fk-intro-skip:hover,
+.fk-intro-skip:focus-visible {
+  color: #f0cf8a;
+  border-color: rgba(212, 155, 39, 0.6);
+  outline: none;
+}
+
+/* على الشاشات الصغيرة الارتفاع بيبقى محدود، فاللوجو يبقى أقصر شوية */
+@media (max-height: 620px) {
+  .fk-intro-mark { width: min(52vw, 210px); }
+  .fk-intro-name { margin-top: 10px; }
+  .fk-intro-rule { margin-top: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-intro { display: none !important; }
+}
