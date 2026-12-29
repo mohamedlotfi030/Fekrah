@@ -185,6 +185,7 @@ body.white-mode::before{opacity:.07}
         <div style="flex:1; min-width:280px;">
             <h1 id="pName" style="color:var(--gold-main, #d49b27); margin-bottom:20px; font-size: 2rem;">تحميل...</h1>
             <div id="pPrice" style="display:none; color:#d49b27; font-size:1.35rem; font-weight:800; margin:-6px 0 18px;"></div>
+            <div id="pStaticLink" style="display:none; margin:-6px 0 18px;"><a href="#" style="color:var(--gold-main,#d49b27); font-weight:700; text-decoration:underline;"></a></div>
             
             <div class="selection-group">
                 <label style="display:block; margin-bottom:10px; color: var(--text-muted, #94a3b8);">المقاس / الحجم:</label>
@@ -233,6 +234,18 @@ body.white-mode::before{opacity:.07}
             document.body.classList.add('white-mode');
         }
 
+        var FK_STATIC_PAGE = {
+            bloknote: 'notebooks-diaries.html',
+            mug: 'branded-mugs.html',
+            caps: 'promotional-caps.html',
+            sunshade: 'car-sunshade-printing.html',
+            rollup: 'roll-up-banner.html',
+            xbanner: 'roll-up-banner.html',
+            popupcounter: 'roll-up-banner.html',
+            bcard: 'business-cards.html',
+            tote: 'tote-bags.html'
+        };
+
         let slideTimer = null;
 
         // ضبط عنوان الصفحة والوصف والكانونيكال لكل منتج (عشان جوجل يفهرس كل منتج لوحده)
@@ -254,6 +267,16 @@ body.white-mode::before{opacity:.07}
             if (!product) return false;
             const lang = (window.I18N && I18N.lang) || 'ar';
             document.getElementById('pName').innerText = product.name;
+            var spBox = document.getElementById('pStaticLink');
+            if (spBox) {
+                var spPage = FK_STATIC_PAGE[productType];
+                if (spPage) {
+                    var spA = spBox.querySelector('a');
+                    spA.href = spPage;
+                    spA.textContent = 'المواصفات الكاملة والمقاسات: ' + product.name;
+                    spBox.style.display = 'block';
+                } else { spBox.style.display = 'none'; }
+            }
             document.title = product.name + ' | فكرة';
             var priceBox = document.getElementById('pPrice');
             if (priceBox) {
