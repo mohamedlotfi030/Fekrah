@@ -670,6 +670,8 @@
     <section class="service-hero">
         <div class="fk-hero-media fk-hero-media--digital" aria-hidden="true">
           <video class="fk-hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/digital-hero/hero-still.jpg" tabindex="-1">
+            <source src="assets/digital-hero/hero-m.webm" type="video/webm" media="(max-width: 768px)">
+            <source src="assets/digital-hero/hero-m.mp4" type="video/mp4" media="(max-width: 768px)">
             <source src="assets/digital-hero/hero.webm" type="video/webm">
             <source src="assets/digital-hero/hero.mp4" type="video/mp4">
           </video>
@@ -763,6 +765,19 @@
 /* وضع الصورة الثابتة: لو الفيديو مش موجود أو مش شغال، الصورة تاخد مكانه */
 .service-hero .fk-hero-media--digital.is-still .fk-hero-video { display: none; }
 .service-hero .fk-hero-media--digital.is-still .fk-hero-still { display: block; }
+
+/* ===== الموبايل: الفيديو بيشتغل زي الديسكتوب (ستايل الموقع العام بيخفيه تحت 768) ===== */
+@media (max-width: 768px) {
+  .service-hero .fk-hero-media--digital .fk-hero-video { display: block; }
+  .service-hero .fk-hero-media--digital .fk-hero-still { display: none; }
+  .service-hero .fk-hero-media--digital.is-still .fk-hero-video { display: none; }
+  .service-hero .fk-hero-media--digital.is-still .fk-hero-still { display: block; }
+}
+/* تقليل الحركة: صورة ثابتة برضه على الموبايل */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .service-hero .fk-hero-media--digital .fk-hero-video { display: none; }
+  .service-hero .fk-hero-media--digital .fk-hero-still { display: block; }
+}
 
 </style>
 
@@ -1339,6 +1354,6 @@
 <script>(function(){function u(){var h=document.querySelector('.fk-hero-band, .service-hero');if(!h)return;var r=h.getBoundingClientRect();document.body.classList.toggle('fk-hero-inview', r.bottom>8);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();setTimeout(u,700);setTimeout(u,2000);
 /* لو فيديو الهيرو مش موجود أو مش شغال: الصورة الثابتة تاخد مكانه تلقائي */
 var m=document.querySelector('.fk-hero-media--digital');var v=m&&m.querySelector('.fk-hero-video');
-if(m&&v){var bad=function(){m.classList.add('is-still');};v.addEventListener('error',bad);var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',bad);setTimeout(function(){if(v.networkState===3||(v.readyState===0&&v.error))bad();},3000);}})();</script>
+if(m&&v){var bad=function(){m.classList.add('is-still');};v.addEventListener('error',bad);var ss=v.querySelectorAll('source');if(ss.length)ss[ss.length-1].addEventListener('error',bad);setTimeout(function(){if(v.networkState===3||(v.readyState===0&&v.error))bad();},3000);var mm=window.matchMedia('(max-width: 768px)');function ps(){var w=mm.matches?'assets/digital-hero/hero-still-mobile.jpg':'assets/digital-hero/hero-still.jpg';if(v.getAttribute('poster')!==w)v.setAttribute('poster',w);}ps();if(mm.addEventListener)mm.addEventListener('change',ps);}})();</script>
 </body>
 </html>
