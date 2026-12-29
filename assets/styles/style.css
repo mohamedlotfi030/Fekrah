@@ -341,3 +341,11 @@ html select:focus-visible, html textarea:focus-visible{
   outline:2px solid #c89020 !important;
   outline-offset:2px !important;
 }
+
+/* legacy rules in this file still carry the old cyan/grey; keep them in the system */
+html .card, html .service-box, html .product-card{ border-color:#24303f !important; background-color:#141c27 !important; }
+html body.white-mode .card, html body.white-mode .service-box, html body.white-mode .product-card{ border-color:#e2d9c8 !important; background-color:#ffffff !important; }
+html .card:hover, html .service-box:hover, html .product-card:hover{ border-color:#c89020 !important; }
+html .nav-link:hover, html .nav-link:hover i, html .nav-link:focus{ color:#c89020 !important; }
+html .header, html .footer, html .cart-drawer{ background-color:#0c1119 !important; border-color:#24303f !important; }
+html body.white-mode .header, html body.white-mode .footer, html body.white-mode .cart-drawer{ background-color:#f7f4ed !important; border-color:#e2d9c8 !important; }
