@@ -1,5 +1,5 @@
 const API = {
-    WHATSAPP_NUM: "201041349663",
+    WHATSAPP_NUM: "201111049778",
     GOOGLE_SHEET_URL: "https://script.google.com/macros/s/AKfycbxDGCUYlIeIFROBJLV9un3DcAj7jI6FEB_9wFBb4U_fF-Nni9zBIjUtyAC85a5fCcHd/exec",
 
     // العملة والإجمالي (بيتقرأوا من إعدادات اللوحة، والافتراضي ج.م)
