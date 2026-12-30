@@ -1,6 +1,6 @@
 /* فكرة: زر واتساب العائم + تثبيت التطبيق (PWA) */
 (function () {
-  var NUM = '201041349663';
+  var NUM = '201111049778';
   function pageLabel() {
     var pn = document.getElementById('pName');
     if (pn && pn.textContent && pn.textContent.trim() && pn.textContent.trim() !== 'تحميل...') return 'المنتج: ' + pn.textContent.trim();
