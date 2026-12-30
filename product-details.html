@@ -203,7 +203,7 @@ body.white-mode::before{opacity:.07}
             </div>
 
             <button id="addBtn" class="btn-main" style="width:100%; margin: 30px 0 10px; padding:18px; font-size:1.1rem; border:none; cursor:pointer;">إضافة إلى السلة</button>
-            <a id="askLink" href="https://wa.me/201041349663" target="_blank" rel="noopener" style="display:block;text-align:center;color:#25d366;margin:8px 0 0;text-decoration:none;font-size:1rem;"><i class="fab fa-whatsapp"></i> اسأل عن المنتج ده</a>
+            <a id="askLink" href="https://wa.me/201111049778" target="_blank" rel="noopener" style="display:block;text-align:center;color:#25d366;margin:8px 0 0;text-decoration:none;font-size:1rem;"><i class="fab fa-whatsapp"></i> اسأل عن المنتج ده</a>
             <button onclick="location.href='index.html'" style="width:100%; background:transparent; color: var(--text-muted, #94a3b8); border: 1px solid var(--border-color, #1e2d42); padding:12px; border-radius:8px; cursor:pointer; transition:0.3s;">العودة للمتجر</button>
         </div>
     </div>
@@ -327,7 +327,7 @@ body.white-mode::before{opacity:.07}
             if (slideTimer) clearInterval(slideTimer);
             if (typeof UI !== 'undefined' && UI.startProductSlideshow) slideTimer = UI.startProductSlideshow(productType);
 
-            document.getElementById('askLink').href = 'https://wa.me/201041349663?text=' + encodeURIComponent('مرحباً فكرة، عايز أسأل عن المنتج: ' + product.name);
+            document.getElementById('askLink').href = 'https://wa.me/201111049778?text=' + encodeURIComponent('مرحباً فكرة، عايز أسأل عن المنتج: ' + product.name);
             document.getElementById('addBtn').onclick = () => { Cart.add(productType); };
             if (window.I18N) I18N.refresh();
             return true;
