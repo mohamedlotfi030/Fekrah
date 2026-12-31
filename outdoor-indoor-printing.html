@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google Analytics 4 — بيتحمّل بعد موافقة الكوكيز بس -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var ok = false;
+        try { var c = JSON.parse(localStorage.getItem('fk_consent_v1') || 'null'); ok = !!(c && c.analytics === true); } catch (e) {}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: ok ? 'granted' : 'denied'
+        });
+        var loaded = false;
+        window.fkLoadGA = function () {
+          if (loaded) return; loaded = true;
+          gtag('js', new Date());
+          gtag('config', 'G-WE9TW1V3DB');
+          var s = document.createElement('script');
+          s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-WE9TW1V3DB';
+          document.head.appendChild(s);
+        };
+        window.fkAnalyticsAllowed = ok;
+        if (!ok) return;
+        function idle() { if ('requestIdleCallback' in window) { requestIdleCallback(window.fkLoadGA, { timeout: 3000 }); } else { setTimeout(window.fkLoadGA, 1500); } }
+        if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle, { once: true }); }
+        ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, window.fkLoadGA, { once: true, passive: true }); });
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/js/fk-intro.js"></script>
+    <title>طباعة أوت دور وإن دور في القاهرة والجيزة | يفط وبانرات واستيكر | فكرة</title>
+    <meta name="description" content="طباعة أوت دور وإن دور للشركات والمحلات من خط إنتاجنا في المريوطية - الهرم: يفط وبانرات فليكس، استيكر فينيل للواجهات، براندينج عربيات، أعلام، لايت بوكس، وستاندات للفروع والمعارض، مع التركيب في القاهرة والجيزة.">
+    <link rel="canonical" href="https://fekrah-adv.com/outdoor-indoor-printing.html">
+
+    <!-- Open Graph -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:title" content="طباعة أوت دور وإن دور في القاهرة والجيزة | فكرة للدعاية والإعلان">
+    <meta property="og:description" content="طباعة أوت دور وإن دور للشركات والمحلات من خط إنتاجنا في المريوطية - الهرم: يفط وبانرات فليكس، استيكر فينيل للواجهات، براندينج عربيات، أعلام، لايت بوكس، وستاندات للفروع والمعارض، مع التركيب في القاهرة والجيزة.">
+    <meta property="og:url" content="https://fekrah-adv.com/outdoor-indoor-printing.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://fekrah-adv.com/assets/images/og-fekrah.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="stylesheet" href="assets/styles/fk-icons.css">
+    <link rel="stylesheet" href="assets/styles/style.css">
+
+    <style>
+        :root {
+            --bg-primary: #090d14;
+            --bg-card: #101826;
+            --border-color: #1e2d42;
+            --gold-main: #d49b27;
+            --gold-dark: #b88218;
+            --text-primary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --royal-blue: #1a4b84;
+            --shadow-gold: rgba(212, 155, 39, 0.15);
+        }
+
+        html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-primary) !important;
+            color: var(--text-primary) !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        /* الهيدر */
+        .header {
+            background-color: var(--bg-primary) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 5%;
+        }
+        .logo img { height: 50px; width: auto; display: block; mix-blend-mode: lighten; }
+        .nav-group { display: flex; gap: 15px; align-items: center; }
+        .nav-link {
+            color: var(--text-primary) !important;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+        .nav-link i { color: var(--royal-blue) !important; }
+        .nav-link:hover, .nav-link:hover i { color: var(--gold-main) !important; }
+
+        @media (max-width: 768px) {
+            .header { padding: 10px 3%; }
+            .logo img { height: 36px !important; }
+            .nav-group { gap: 9px !important; }
+            .nav-link { font-size: 0.7rem !important; }
+        }
+
+        /* البانر الرئيسي للصفحة (Hero) */
+        .service-hero {
+            padding: 65px 5% 50px;
+            text-align: center;
+            background: radial-gradient(circle at top, #131d2e 0%, var(--bg-primary) 75%);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .service-hero h1 {
+            color: var(--gold-main);
+            font-size: 2.25rem;
+            max-width: 900px;
+            margin: 0 auto 18px;
+            line-height: 1.4;
+        }
+        .service-hero p {
+            color: var(--text-muted);
+            font-size: 1.08rem;
+            max-width: 780px;
+            margin: 0 auto 28px;
+            line-height: 1.8;
+        }
+        .trust-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .trust-pill {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .trust-pill i { color: var(--gold-main); }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+            color: #090d14 !important;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow-gold); }
+        .btn-wa {
+            background-color: #16a34a;
+            color: #ffffff !important;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-wa:hover { background-color: #15803d; transform: translateY(-2px); }
+
+        /* شبكة منتجات هدايا الشركات */
+        .products-section {
+            padding: 60px 5%;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section-title {
+            text-align: center;
+            color: var(--gold-main);
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 45px;
+            line-height: 1.7;
+        }
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 25px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+        .gift-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .gift-card:hover {
+            border-color: var(--gold-main);
+            box-shadow: 0 8px 25px var(--shadow-gold);
+        }
+        .gift-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+        .gift-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .gift-body h3 {
+            color: var(--gold-main);
+            font-size: 1.25rem;
+            margin: 0 0 10px;
+        }
+        .gift-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0 0 15px;
+        }
+        .gift-specs {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 12px;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+        }
+        .gift-specs span i { color: var(--gold-main); margin-left: 5px; }
+
+        /* قسم الأسئلة الشائعة FAQ */
+        .faq-section {
+            padding: 60px 5%;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+        .faq-item h3 {
+            color: var(--gold-main);
+            font-size: 1.12rem;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-item p {
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.75;
+            font-size: 0.96rem;
+        }
+
+        /* الوضع النهاري */
+        body.white-mode,
+        body.white-mode section,
+        body.white-mode header,
+        body.white-mode footer {
+            background-color: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.white-mode .gift-card,
+        body.white-mode .faq-item,
+        body.white-mode .trust-pill {
+            background-color: #ffffff !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.white-mode h1, body.white-mode h2, body.white-mode h3 { color: #a67512 !important; }
+        body.white-mode p, body.white-mode span, body.white-mode .nav-link { color: #0f172a !important; }
+        body.white-mode .logo { background-color: var(--bg-primary); padding: 4px 12px; border-radius: 8px; }
+        body.white-mode .logo img { mix-blend-mode: normal; }
+    </style>
+<style id="fekrah-watermark">
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(/logo-main.png) center center/min(70vw,460px) no-repeat;opacity:.05}
+body.white-mode::before{opacity:.07}
+@media print{body::before{display:none}}
+</style>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="فكرة">
+<link rel="stylesheet" href="/assets/styles/fk-nav.css">
+    <style id="fk-seo-blocks">
+        .fkb { padding: 55px 5%; background-color: var(--bg-primary); border-bottom: 1px solid var(--border-color); }
+        .fkb:nth-of-type(even) { background-color: var(--bg-card); }
+        .fkb-in { max-width: 1000px; margin: 0 auto; }
+        .fkb h2 { color: var(--gold-main); font-size: 1.6rem; text-align: center; margin: 0 0 10px; }
+        .fkb h3 { color: var(--gold-main); font-size: 1.1rem; margin: 26px 0 10px; }
+        .fkb p, .fkb li { color: var(--text-muted); line-height: 1.95; font-size: .98rem; }
+        .fkb ul, .fkb ol { padding-inline-start: 22px; margin: 0; }
+        .fkb ul li, .fkb ol li { margin-bottom: 6px; }
+        .fkb-sub { text-align: center; color: var(--text-muted); max-width: 760px; margin: 0 auto 30px; line-height: 1.8; }
+        .fkb-table { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; margin: 18px 0 0; }
+        .fkb-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+        .fkb-table th, .fkb-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border-color); font-size: .94rem; color: var(--text-muted); }
+        .fkb-table th { background-color: var(--bg-card); color: var(--gold-main); }
+        .fkb-faq { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+        .fkb-faq .faq-item { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 22px; }
+        .fkb-faq .faq-item h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 9px; font-size: 1.02rem; }
+        .fkb-faq .faq-item p { margin: 0; font-size: .94rem; }
+        .fkb-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
+        .fkb-step { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; }
+        .fkb-step b { display: block; color: var(--gold-main); margin-bottom: 6px; }
+        .fkb-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .fkb-links a { background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); text-decoration: none; padding: 9px 15px; border-radius: 8px; font-size: .92rem; }
+        .fkb-links a:hover { border-color: var(--gold-main); color: var(--gold-main); }
+        body.white-mode .fkb, body.white-mode .fkb-faq .faq-item, body.white-mode .fkb-step, body.white-mode .fkb-links a { background-color: #fff !important; border-color: #cbd5e1 !important; }
+        body.white-mode .fkb-table th { background-color: #f1f5f9 !important; }
+        body.white-mode .fkb p, body.white-mode .fkb li, body.white-mode .fkb-table td { color: #334155 !important; }
+        @media (max-width: 640px) { .fkb { padding: 36px 5%; } .fkb h2 { font-size: 1.3rem; } }
+    </style>
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "طباعة أوت دور وإن دور للشركات في القاهرة والجيزة",
+  "serviceType": "طباعة أوت دور وإن دور",
+  "url": "https://fekrah-adv.com/outdoor-indoor-printing.html",
+  "description": "طباعة يفط وبانرات فليكس واستيكر فينيل وبراندينج عربيات وأعلام ولايت بوكس، ومطبوعات داخلية للفروع والمعارض، من خط إنتاج فكرة في المريوطية - الهرم.",
+  "provider": {
+    "@type": "AdvertisingAgency",
+    "@id": "https://fekrah-adv.com/#organization",
+    "name": "فكرة للدعاية والإعلان - Fekrah Advertising",
+    "url": "https://fekrah-adv.com/",
+    "telephone": "+201111049778",
+    "email": "Fekrah_marketing@outlook.com",
+    "taxID": "471344052",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "١٠ شارع مصطفى صفوت",
+      "addressLocality": "حلوان",
+      "addressRegion": "القاهرة",
+      "addressCountry": "EG"
+    },
+    "location": [
+      {
+        "@type": "Place",
+        "name": "مطابع فكرة الأوفست",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "أبو النمرس",
+          "addressRegion": "الجيزة",
+          "addressCountry": "EG"
+        }
+      },
+      {
+        "@type": "Place",
+        "name": "خط إنتاج أوت دور وإن دور",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "المريوطية - الهرم",
+          "addressRegion": "الجيزة",
+          "addressCountry": "EG"
+        }
+      }
+    ]
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "القاهرة"
+    },
+    {
+      "@type": "City",
+      "name": "الجيزة"
+    },
+    {
+      "@type": "Country",
+      "name": "مصر"
+    }
+  ]
+}</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "إيه الفرق بين الطباعة الأوت دور والطباعة الإن دور؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الأوت دور للإعلانات اللي بتتحط برة في الشمس والمطر زي اليفط والبانرات وواجهات المحلات والعربيات، فبتحتاج خامات وأحبار بتستحمل الجو. الإن دور للاستخدام جوه المكان زي الفروع والمعارض والمولات، فبتهتم بدقة الصورة وحدّة الألوان من مسافة قريبة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتطبعوا وتركبوا كمان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، بنطبع في خط الإنتاج بتاعنا في المريوطية - الهرم، وبنركّب الاستيكر على الزجاج والعربيات واليفط في الموقع، وبنكتب التركيب كبند منفصل في المقايسة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتوصلوا وتشتغلوا فين؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بنخدم الشركات والمحلات في القاهرة والجيزة، وبنقدر ننفذ للفروع في المحافظات حسب الحجم والكمية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "الشغل بياخد وقت قد إيه؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "المدة بتعتمد على المقاس والكمية ونوع الخامة ولو فيه تركيب، وبنكتب ميعاد التسليم بالظبط في المقايسة قبل ما نبدأ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "محتاج أبعت إيه عشان آخد سعر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "المقاس بالسنتيمتر أو المتر، والمكان (برة ولا جوه)، والكمية، وصورة للمكان لو فيه تركيب، والتصميم لو جاهز. لو مش جاهز، فريق التصميم عندنا بيجهزه."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بتصدروا فاتورة إلكترونية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، فكرة للدعاية والإعلان مسجلة ضريبيًا برقم 471344052 وبنصدر فاتورة إلكترونية لكل طلب."
+      }
+    }
+  ]
+}</script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "الرئيسية",
+      "item": "https://fekrah-adv.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "طباعة أوت دور وإن دور",
+      "item": "https://fekrah-adv.com/outdoor-indoor-printing.html"
+    }
+  ]
+}</script>
+</head>
+<body>
+    <script>/* fk-light-default: الوضع الفاتح هو الافتراضي، والاختيار المحفوظ بيغلب */try{if(localStorage.getItem("siteColor")!=="dark"){document.body.classList.add("white-mode");}}catch(e){document.body.classList.add("white-mode");}</script>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/images/opt/logo-main.webp" data-o="logo-main.png" onerror="this.onerror=null;this.src=this.dataset.o" decoding="async" alt="فكرة للدعاية والإعلان">
+            </a>
+        </div>
+        <nav class="nav-group">
+            <a href="index.html" class="nav-link"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+            <a href="offset-printing.html" class="nav-link"><i class="fas fa-print"></i><span>الأوفست والديجيتال</span></a>
+            <a href="signage-cladding.html" class="nav-link"><i class="fas fa-city"></i><span>الكلادينج واللافتات</span></a>
+            <a href="gallery.html" class="nav-link"><i class="fas fa-camera"></i><span>أعمالنا</span></a>
+            <div class="nav-dd">
+<a href="index.html#our-products" class="nav-link nav-dd-btn" role="button" aria-haspopup="true" aria-expanded="false"><i class="fas fa-box-open"></i><span>منتجاتنا</span></a>
+<div class="nav-dd-menu">
+<a href="car-sunshade-printing.html"><i class="fas fa-car"></i><span>شماسي السيارات الدعائية</span></a>
+<a href="branded-mugs.html"><i class="fas fa-mug-hot"></i><span>المجات الحرارية</span></a>
+<a href="promotional-caps.html"><i class="fas fa-hat-cowboy"></i><span>الكابات المطرزة</span></a>
+<a href="notebooks-diaries.html"><i class="fas fa-book"></i><span>نتائج المكتب والأجندات</span></a>
+<a href="roll-up-banner.html"><i class="fas fa-flag"></i><span>رول أب وستاندات</span></a>
+<a href="outdoor-indoor-printing.html"><i class="fas fa-road"></i><span>طباعة أوت دور وإن دور</span></a>
+<a href="events-branding.html"><i class="fas fa-calendar-alt"></i><span>تجهيز الإيفنتات والمعارض</span></a>
+<a href="business-cards.html"><i class="fas fa-id-card"></i><span>الكروت الشخصية</span></a>
+<a href="tote-bags.html"><i class="fas fa-bag-shopping"></i><span>الشنط القماش والدعائية</span></a>
+<a href="index.html#productsGrid" class="all"><i class="fas fa-store"></i><span>كل المنتجات والطلب المباشر</span></a>
+</div>
+</div>
+        </nav>
+    </header>
+
+    <section class="service-hero">
+        <h1>طباعة أوت دور وإن دور للشركات والمحلات في القاهرة والجيزة</h1>
+        <p>
+            بنطبع إعلانات الشارع والواجهات والعربيات، ومطبوعات الفروع والمعارض والمولات، في خط الإنتاج بتاعنا في <strong>المريوطية - الهرم</strong>، وبنسلّم ونركّب للشركات في القاهرة والجيزة.
+        </p>
+        <div class="trust-pills">
+            <div class="trust-pill"><i class="fas fa-building"></i> خط إنتاج خاص في المريوطية - الهرم</div>
+            <div class="trust-pill"><i class="fas fa-ruler-combined"></i> طباعة وتركيب</div>
+            <div class="trust-pill"><i class="fas fa-file-invoice-dollar"></i> سجل ضريبي: 471344052 (فاتورة إلكترونية)</div>
+        </div>
+        <div class="hero-btns">
+            <a href="https://wa.me/201111049778?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%81%D9%83%D8%B1%D8%A9%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%82%D8%A7%D9%8A%D8%B3%D8%A9%20%D8%B7%D8%A8%D8%A7%D8%B9%D8%A9%20%D8%A3%D9%88%D8%AA%20%D8%AF%D9%88%D8%B1%20/%20%D8%A5%D9%86%20%D8%AF%D9%88%D8%B1." target="_blank" rel="noopener" class="btn-wa">
+                <i class="fab fa-whatsapp"></i> اطلب مقايسة على واتساب
+            </a>
+            <a href="gallery.html" class="btn-gold"><i class="fas fa-images"></i> شاهد نماذج من شغلنا</a>
+        </div>
+    </section>
+
+    <section class="print-services-section">
+        <h2 class="section-title">طباعة أوت دور: إعلانات برة المكان</h2>
+        <p class="section-subtitle">خامات وأحبار مخصصة للشمس والمطر والتراب.</p>
+        <div class="intro-box" style="max-width: 980px; margin: 0 auto;">
+            <ul style="padding-right:20px;margin:0">
+                <li style="margin-bottom:10px;line-height:1.8"><strong>يفط وبانرات فليكس:</strong> للواجهات والأسطح والسقالات والطرق، بأي مقاس.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>استيكر فينيل للواجهات:</strong> تغطية زجاج الفروع والمحلات بالكامل أو بشكل جزئي.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>براندينج العربيات والفانات:</strong> تغليف كامل أو جزئي لعربيات التوزيع والفانات والتريلات.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>أعلام ورايات:</strong> أعلام ستان وأعلام خارجية بلوجو الشركة.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>لايت بوكس ولوحات مضيئة:</strong> لوحات بتنور بالليل للمحلات والفروع.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <h2 class="section-title">طباعة إن دور: مطبوعات جوه المكان</h2>
+        <p class="section-subtitle">دقة عالية وألوان حادة للعرض من مسافة قريبة.</p>
+        <div class="intro-box" style="max-width: 980px; margin: 0 auto;">
+            <ul style="padding-right:20px;margin:0">
+                <li style="margin-bottom:10px;line-height:1.8"><strong>بوسترات وبانرات داخلية:</strong> للفروع والمكاتب والمولات وصالات العرض.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>استيكر زجاج وفاترينات:</strong> حملات العروض والمواسم على فاترينات المحلات.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>ستاندات فوم بورد وكرتون:</strong> ستاندات عرض بأشكال مقصوصة ولوحات معلقة فوق الرفوف.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>رول أب وإكس بانر وباك دروب:</strong> للمعارض والمؤتمرات والفروع. شوف <a href="roll-up-banner.html" style="color: var(--gold-main);">صفحة الرول أب والستاندات</a>.</li>
+                <li style="margin-bottom:10px;line-height:1.8"><strong>ديكورات المواسم:</strong> ديكورات رمضان والأعياد والتخفيضات للمحلات والسوبر ماركت.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <h2 class="section-title">يفط المحلات والشركات والكلادينج</h2>
+        <div class="intro-box" style="max-width: 980px; margin: 0 auto;">
+            <p>
+                لو محتاج يافطة محل كاملة بحروف بارزة أو واجهة كلادينج، دي بتتنفذ في قسم اللافتات عندنا. شوف تفاصيلها في <a href="signage-cladding.html" style="color: var(--gold-main);">صفحة اليفط والكلادينج والحروف المضيئة</a>.
+            </p>
+            <p>
+                ولو المطبوعات ورقية بكميات كبيرة زي الكتالوجات والبروشورات، دي بتتطبع في <a href="offset-printing.html" style="color: var(--gold-main);">مطبعة الأوفست بتاعتنا في أبو النمرس</a>، والكميات الصغيرة والعاجلة في <a href="digital-printing.html" style="color: var(--gold-main);">الطباعة الديجيتال</a>.
+            </p>
+        </div>
+    </section>
+
+    <style>.fk-works{padding:50px 20px;max-width:1250px;margin:0 auto}.fk-works h2{text-align:center;color:var(--gold-main);margin-bottom:8px}.fk-works .sub{text-align:center;color:var(--text-muted);margin:0 auto 30px;max-width:720px;line-height:1.7}.fk-works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.fk-works figure{margin:0;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:12px;overflow:hidden;transition:.3s}.fk-works figure:hover{border-color:var(--gold-main)}.fk-works img{width:100%;height:280px;object-fit:cover;display:block}.fk-works figcaption{padding:12px 14px;font-size:.95rem;color:var(--text-primary);line-height:1.6}</style>
+    <section class="fk-works">
+        <h2>من شغلنا في الطباعة الأوت دور والإن دور</h2>
+        <p class="sub">صور حقيقية من شغل اتنفذ لعملائنا. شوف أكتر في <a href="gallery.html" style="color: var(--gold-main);">سابقة الأعمال</a>.</p>
+        <div class="fk-works-grid">
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/passports-branch-glass-branding-01.webp" width="1400" height="714" alt="تغطية واجهات زجاج فرع الإدارة العامة للجوازات والهجرة والجنسية بستيكر مطبوع"><figcaption>تغطية زجاج فرع بستيكر مطبوع</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/gb-auto-van-wrap-01.webp" width="1400" height="809" alt="تغليف فان قطع غيار GB Auto بالكامل بستيكر مطبوع"><figcaption>تغليف فان بالكامل بستيكر مطبوع</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/orascom-satin-flag-01.webp" width="1400" height="787" alt="علم ستان أبيض مطبوع بلوجو أوراسكوم بشرشوبة ذهبي"><figcaption>علم ستان مطبوع بلوجو الشركة</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/fall-season-lightbox-01.webp" width="900" height="506" alt="لايت بوكس مطبوع لموسم الخريف"><figcaption>لايت بوكس مطبوع</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/ramadan-tv-standee-01.webp" width="1125" height="1400" alt="ستاند عرض رمضاني بشكل تليفزيونات قديمة مطبوع على فوم بورد"><figcaption>ستاند عرض رمضاني على فوم بورد</figcaption></figure>
+            <figure><img loading="lazy" decoding="async" src="assets/images/works/supermarket-sale-hanging-sign-01.webp" width="752" height="1400" alt="لوحة تخفيضات فوم بورد معلقة فوق رف عرض في سوبر ماركت"><figcaption>لوحة تخفيضات معلقة في سوبر ماركت</figcaption></figure>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2 class="section-title">أسئلة شائعة عن الطباعة الأوت دور والإن دور</h2>
+        <div class="faq-container">
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> إيه الفرق بين الطباعة الأوت دور والطباعة الإن دور؟</h3><p>الأوت دور للإعلانات اللي بتتحط برة في الشمس والمطر زي اليفط والبانرات وواجهات المحلات والعربيات، فبتحتاج خامات وأحبار بتستحمل الجو. الإن دور للاستخدام جوه المكان زي الفروع والمعارض والمولات، فبتهتم بدقة الصورة وحدّة الألوان من مسافة قريبة.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتطبعوا وتركبوا كمان؟</h3><p>أيوه، بنطبع في خط الإنتاج بتاعنا في المريوطية - الهرم، وبنركّب الاستيكر على الزجاج والعربيات واليفط في الموقع، وبنكتب التركيب كبند منفصل في المقايسة.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتوصلوا وتشتغلوا فين؟</h3><p>بنخدم الشركات والمحلات في القاهرة والجيزة، وبنقدر ننفذ للفروع في المحافظات حسب الحجم والكمية.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> الشغل بياخد وقت قد إيه؟</h3><p>المدة بتعتمد على المقاس والكمية ونوع الخامة ولو فيه تركيب، وبنكتب ميعاد التسليم بالظبط في المقايسة قبل ما نبدأ.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> محتاج أبعت إيه عشان آخد سعر؟</h3><p>المقاس بالسنتيمتر أو المتر، والمكان (برة ولا جوه)، والكمية، وصورة للمكان لو فيه تركيب، والتصميم لو جاهز. لو مش جاهز، فريق التصميم عندنا بيجهزه.</p></div>
+            <div class="faq-item"><h3><i class="fas fa-question-circle"></i> بتصدروا فاتورة إلكترونية؟</h3><p>أيوه، فكرة للدعاية والإعلان مسجلة ضريبيًا برقم 471344052 وبنصدر فاتورة إلكترونية لكل طلب.</p></div>
+        </div>
+    </section>
+
+    <section class="process-section" style="text-align: center;">
+        <h2 class="section-title">عندك مكان محتاج يتطبع ويتركب؟</h2>
+        <p class="section-subtitle">ابعت المقاسات وصورة للمكان، ونرد عليك بمقايسة مكتوبة وميعاد تسليم واضح.</p>
+        <div class="hero-btns">
+            <a href="https://wa.me/201111049778" target="_blank" rel="noopener" class="btn-wa"><i class="fab fa-whatsapp"></i> واتساب</a>
+            <a href="tel:+201111049778" class="btn-gold"><i class="fas fa-phone-volume"></i> 01111049778</a>
+            <a href="tel:+201275209778" class="btn-gold"><i class="fas fa-phone-volume"></i> 01275209778</a>
+        </div>
+    </section>
+
+<footer class="fk-footer" id="site-footer">
+    <div class="fk-footer-in">
+        <div class="fk-footer-brand">
+            <span class="fk-footer-name">فكرة للدعاية والإعلان</span>
+            <span class="fk-footer-tag">وكالة دعاية وإعلان ومطبعة — حلوان، القاهرة</span>
+        </div>
+        <nav class="fk-footer-links" aria-label="روابط الفوتر">
+            <a href="index.html">الرئيسية</a>
+            <a href="corporate-gifts.html">هدايا الشركات</a>
+            <a href="offset-printing.html">الأوفست والديجيتال</a>
+            <a href="digital-printing.html">الطباعة الديجيتال</a>
+            <a href="signage-cladding.html">الكلادينج واللافتات</a>
+            <a href="outdoor-indoor-printing.html">الأوت دور والإن دور</a>
+            <a href="events-branding.html">الإيفنتات والمعارض</a>
+            <a href="reviews.html">آراء عملائنا</a>
+        </nav>
+        <div class="fk-footer-contact">
+            <span class="fk-footer-tel-wrap">هاتف وواتساب: <a class="fk-footer-tel" href="tel:+201111049778" dir="ltr">01111049778</a></span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-tel-wrap">هاتف: <a class="fk-footer-tel" href="tel:+201275209778" dir="ltr">01275209778</a></span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-addr">١٠ شارع مصطفى صفوت، حلوان، القاهرة</span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <span class="fk-footer-addr">مطابعنا: أوفست أبو النمرس - الجيزة · أوت دور وإن دور المريوطية - الهرم</span>
+            <span class="fk-footer-sep" aria-hidden="true">·</span>
+            <a class="fk-footer-fb" href="https://www.facebook.com/profile.php?id=61596525311584" target="_blank" rel="noopener">فيسبوك</a>
+        </div>
+        <div class="fk-footer-note">© ٢٠٢٦ فكرة للدعاية والإعلان — سجل ضريبي 471344052 — الفاتورة الإلكترونية متاحة</div>
+    </div>
+</footer>
+
+    <script>
+        function toggleColor() {
+            document.body.classList.toggle('white-mode');
+            localStorage.setItem('siteColor', document.body.classList.contains('white-mode') ? 'white' : 'dark');
+        }
+        if (localStorage.getItem('siteColor') === 'white') {
+            document.body.classList.add('white-mode');
+        }
+    </script>
+    <script src="/js/extras.js" defer></script>
+    <script>
+    // تتبع نقرات واتساب والاتصال في Google Analytics
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var h = a.getAttribute('href') || '';
+        var t = (a.textContent || '').trim().slice(0, 60);
+        if (h.indexOf('wa.me') > -1 || h.indexOf('api.whatsapp.com') > -1) {
+            gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: t });
+        } else if (h.indexOf('tel:') === 0) {
+            gtag('event', 'phone_click', { page_path: location.pathname, link_text: t });
+        }
+    });
+    </script>
+<script src="/js/i18n.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/fk-builder.js" defer></script>
+<script src="/fateel/fateel-embed.js" defer></script>
+</body>
+</html>
