@@ -105,6 +105,14 @@
       out.push(ddBox('fa-gift', 'خدماتنا', 'Services', [{ items: NAV_SERVICES }]));
       out.push(ddBox('fa-box-open', 'منتجاتنا', 'Products', [{ items: NAV_PRODUCTS }]));
     }
+    // زرار "اطلب عرض سعر": أول حاجة في قائمة الموبايل، وزرار ذهبي في آخر القائمة على الكمبيوتر
+    var q = document.createElement('a');
+    q.className = 'nav-link fk-quote';
+    q.href = 'https://wa.me/201111049778?text=' + encodeURIComponent(txt('أهلاً فكرة، عايز عرض سعر لـ ', 'Hello Fekrah, I would like a quote for '));
+    q.target = '_blank'; q.rel = 'noopener';
+    q.innerHTML = '<i class="fas fa-file-invoice-dollar"></i><span>' + txt('اطلب عرض سعر', 'Get a Quote') + '</span>';
+    q.addEventListener('click', function () { try { if (window.gtag) gtag('event', 'quote_click', { link_url: q.href }); } catch (e) {} });
+    out.push(q);
     out.forEach(function (el) { nav.insertBefore(el, cart || null); });
   }
 

@@ -236,3 +236,13 @@ body.white-mode .fk-footer-contact a{color:#8a5f0a}
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* زرار "اطلب عرض سعر" في الهيدر (يناير 2027) */
+.header .nav-group .nav-link.fk-quote{background:#d49b27;color:#0f172a!important;border-radius:22px;padding:8px 16px;font-weight:700;flex-direction:row;gap:7px;white-space:nowrap;box-shadow:0 3px 10px rgba(212,155,39,.35)}
+.header .nav-group .nav-link.fk-quote span,.header .nav-group .nav-link.fk-quote i{color:#0f172a!important}
+.header .nav-group .nav-link.fk-quote:hover{background:#e6ad3a}
+body.white-mode .header .nav-group .nav-link.fk-quote{background:#a67512;color:#fff!important}
+body.white-mode .header .nav-group .nav-link.fk-quote span,body.white-mode .header .nav-group .nav-link.fk-quote i{color:#fff!important}
+@media (max-width:1200px){
+  .header .nav-group .nav-link.fk-quote{order:-1;border-radius:0;justify-content:flex-start;padding:14px 5%;box-shadow:none}
+}

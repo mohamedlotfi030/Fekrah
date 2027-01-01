@@ -31,7 +31,7 @@
     wa.id = 'fkWa'; wa.href = waHref(); wa.target = '_blank'; wa.rel = 'noopener';
     wa.setAttribute('aria-label', 'تواصل معنا عبر واتساب');
     wa.innerHTML = '<i class="fab fa-whatsapp"></i>';
-    wa.addEventListener('click', function () { wa.href = waHref(); });
+    wa.addEventListener('click', function () { wa.href = waHref(); try { if (window.gtag) gtag('event', 'whatsapp_click', { link_url: wa.href }); } catch (e) {} });
     setTimeout(function () { wa.href = waHref(); }, 1500);
     document.body.appendChild(wa);
 
