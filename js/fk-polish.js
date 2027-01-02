@@ -6,6 +6,9 @@
    ٢) ظهور هادي للأقسام والكروت مع السكرول (فكرة Motion inView / Animate UI)
    ٣) شريط شركاء النجاح: أطراف بتختفي بنعومة + وقفة بالماوس والكيبورد (فكرة Magic UI Marquee)
    ٤) أزرار فلاتر المعرض: خلفية ذهبية بتتزحلق للزرار المختار (فكرة Segmented Control من affectUI)
+   ٥) خط ذهبي رفيع فوق الصفحة بيبيّن وصلت لفين (فكرة Scroll Progress من Magic UI) — CSS بس، من غير جافاسكربت
+   ٦) لمعة بتعدي مرة واحدة على الأزرار الذهبية لما الماوس يقف عليها (فكرة Shiny Button من Magic UI)
+   ٧) العناوين بتظهر بمسحة ناعمة من اليمين (فكرة Text Reveal من React Bits) — من غير تقطيع الكلام، فالعربي والترجمة سليمين
    منحنى الحركة: cubic-bezier(.22,1,.36,1) — easeOutQuint، هادي ومن غير ارتداد.
    أي مستخدم طالب تقليل الحركة بياخد كل حاجة ثابتة وظاهرة على طول.
    ========================================================================== */
@@ -38,7 +41,16 @@
     '.fk-seg .filter-btn{position:relative;z-index:1}',
     '.fk-seg .filter-btn.active,body.white-mode .fk-seg .filter-btn.active{background:transparent!important;box-shadow:none!important}',
     '.fk-seg-pill{position:absolute;top:0;left:0;z-index:0;border-radius:30px;pointer-events:none;background:linear-gradient(135deg,var(--gold-main),var(--gold-dark));box-shadow:0 4px 15px var(--shadow-gold,rgba(200,144,32,.28));transition:transform .55s ' + EASE + ',width .55s ' + EASE + ',height .55s ' + EASE + '}',
-    '@media (prefers-reduced-motion: reduce){.fk-seg-pill{transition:none}}'
+    '@media (prefers-reduced-motion: reduce){.fk-seg-pill{transition:none}}',
+    /* ٥) شريط التقدم: بيشتغل في المتصفحات اللي بتدعم animation-timeline، والباقي مبيظهرش عندهم خالص */
+    '@supports (animation-timeline: scroll()){@media (prefers-reduced-motion: no-preference){body::before{content:"";position:fixed;top:0;left:0;right:0;height:2px;z-index:10000;pointer-events:none;background:linear-gradient(90deg,var(--gold-dark),var(--gold-main));transform-origin:100% 50%;transform:scaleX(0);animation:fkProg linear both;animation-timeline:scroll(root)}html[dir=ltr] body::before{transform-origin:0 50%}@keyframes fkProg{to{transform:scaleX(1)}}}}',
+    /* ٦) لمعة الأزرار: ماوس بس */
+    '@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){.btn-main{position:relative;overflow:hidden}.btn-main::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg) translateX(0);opacity:0}.btn-main:hover::before{opacity:1;transform:skewX(-18deg) translateX(420%);transition:transform .9s ' + EASE + ',opacity .2s}}',
+    /* ٧) مسحة العناوين */
+    '.fk-wipe{-webkit-mask-image:linear-gradient(to left,#000 45%,transparent 55%);mask-image:linear-gradient(to left,#000 45%,transparent 55%);-webkit-mask-size:220% 100%;mask-size:220% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0}',
+    '.fk-wipe.fk-wipe-ltr{-webkit-mask-image:linear-gradient(to right,#000 45%,transparent 55%);mask-image:linear-gradient(to right,#000 45%,transparent 55%);-webkit-mask-position:100% 0;mask-position:100% 0}',
+    '.fk-wipe.fk-wiped{-webkit-mask-position:100% 0;mask-position:100% 0;transition:-webkit-mask-position 1.1s ' + EASE + ',mask-position 1.1s ' + EASE + '}',
+    '.fk-wipe.fk-wipe-ltr.fk-wiped{-webkit-mask-position:0 0;mask-position:0 0}'
   ].join('');
   var style = doc.createElement('style');
   style.id = 'fk-polish-css';
@@ -98,10 +110,10 @@
   /* ================================================ ٢) ظهور الأقسام */
   var REVEAL = [
     '#our-services .service-box',
-    '#our-products h2', '#our-products p',
+    '#our-products p',
     '#fk-stats .fk-stat',
-    '#clients h2', '#clients p',
-    '#contact-section h2', '#contact-section .card',
+    '#clients p',
+    '#contact-section .card',
     '.faq-item'
   ].join(',');
   function initReveal() {
@@ -185,11 +197,40 @@
     win.addEventListener('load', function () { place(true); });
   }
 
+  /* ================================================ ٧) مسحة العناوين */
+  function initWipe() {
+    if (still || !hasIO) return;
+    var vh = win.innerHeight || 800;
+    var els = [].filter.call(doc.querySelectorAll('section h2'), function (el) {
+      return el.getBoundingClientRect().top > vh && !el.closest('.card');
+    });
+    if (!els.length) return;
+    els.forEach(function (el) {
+      el.classList.add('fk-wipe');
+      if (win.getComputedStyle(el).direction === 'ltr') el.classList.add('fk-wipe-ltr');
+    });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        requestAnimationFrame(function () { en.target.classList.add('fk-wiped'); });
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    /* بعد ما المسحة تخلص، الماسك بيتشال خالص */
+    doc.addEventListener('transitionend', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('fk-wiped')) t.classList.remove('fk-wipe', 'fk-wipe-ltr', 'fk-wiped');
+    });
+    setTimeout(function () { els.forEach(function (el) { el.classList.remove('fk-wipe', 'fk-wipe-ltr', 'fk-wiped'); }); }, 8000);
+  }
+
   function start() {
     try { initNums(); } catch (e) {}
     try { initReveal(); } catch (e) {}
     try { initClients(); } catch (e) {}
     try { initSeg(); } catch (e) {}
+    try { initWipe(); } catch (e) {}
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start);
   else start();
