@@ -335,9 +335,14 @@ window.FATEEL_LINES = {
       text: "الجمعة إجازة عندنا. باقي أيام الأسبوع الفريق يقولك أنسب معاد على 01111049778."
     },
     delivery: {
-      keys: ["تسليم", "مدة", "استلام", "محافظات", "شحن", "توصيل", "يوصل", "كام يوم"],
+      keys: ["تسليم", "مدة", "استلام", "كام يوم"],
       page: "current",
-      text: "التسليم بيبدأ من الموافقة النهائية على التصميم: ٢–٥ أيام عمل، وممكن يوصل ١٠ حسب الشغل. القاهرة والجيزة مؤكدين، وباقي المحافظات بتتحدد حسب الحالة."
+      text: "الديجيتال من ٢٤ إلى ٤٨ ساعة بعد اعتماد الملف. الأوفست واللافتات والتشطيبات الخاصة أطول، والمدة بتتكتب في المقايسة."
+    },
+    shipping: {
+      keys: ["بتوصلوا فين"],
+      page: "home",
+      text: "بنوصل القاهرة والجيزة وجميع محافظات مصر، والتوصيل بيتحدد حسب حجم الطلب والمكان."
     },
     contact: {
       keys: ["عنوان", "فين", "رقم", "تليفون", "واتساب", "تواصل", "مكان", "فرع"],
@@ -453,8 +458,14 @@ window.FateelResponder = {
       if (score > bestScore) { bestScore = score; best = key; }
     }
 
-    /* أي سؤال صريح عن السعر ياخد رد الأسعار، حتى لو فيه اسم منتج */
-    if (L.answers.price && /(سعر|اسعار|بكام|تكلف|تمن|ثمن)/.test(q)) { best = "price"; bestScore = 9; }
+    /* أسئلة صريحة: السعر، ومدة التسليم، وأماكن التوصيل */
+    const force = k => { best = k; bestScore = 9; };
+    const outside = /(بره|خارج|سعودي|امارات|دبي|كويت|قطر|تصدير)/.test(q);
+    if (/(سعر|اسعار|بكام|تكلف|تمن|ثمن)/.test(q)) force("price");
+    else if (/(توصل|توصيل|يوصل|شحن|محافظ|تسلم|تسليم|استلم|استلام)/.test(q) && !outside) {
+      const when = /(امتي|كام|مده|وقت|قد ايه|تسلم|تسليم|استلم|استلام)/.test(q) && !/(محافظ|فين)/.test(q);
+      force(when ? "delivery" : "shipping");
+    }
 
     if (!best || bestScore < 3) {
       const f = L.fallback;
@@ -853,12 +864,9 @@ window.FateelResponder = {
     state.history.push({ role: "fateel", text: res.text });
     window.Fateel.setExpression(res.expression);
     /* السؤال المقترح بيتقال الأول، وبعده الرد — واللي بيكتب سؤاله بيسمع الرد بس */
-    const ansId = (res.intent && res.intent !== "fallback") ? "ans-" + res.intent : "fallback";
-    /* رد الأسعار مكتوب بس: التسجيل القديم مفيهوش الأسعار */
-    const silent = res.intent === "price";
-    if (clipId) window.Fateel.playClip(clipId, res.text, silent ? null : ansId);
-    else if (!silent) window.Fateel.playClip(ansId, res.text, null);
-    else window.Fateel.stop();
+    const V2 = { price: 1, delivery: 1 };   /* تسجيلات اتحدّثت: اسم جديد عشان الكاش القديم */
+    const ansId = (res.intent && res.intent !== "fallback") ? "ans-" + res.intent + (V2[res.intent] ? "-v2" : "") : "fallback";
+    window.Fateel.playClip(clipId || ansId, res.text, clipId ? ansId : null);
     syncFace(res.expression);
     el.status.textContent = "مساعد فكرة · بيجاوب على أسئلتك";
   }
