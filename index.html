@@ -905,6 +905,26 @@ body.white-mode{--fk-spot:166,117,18}
     (function(){var g=document.getElementById('productsGrid');if(!g)return;var s='',i;for(i=0;i<8;i++)s+='<div class="card fk-sk" aria-hidden="true"><div class="fk-sk-img"></div><div class="fk-sk-line"></div><div class="fk-sk-line fk-sk-short"></div><div class="fk-sk-btn"></div></div>';g.innerHTML=s;})();
     </script>
 
+    <!-- فكرة بالأرقام: أرقام حقيقية من الموقع نفسه (١١ خدمة في الصفحة، ٣ مواقع، توريد لكل المحافظات، ٨٥ صورة في معرض الأعمال) -->
+    <style id="fk-stats-css">
+    #fk-stats{padding:56px 5% 60px;background:var(--bg-primary);border-top:1px solid var(--border-color);text-align:center}
+    #fk-stats h2{color:var(--gold-main);font-size:1.6rem;margin:0 0 34px}
+    #fk-stats .fk-stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1100px;margin:0 auto}
+    #fk-stats .fk-stat{padding:26px 16px 22px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-card)}
+    #fk-stats .fk-stat strong{display:block;font-size:2.6rem;font-weight:700;color:var(--gold-main);margin-bottom:12px}
+    #fk-stats .fk-stat span.fk-lbl{display:block;color:var(--text-muted);font-size:.98rem;line-height:1.7}
+    @media (max-width:820px){#fk-stats .fk-stats-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#fk-stats .fk-stat strong{font-size:2.2rem}}
+    </style>
+    <section id="fk-stats" aria-labelledby="fk-stats-h">
+      <h2 id="fk-stats-h">فكرة بالأرقام</h2>
+      <div class="fk-stats-row">
+        <div class="fk-stat"><strong><span class="fk-num" data-to="11">11</span></strong><span class="fk-lbl">خدمة طباعة ودعاية تحت سقف واحد</span></div>
+        <div class="fk-stat"><strong><span class="fk-num" data-to="3">3</span></strong><span class="fk-lbl">مواقع: الإدارة في حلوان ومطبعتين في الجيزة</span></div>
+        <div class="fk-stat"><strong><span class="fk-num" data-to="27">27</span></strong><span class="fk-lbl">محافظة بنورّد ليها</span></div>
+        <div class="fk-stat"><strong><span class="fk-num" data-to="85">85</span></strong><span class="fk-lbl">صورة لشغل حقيقي في معرض أعمالنا</span></div>
+      </div>
+    </section>
+
     <!-- قسم شركاء النجاح -->
     <section id="clients" style="padding:60px 5%; background-color: var(--bg-card); color: var(--text-primary); border-top: 1px solid var(--border-color); direction: ltr;">
       <h2 style="text-align:center; color: var(--gold-main); margin-bottom:10px; direction: rtl;">شركاء النجاح</h2>
@@ -1163,6 +1183,7 @@ body.white-mode{--fk-spot:166,117,18}
 <script src="/js/i18n.js"></script>
 <script src="/js/theme.js"></script>
 <script src="/fateel/fateel-embed.js" defer></script>
+<script src="/js/fk-polish.js" defer></script>
 <script>/* فتيل: متظهرش وهي فوق الهيرو، تظهر بس بعد ما الهيرو يخلص */
 (function(){function u(){var h=document.querySelector('.fk-hero-band, .service-hero');if(!h)return;var r=h.getBoundingClientRect();document.body.classList.toggle('fk-hero-inview', r.bottom>8);}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();setTimeout(u,700);setTimeout(u,2000);})();
 </script>
