@@ -864,9 +864,9 @@ window.FateelResponder = {
     state.history.push({ role: "fateel", text: res.text });
     window.Fateel.setExpression(res.expression);
     /* السؤال المقترح بيتقال الأول، وبعده الرد — واللي بيكتب سؤاله بيسمع الرد بس */
-    const V3 = { price: 1, delivery: 1, samples: 1, hours: 1, contact: 1, fallback: 1 };   /* تسجيلات برقم 01111049778: اسم جديد عشان الكاش القديم */
+    const V4 = { price: 1, delivery: 1, samples: 1, hours: 1, contact: 1, fallback: 1 };   /* تسجيلات برقم 01111049778: اسم جديد عشان الكاش القديم */
     const clip = res.intent || "fallback";
-    const ansId = (clip === "fallback" ? clip : "ans-" + clip) + (V3[clip] ? "-v3" : "");
+    const ansId = (clip === "fallback" ? clip : "ans-" + clip) + (V4[clip] ? "-v4" : "");
     window.Fateel.playClip(clipId || ansId, res.text, clipId ? ansId : null);
     syncFace(res.expression);
     el.status.textContent = "مساعد فكرة · بيجاوب على أسئلتك";
