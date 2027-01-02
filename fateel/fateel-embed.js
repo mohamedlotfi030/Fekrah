@@ -315,7 +315,7 @@ window.FATEEL_LINES = {
     price: {
       keys: ["سعر", "أسعار", "بكام", "كام", "تكلفة", "تمن", "ثمن"],
       page: "current",
-      text: "مفيش أسعار منشورة على الموقع، وده مقصود لأن السعر بيتحرك حسب الخامة والكمية. ابعت النوع والكمية والمقاس، والفريق يبعتلك عرض سعر رسمي على 01111049778."
+      text: "الكروت الشخصية ديجيتال من ١٢٠ جنيه للعلبة، والمج البورسلان بطباعة سبليميشن بـ ١٠٠ جنيه مع خصم للكميات. باقي المنتجات سعرها حسب الخامة والكمية: ابعت النوع والكمية والمقاس، والفريق يبعتلك عرض سعر رسمي على 01111049778."
     },
     minimum: {
       keys: ["حد أدنى", "أقل كمية", "اقل كمية", "الكمية"],
@@ -452,6 +452,9 @@ window.FateelResponder = {
       }
       if (score > bestScore) { bestScore = score; best = key; }
     }
+
+    /* أي سؤال صريح عن السعر ياخد رد الأسعار، حتى لو فيه اسم منتج */
+    if (L.answers.price && /(سعر|اسعار|بكام|تكلف|تمن|ثمن)/.test(q)) { best = "price"; bestScore = 9; }
 
     if (!best || bestScore < 3) {
       const f = L.fallback;
@@ -851,7 +854,11 @@ window.FateelResponder = {
     window.Fateel.setExpression(res.expression);
     /* السؤال المقترح بيتقال الأول، وبعده الرد — واللي بيكتب سؤاله بيسمع الرد بس */
     const ansId = (res.intent && res.intent !== "fallback") ? "ans-" + res.intent : "fallback";
-    window.Fateel.playClip(clipId || ansId, res.text, clipId ? ansId : null);
+    /* رد الأسعار مكتوب بس: التسجيل القديم مفيهوش الأسعار */
+    const silent = res.intent === "price";
+    if (clipId) window.Fateel.playClip(clipId, res.text, silent ? null : ansId);
+    else if (!silent) window.Fateel.playClip(ansId, res.text, null);
+    else window.Fateel.stop();
     syncFace(res.expression);
     el.status.textContent = "مساعد فكرة · بيجاوب على أسئلتك";
   }
